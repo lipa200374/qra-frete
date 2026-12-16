@@ -13,10 +13,9 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.ragagi.pro
       vars:
-        APP_STORE_APPLE_ID: "PREENCHER"   # Apple ID do app RAGAGI PRO no App Store Connect
+        APP_STORE_APPLE_ID: "6848374099"   # Apple ID do app RAGAGI PRO no App Store Connect
         RAGAGI_API: https://app.ragagiglobal.com
-      groups:
-        - ragagi_pro   # grupo com RC_IOS_KEY (chave pública appl_... da RevenueCat)
+        RC_IOS_KEY: appl_QzLFAwkZMzfybWEoPhrGmSPMdks   # chave PÚBLICA da RevenueCat (feita para ir dentro do app)
       node: 22
       xcode: latest
     scripts:
