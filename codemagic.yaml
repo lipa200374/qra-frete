@@ -34,7 +34,8 @@ workflows:
       - name: Gerar o .ipa
         script: xcode-project build-ipa --project "ios/App/App.xcodeproj" --scheme "App"
     artifacts:
-      - ios-app/build/ios/ipa/*.ipa
+      - build/ios/ipa/*.ipa            # caminho a partir de ios-app (working_directory)
+      - /Users/builder/clone/ios-app/build/ios/ipa/*.ipa
     publishing:
       app_store_connect:
         auth: integration
