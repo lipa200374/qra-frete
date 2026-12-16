@@ -1,0 +1,42 @@
+# Codemagic: monta o app RAGAGI PRO para iPhone na nuvem (sem Mac) e manda para o TestFlight.
+# O app web fica na raiz deste repositório; o projeto do iPhone fica em ios-app/.
+workflows:
+  ios-testflight:
+    name: RAGAGI PRO iPhone → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    working_directory: ios-app
+    integrations:
+      app_store_connect: RAGAGI App Store   # mesma chave da API da Apple usada no Doc Finanças
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.ragagi.pro
+      vars:
+        APP_STORE_APPLE_ID: "PREENCHER"   # Apple ID do app RAGAGI PRO no App Store Connect
+        RAGAGI_API: https://app.ragagiglobal.com
+      groups:
+        - ragagi_pro   # grupo com RC_IOS_KEY (chave pública appl_... da RevenueCat)
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Instalar dependências
+        script: npm ci
+      - name: Montar o app (www) e copiar para o iPhone
+        script: node scripts/montar-www.mjs && npx cap sync ios
+      - name: Assinatura
+        script: xcode-project use-profiles
+      - name: Número da versão
+        script: |
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          sed -i '' 's/MARKETING_VERSION = .*;/MARKETING_VERSION = 1.0.0;/g' App.xcodeproj/project.pbxproj
+          agvtool new-version -all $(($LATEST + 1))
+        working_directory: ios-app/ios/App
+      - name: Gerar o .ipa
+        script: xcode-project build-ipa --project "ios/App/App.xcodeproj" --scheme "App"
+    artifacts:
+      - ios-app/build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

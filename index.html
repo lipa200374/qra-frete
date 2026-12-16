@@ -1548,7 +1548,7 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
     <div class="card flat qraSimpleProfileInfo qraAccessCard">
       <h3>Plano RAGAGI PRO</h3>
       <p id="qraAccessStatus" class="mut">Verificando seu acesso...</p>
-      <div class="qraPlanos"><button type="button" id="qraBuyAnnualBtn" class="btn" onclick="comprarAcessoAnual('anual')">ANUAL</button><button type="button" id="qraBuyMonthlyBtn" class="btn sec" onclick="comprarAcessoAnual('mensal')">MENSAL</button></div>
+      <div class="qraPlanos"><button type="button" id="qraBuyAnnualBtn" class="btn" onclick="comprarAcessoAnual('anual')">ANUAL</button><button type="button" id="qraBuyMonthlyBtn" class="btn sec" onclick="comprarAcessoAnual('mensal')">MENSAL</button></div><div class="qraSoIOS qraAppleInfo"><button type="button" class="btn sec" onclick="qraRestaurarApple&&qraRestaurarApple()">RESTAURAR COMPRAS</button><p class="mut">Assinatura com renovação automática pela App Store (mensal ou anual). O valor é cobrado na sua conta Apple na confirmação e renova sozinho, a menos que seja cancelado até 24 horas antes do fim do período, em Ajustes › Assinaturas. <a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Privacidade</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">EULA Apple</a></p></div>
     </div>
 
     <button type="button" class="btn sec" onclick="logoutQRA()">SAIR DESTE APARELHO</button>
@@ -1690,7 +1690,7 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
 <script>
 const SUPABASE_URL='https://eexfcwcxjppbmzigyris.supabase.co';
 const SUPABASE_KEY='sb_publishable_HazyABXlWRTW6Q7md70G1w_cE0VDfn3';
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:window.localStorage}});
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:window.localStorage}});window.sb=sb;
 let isAdmin=false;
 let BANK_CONFIG={bankName:'Banco parceiro',offerType:'Financiamento para troca do caminhão',selected:'nao',demoMode:'nao',bannerTitle:'você foi selecionado',bannerSubtitle:'oportunidade para motorista QRA FRETE',bannerText:'você tem uma oportunidade de crédito para trocar seu caminhão',leadTarget:'',notifyEmails:''};
 const LS={auth:'qra_auth_v24',session:'qra_session_v24',perfil:'qra_perfil_v24_login_senha',cidades:'qra_cidades_ibge_v5',geo:'qra_geo_key',placas:'qra_puxaplaca_token_v1',placasProxy:'qra_puxaplaca_proxy_url_v2',coords:'qra_coords_v5',antt:'qra_antt_v7_eixos_por_carga',hist:'qra_hist_v5',ret:'qra_ret_v5',cons:'qra_cons_v5'};
@@ -2358,7 +2358,7 @@ async function calcular(){
     if(!podeCalcular){
       window.qraAbrirResultadoPortal();
       $('res').classList.remove('hide');
-      $('res').innerHTML='<h2>Seu período de teste terminou</h2><div class="notice"><b>Você já utilizou os 3 cálculos gratuitos.</b><br>Assine o RAGAGI PRO e calcule à vontade, sem limite de cálculos.</div><button type="button" class="btn" style="margin-top:12px" onclick="comprarAcessoAnual(\'anual\')">ASSINAR ANUAL'+qraPrecoLoja(true,"anual")+'</button><button type="button" class="btn sec" style="margin-top:8px" onclick="comprarAcessoAnual(\'mensal\')">ASSINAR MENSAL'+qraPrecoLoja(true,"mensal")+'</button>';
+      $('res').innerHTML='<h2>Seu período de teste terminou</h2><div class="notice"><b>Você já utilizou os 3 cálculos gratuitos.</b><br>Assine o RAGAGI PRO e calcule à vontade, sem limite de cálculos.</div><button type="button" class="btn" style="margin-top:12px" onclick="comprarAcessoAnual(\'anual\')">ASSINAR ANUAL'+qraPrecoLoja(true,"anual")+'</button><button type="button" class="btn sec" style="margin-top:8px" onclick="comprarAcessoAnual(\'mensal\')">ASSINAR MENSAL'+qraPrecoLoja(true,"mensal")+'</button><div class="qraSoIOS qraAppleInfo"><button type="button" class="btn sec" onclick="qraRestaurarApple&&qraRestaurarApple()">RESTAURAR COMPRAS</button><p class="mut">Assinatura com renovação automática pela App Store (mensal ou anual). O valor é cobrado na sua conta Apple na confirmação e renova sozinho, a menos que seja cancelado até 24 horas antes do fim do período, em Ajustes › Assinaturas. <a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Privacidade</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">EULA Apple</a></p></div>';
       atualizarContadorCreditos();
       return;
     }
@@ -2734,7 +2734,7 @@ async function comprarAcessoAnual(plano='anual'){
     }
 
     // Sem Asaas no app: a compra é sempre pela loja (Google Play; App Store na versão iPhone).
-    if(typeof window.qraComprarNaApple==='function'){await window.qraComprarNaApple();return;}
+    if(typeof window.qraComprarNaApple==='function'){await window.qraComprarNaApple(plano);return;}
     alert('A assinatura é feita pelo app RAGAGI PRO da Google Play ou da App Store. Instale o app na loja do seu celular e entre com o mesmo telefone e PIN.');
   }catch(e){
     if(e&&e.name==='AbortError')return;
@@ -3215,5 +3215,6 @@ html body .sugs *{color:#0C1A12!important;opacity:1!important}
 html body .sugs>div{background:#FFFFFF!important;border-bottom:1px solid #EEF2EF!important;padding:12px 14px!important}
 html body .sugs>div:active,html body .sugs>div:hover{background:#E8F3EC!important}
 html body .sugs small,html body .sugs .mut{color:#5F6E66!important;font-size:12px!important}
+.qraSoIOS{display:none!important}html.qraIOS .qraSoIOS{display:block!important}.qraAppleInfo p{font-size:11px!important;line-height:1.45;margin-top:8px!important}.qraAppleInfo .btn{width:100%;margin-top:10px}
 </style>
 </body></html>

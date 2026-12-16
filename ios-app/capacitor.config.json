@@ -1,0 +1,8 @@
+{
+  "appId": "com.ragagi.pro",
+  "appName": "RAGAGI PRO",
+  "webDir": "www",
+  "backgroundColor": "#EEF3EF",
+  "ios": { "contentInset": "never", "backgroundColor": "#EEF3EF", "scheme": "RAGAGI PRO" },
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}
