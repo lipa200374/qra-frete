@@ -33,8 +33,11 @@
     const unidade = (document.getElementById("contrCalc") || {}).value === "unidade";
     const eixos = Number(q.eixos || (document.getElementById("eixosCalc") || {}).value || 0);
     const veic = VEICULOS.filter((v) => v[2] === eixos).pop() || VEICULOS.find((v) => v[0] === salvo.vehicleCodigo) || VEICULOS[9];
-    const orig = window.sel && sel.orig ? sel.orig : null;
-    const dest = window.sel && sel.dests && sel.dests[0] ? sel.dests[0] : null;
+    // "sel" é declarado com let no script principal: existe como variável global, mas não como window.sel.
+    let selG = null;
+    try { selG = typeof sel !== "undefined" && sel ? sel : (window.sel || null); } catch (_) { selG = window.sel || null; }
+    const orig = selG && selG.orig ? selG.orig : null;
+    const dest = selG && selG.dests && selG.dests[0] ? selG.dests[0] : null;
     const valorTela = num((document.getElementById("valorResultado") || {}).value) || Number(q.valor || 0);
     return {
       anttTipoCarga: CARGAS.find((c) => c.toLowerCase() === cargaQRA.toLowerCase()) || "Carga Geral",
@@ -85,7 +88,7 @@
     if (passo === 2) {
       const veic = VEICULOS.find((v) => v[0] === s.vehicleCodigo) || VEICULOS[9];
       return `<div class="proRota">
-        <div class="proPonto"><span class="dot o"></span><div><small>ORIGEM</small><b>${h(s.origem ? fmt(s.origem) : "—")}</b></div></div>
+        ${s.origem ? `<div class="proPonto"><span class="dot o"></span><div><small>ORIGEM</small><b>${h(fmt(s.origem))}</b></div></div>` : `<div class="proAdd"><input id="proNovoOrig" placeholder="Cidade de origem" autocomplete="off"><div id="proSugOrig" class="proSug"></div></div>`}
         ${s.destinos.map((d, i) => `<div class="proPonto"><span class="dot d"></span><div><small>${i ? "DESTINO " + (i + 1) : "DESTINO"}</small><b>${h(fmt(d))}</b></div>${i ? `<button type="button" class="proX" data-rem="${i}" aria-label="Remover destino">×</button>` : ""}</div>`).join("")}
         ${s.destinos.length < 10 ? `<div class="proAdd"><input id="proNovoDest" placeholder="+ Adicionar destino (até 10)" autocomplete="off"><div id="proSug" class="proSug"></div></div>` : ""}
       </div>
@@ -195,6 +198,7 @@
   async function buscarRota() {
     const st = document.getElementById("proRotaStatus");
     const veic = VEICULOS.find((v) => v[0] === s.vehicleCodigo) || VEICULOS[9];
+    if (!s.origem || !s.destinos.length) { if (st) st.textContent = "Escolha a origem e pelo menos um destino."; return; }
     if (st) st.textContent = "Consultando rota e pedágio...";
     try {
       const d = await chamar({ acao: "rota", locations: [s.origem, ...s.destinos].map(local), eixos: veic[2] });
@@ -233,6 +237,14 @@
     ["proCarga", "proRegime", "proMot", "proTerPag"].forEach((id) => { const x = el.querySelector("#" + id); if (x) x.onchange = () => { ler(); render(); }; });
     const br = el.querySelector("#proBuscarRota"); if (br) br.onclick = () => { ler(); buscarRota(); };
     el.querySelectorAll("[data-rem]").forEach((b) => { b.onclick = () => { ler(); s.destinos.splice(Number(b.dataset.rem), 1); s.rotaFonte = ""; render(); }; });
+    const no = el.querySelector("#proNovoOrig"), sugO = el.querySelector("#proSugOrig");
+    if (no && sugO && typeof searchCity === "function") {
+      no.oninput = () => {
+        const r = no.value ? searchCity(no.value).slice(0, 8) : [];
+        sugO.innerHTML = r.map((c) => `<div data-ibge="${h(c.ibge)}"><b>${h(c.nome)}</b>/${h(c.uf)}</div>`).join("");
+        sugO.querySelectorAll("[data-ibge]").forEach((x) => { x.onclick = () => { const c = r.find((y) => String(y.ibge) === x.dataset.ibge); if (c) { ler(); s.origem = c; s.rotaFonte = ""; s.pedagioPorEixo = 0; render(); } }; });
+      };
+    }
     const nd = el.querySelector("#proNovoDest"), sug = el.querySelector("#proSug");
     if (nd && sug && typeof searchCity === "function") {
       nd.oninput = () => {
