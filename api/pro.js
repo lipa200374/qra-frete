@@ -1,12 +1,19 @@
 const { exigirUsuarioLogado } = require('./_auth');
 
-// Ponte do app QRA FRETE para o motor do Simulador PRO (pro.ragagiglobal.com/api/qra).
-// O usuário precisa estar logado no QRA; a chave secreta RAGAGI_QRA_KEY nunca vai para o navegador.
-// POST { acao: "calcular", sim, custos? } | { acao: "rota", locations, eixos }
+// Cálculo PRO do QRA FRETE: mesmo motor do Simulador PRO, embutido em api/_motor.
+// GET  → informa se o PRO está ligado (variável QRA_PRO_ATIVO = "1" na Vercel).
+// POST { acao: "calcular", sim, custos? } | { acao: "rota", locations, eixos } (exige login no app).
+let motor = null;
+async function carregarMotor() {
+  if (!motor) motor = await import('./_motor/motor.mjs');
+  return motor;
+}
+
 module.exports = async function handler(req, res) {
+  const ativo = String(process.env.QRA_PRO_ATIVO || '') === '1';
   if (req.method === 'GET') {
-    // Só informa se o Cálculo PRO está ligado no servidor (sem revelar nada sensível).
-    res.status(200).json({ ok: true, ativo: !!(process.env.RAGAGI_PRO_URL && process.env.RAGAGI_QRA_KEY) });
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(200).json({ ok: true, ativo });
     return;
   }
   if (req.method !== 'POST') { res.status(405).json({ ok: false, error: 'Método não permitido.' }); return; }
@@ -16,20 +23,14 @@ module.exports = async function handler(req, res) {
     res.status(e.status || 401).json({ ok: false, error: e.message });
     return;
   }
-  const base = String(process.env.RAGAGI_PRO_URL || '').replace(/\/$/, '');
-  const chave = process.env.RAGAGI_QRA_KEY;
-  if (!base || !chave) { res.status(503).json({ ok: false, error: 'Cálculo PRO ainda não configurado no servidor.' }); return; }
+  if (!ativo) { res.status(503).json({ ok: false, error: 'Cálculo PRO ainda não está ligado.' }); return; }
   const body = req.body || {};
   if (!['calcular', 'rota'].includes(body.acao)) { res.status(400).json({ ok: false, error: 'Ação inválida.' }); return; }
   try {
-    const r = await fetch(`${base}/api/qra`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-qra-key': chave },
-      body: JSON.stringify({ acao: body.acao, sim: body.sim, custos: body.custos, locations: body.locations, eixos: body.eixos }),
-    });
-    const d = await r.json().catch(() => ({ ok: false, error: 'Resposta inválida do motor.' }));
-    res.status(r.status).json(d);
+    const m = await carregarMotor();
+    const r = await m.executar({ acao: body.acao, sim: body.sim, custos: body.custos, locations: body.locations, eixos: body.eixos });
+    res.status(r.status).json(r.body);
   } catch (e) {
-    res.status(502).json({ ok: false, error: 'Não consegui falar com o motor do Simulador PRO. Tente de novo.' });
+    res.status(500).json({ ok: false, error: 'Falha no motor de cálculo. Tente de novo.' });
   }
 };
