@@ -1435,6 +1435,7 @@ label{color:#8d9bae!important}
 body:has(#qraCalcStage2.on) header .logoMark{display:none!important}
 body:has(#qraCalcStage2.on) header .head{gap:0!important}
 </style>
+<style>.qraPlanos{display:grid;grid-template-columns:1fr 1fr;gap:8px}</style>
 
 <style id="qra-stage2-final-fit-safe">
 /* Ajuste cirúrgico da Etapa 2 — somente ritmo vertical */
@@ -1533,7 +1534,7 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
     <div class="card flat qraSimpleProfileInfo qraAccessCard">
       <h3>Plano QRA FRETE</h3>
       <p id="qraAccessStatus" class="mut">Verificando seu acesso...</p>
-      <button type="button" id="qraBuyAnnualBtn" class="btn" onclick="comprarAcessoAnual()">LIBERAR 12 MESES — R$ 119,90</button>
+      <div class="qraPlanos"><button type="button" id="qraBuyAnnualBtn" class="btn" onclick="comprarAcessoAnual('anual')">ANUAL</button><button type="button" id="qraBuyMonthlyBtn" class="btn sec" onclick="comprarAcessoAnual('mensal')">MENSAL</button></div>
     </div>
 
     <button type="button" class="btn sec" onclick="logoutQRA()">SAIR DESTE APARELHO</button>
@@ -2313,7 +2314,7 @@ async function calcular(){
     if(!podeCalcular){
       window.qraAbrirResultadoPortal();
       $('res').classList.remove('hide');
-      $('res').innerHTML='<h2>Seu período de teste terminou</h2><div class="notice"><b>Você já utilizou os 3 cálculos gratuitos.</b><br>Libere o QRA FRETE por 12 meses e calcule à vontade durante o período.</div><button type="button" class="btn" style="margin-top:12px" onclick="comprarAcessoAnual()">LIBERAR 12 MESES — R$ 119,90</button>';
+      $('res').innerHTML='<h2>Seu período de teste terminou</h2><div class="notice"><b>Você já utilizou os 3 cálculos gratuitos.</b><br>Libere o QRA FRETE por 12 meses e calcule à vontade durante o período.</div><button type="button" class="btn" style="margin-top:12px" onclick="comprarAcessoAnual(\'anual\')">ASSINAR ANUAL'+qraPrecoLoja(true,"anual")+'</button><button type="button" class="btn sec" style="margin-top:8px" onclick="comprarAcessoAnual(\'mensal\')">ASSINAR MENSAL'+qraPrecoLoja(true,"mensal")+'</button>';
       atualizarContadorCreditos();
       return;
     }
@@ -2350,7 +2351,7 @@ async function calcular(){
 
     // Renderiza o resultado principal IMEDIATAMENTE após rota + ANTT.
     // Banco/ofertas são acessórios e carregam depois, sem segurar a tela.
-    res.innerHTML=`<h2>Frete mínimo</h2><p class="mut">${esc(desc)}</p><div class="big">${km(kmR)}</div><span class="pill"><b>Eixos:</b>&nbsp;${e}</span><span class="pill"><b>Carga:</b>&nbsp;${esc(carga)}</span><h3>ANTT</h3>${anttHTML}${status}<div class="qraOfferAfterAntt"><label for="valorResultado">VALOR OFERTADO / NEGOCIADO</label><div class="qraOfferAfterAnttInput"><span>R$</span><input id="valorResultado" inputmode="decimal" placeholder="Ex.: 750,00" oninput="atualizarOfertaResultado(false)" onchange="atualizarOfertaResultado(true)"></div><p id="ofertaResultadoStatus" class="qraOfferAfterAnttStatus">Informe o valor que você negociou para calcular o Cascalho no Bolso.</p></div><div class="qraResultPrimaryActions"><button type="button" class="btn sec" onclick="abrirCustoRealComOferta()">💰 VER MEU CUSTO REAL</button><button type="button" class="btn sec" onclick="novoCalculo()">↻ NOVO FRETE</button></div><div id="custoBox" class="card flat hide" style="margin-top:12px"><h3>Meu custo real</h3><label>Valor aproximado atual do seu caminhão (R$)</label><input id="valorVeiculo" inputmode="decimal" placeholder="Ex.: 450000,00" onchange="salvarPreferenciasCustoReal()"><p class="mut" id="fipeStatus" style="font-size:11px;margin-top:5px">Informe uma vez. O QRA salva esse valor para os próximos cálculos.</p><div class="row"><div><label>Quantidade de pneus</label><input id="qtdPneus" inputmode="numeric" placeholder="Automático pelos eixos"><p class="mut" id="pneusStatus" style="font-size:10px;margin-top:4px"></p></div><div><label>Valor médio do pneu (R$)</label><input id="valorPneu" inputmode="decimal" placeholder="Ex.: 2200,00" onchange="salvarPreferenciasCustoReal()"></div></div><div class="row"><div><label>Diesel R$/L</label><input id="diesel" inputmode="decimal" placeholder="Ex.: 6,10" onchange="salvarPreferenciasCustoReal()"></div><div><label>Consumo médio km/L</label><input id="consumo" inputmode="decimal" placeholder="Ex.: 2,30" onchange="salvarPreferenciasCustoReal()"></div></div><button type="button" class="btn" style="margin-top:12px" onclick="calcularCustoReal()">CALCULAR MEU CUSTO →</button><div id="custoResultado"></div></div><div id="qraOptionalResultContent"></div>`;
+    res.innerHTML=`<h2>Frete mínimo</h2><p class="mut">${esc(desc)}</p><div class="big">${km(kmR)}</div><span class="pill"><b>Eixos:</b>&nbsp;${e}</span><span class="pill"><b>Carga:</b>&nbsp;${esc(carga)}</span><h3>ANTT</h3>${anttHTML}${status}<div class="qraOfferAfterAntt"><label for="valorResultado">VALOR OFERTADO / NEGOCIADO</label><div class="qraOfferAfterAnttInput"><span>R$</span><input id="valorResultado" inputmode="decimal" placeholder="Ex.: 750,00" oninput="atualizarOfertaResultado(false)" onchange="atualizarOfertaResultado(true)"></div><p id="ofertaResultadoStatus" class="qraOfferAfterAnttStatus">Informe o valor que você negociou para calcular o Cascalho no Bolso.</p></div><div class="qraResultPrimaryActions"><button type="button" class="btn sec qraCustoBtn" onclick="abrirCustoRealComOferta()">💰 VER MEU CUSTO REAL</button><button type="button" class="btn sec qraProBtn" onclick="qraPro.abrir()">📊 CÁLCULO PRO · FROTA × TERCEIRO</button><button type="button" class="btn sec" onclick="novoCalculo()">↻ NOVO FRETE</button></div><div id="custoBox" class="card flat hide" style="margin-top:12px"><h3>Meu custo real</h3><label>Valor aproximado atual do seu caminhão (R$)</label><input id="valorVeiculo" inputmode="decimal" placeholder="Ex.: 450000,00" onchange="salvarPreferenciasCustoReal()"><p class="mut" id="fipeStatus" style="font-size:11px;margin-top:5px">Informe uma vez. O QRA salva esse valor para os próximos cálculos.</p><div class="row"><div><label>Quantidade de pneus</label><input id="qtdPneus" inputmode="numeric" placeholder="Automático pelos eixos"><p class="mut" id="pneusStatus" style="font-size:10px;margin-top:4px"></p></div><div><label>Valor médio do pneu (R$)</label><input id="valorPneu" inputmode="decimal" placeholder="Ex.: 2200,00" onchange="salvarPreferenciasCustoReal()"></div></div><div class="row"><div><label>Diesel R$/L</label><input id="diesel" inputmode="decimal" placeholder="Ex.: 6,10" onchange="salvarPreferenciasCustoReal()"></div><div><label>Consumo médio km/L</label><input id="consumo" inputmode="decimal" placeholder="Ex.: 2,30" onchange="salvarPreferenciasCustoReal()"></div></div><button type="button" class="btn" style="margin-top:12px" onclick="calcularCustoReal()">CALCULAR MEU CUSTO →</button><div id="custoResultado"></div></div><div id="qraOptionalResultContent"></div>`;
     res.classList.remove('hide');
     res.style.display='block';res.style.visibility='visible';res.style.opacity='1';
 
@@ -2616,9 +2617,11 @@ async function atualizarContadorCreditos(){
     const st=document.getElementById('qraAccessStatus');
     const btn=document.getElementById('qraBuyAnnualBtn');
     if(st){
-      st.textContent=acessoAtivo?`Acesso anual ativo até ${ate.toLocaleDateString('pt-BR')}.`:`${Number(linha.saldo||0)} dos 3 cálculos gratuitos restantes. Depois, libere 12 meses por R$ 119,90.`;
+      st.textContent=acessoAtivo?`Acesso ativo até ${ate.toLocaleDateString('pt-BR')}. A assinatura renova sozinha pela loja; para cancelar, use a área de assinaturas da Google Play.`:`${Number(linha.saldo||0)} dos 3 cálculos gratuitos restantes. Depois, assine o plano mensal${qraPrecoLoja(false,'mensal')} ou anual${qraPrecoLoja(false,'anual')}.`;
     }
-    if(btn){btn.textContent=acessoAtivo?'RENOVAR +12 MESES — R$ 119,90':'LIBERAR 12 MESES — R$ 119,90'}
+    if(btn){btn.textContent='ANUAL'+qraPrecoLoja(true,'anual')}
+    const btnM=document.getElementById('qraBuyMonthlyBtn');if(btnM)btnM.textContent='MENSAL'+qraPrecoLoja(true,'mensal');
+    const box=document.querySelector('.qraPlanos');if(box)box.classList.toggle('hide',acessoAtivo);
     return {saldo:Number(linha.saldo||0),validade:linha.validade,acessoAtivo};
   }catch(e){
     console.warn('Não foi possível carregar status do acesso:',e);
@@ -2628,6 +2631,22 @@ async function atualizarContadorCreditos(){
 }
 
 const QRA_PLAY_SKU='qra_acesso_anual_12m';
+// Preço vem da loja (Google Play / App Store): muda no console da loja, sem mexer no app.
+const QRA_PLANOS={mensal:'qra_pro_mensal',anual:'qra_pro_anual'};
+window.qraPrecos=window.qraPrecos||{};
+function qraPrecoLoja(maiusc,plano='anual'){const p=window.qraPrecos[plano];return p?(maiusc?' — ':' por ')+p+(plano==='mensal'?'/mês':'/ano'):''}
+async function qraCarregarPrecoLoja(){
+  try{
+    if(!qraEstaDentroDoAppGooglePlay()||!('getDigitalGoodsService' in window))return;
+    const service=await window.getDigitalGoodsService('https://play.google.com/billing');
+    const d=await service.getDetails(Object.values(QRA_PLANOS));
+    for(const it of d||[]){const plano=Object.keys(QRA_PLANOS).find(k=>QRA_PLANOS[k]===it.itemId);if(plano&&it.price&&it.price.value)window.qraPrecos[plano]=Number(it.price.value).toLocaleString('pt-BR',{style:'currency',currency:it.price.currency||'BRL'})}
+    try{atualizarContadorCreditos()}catch(_){}
+    // Confere renovação/cancelamento da assinatura na Google Play.
+    try{const r=await fetch('/api/play-purchase',{method:'POST',headers:{'Content-Type':'application/json',...(await authHeaders())},body:JSON.stringify({acao:'verificar'})});if(r.ok)atualizarContadorCreditos()}catch(_){}
+  }catch(e){console.warn('Preço da loja indisponível:',e)}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',qraCarregarPrecoLoja);else qraCarregarPrecoLoja();
 function qraEstaDentroDoAppGooglePlay(){
   try{
     const ref=String(document.referrer||'');
@@ -2638,60 +2657,39 @@ function qraEstaDentroDoAppGooglePlay(){
     return sessionStorage.getItem('qra_play_twa')==='1';
   }catch(_){return false}
 }
-async function comprarAcessoAnual(){
+async function comprarAcessoAnual(plano='anual'){
+  const sku=QRA_PLANOS[plano]||QRA_PLANOS.anual;
   try{
-    // Google Play Billing SOMENTE dentro da TWA oficial do app.
-    // Alguns navegadores Chrome expõem APIs relacionadas a Digital Goods fora da TWA;
-    // usar apenas feature detection fazia o site web tentar Play Billing e gerar
-    // "unsupported payment method". No navegador comum, seguimos direto para Asaas.
+    // Google Play Billing SOMENTE dentro da TWA oficial do app (feature detection sozinha
+    // fazia o navegador comum tentar o Play Billing).
     if(qraEstaDentroDoAppGooglePlay()){
       if(!('getDigitalGoodsService' in window))throw Error('Google Play Billing não está disponível neste ambiente.');
       const service=await window.getDigitalGoodsService('https://play.google.com/billing');
-      const details=await service.getDetails([QRA_PLAY_SKU]);
-      if(!details||!details.length)throw Error('Produto anual ainda não está disponível na Google Play.');
-      const request=new PaymentRequest([{supportedMethods:'https://play.google.com/billing',data:{sku:QRA_PLAY_SKU}}],{total:{label:'QRA FRETE — 12 meses',amount:{currency:'BRL',value:'0'}}});
+      const details=await service.getDetails([sku]);
+      if(!details||!details.length)throw Error('Este plano ainda não está disponível na Google Play.');
+      const request=new PaymentRequest([{supportedMethods:'https://play.google.com/billing',data:{sku}}],{total:{label:plano==='mensal'?'QRA FRETE — mensal':'QRA FRETE — anual',amount:{currency:'BRL',value:'0'}}});
       const response=await request.show();
       const purchaseToken=response?.details?.purchaseToken||response?.details?.token;
       if(!purchaseToken)throw Error('A Google Play não retornou o token da compra.');
-      const r=await fetch('/api/play-purchase',{method:'POST',headers:{'Content-Type':'application/json',...(await authHeaders())},body:JSON.stringify({productId:QRA_PLAY_SKU,purchaseToken})});
+      const r=await fetch('/api/play-purchase',{method:'POST',headers:{'Content-Type':'application/json',...(await authHeaders())},body:JSON.stringify({productId:sku,purchaseToken})});
       const d=await r.json().catch(()=>({}));
       if(!r.ok||!d.ok){try{await response.complete('fail')}catch(_){ }throw Error(d.error||'Não foi possível validar a compra.');}
       try{await response.complete('success')}catch(_){ }
       await atualizarContadorCreditos();
-      alert(`Pronto! Seu QRA FRETE está liberado até ${new Date(d.acesso_ate).toLocaleDateString('pt-BR')}.`);
+      alert(`Pronto! Sua assinatura QRA FRETE está ativa até ${new Date(d.acesso_ate).toLocaleDateString('pt-BR')} e renova sozinha pela Google Play.`);
       return;
     }
 
-    // Navegador / iPhone / web: Checkout Asaas (Pix ou cartão).
-    const btn=document.getElementById('qraBuyAnnualBtn');
-    const antigo=btn?.textContent;
-    if(btn){btn.disabled=true;btn.textContent='ABRINDO PAGAMENTO...'}
-    try{
-      const r=await fetch('/api/asaas-checkout',{method:'POST',headers:{'Content-Type':'application/json',...(await authHeaders())},body:'{}'});
-      const d=await r.json().catch(()=>({}));
-      if(!r.ok||!d.ok||!d.url)throw Error(d.error||'Não foi possível iniciar o pagamento.');
-      window.location.href=d.url;
-    }finally{
-      if(btn){btn.disabled=false;btn.textContent=antigo||'LIBERAR 12 MESES — R$ 119,90'}
-    }
+    // Sem Asaas no app: a compra é sempre pela loja (Google Play; App Store na versão iPhone).
+    if(typeof window.qraComprarNaApple==='function'){await window.qraComprarNaApple();return;}
+    alert('A liberação de 12 meses é feita pelo app QRA FRETE da Google Play ou da App Store. Instale o app na loja do seu celular e entre com o mesmo telefone e PIN.');
   }catch(e){
     if(e&&e.name==='AbortError')return;
     console.error(e);alert(e.message||'Não foi possível concluir a compra.');
   }
 }
 
-async function qraTratarRetornoPagamento(){
-  try{
-    const p=new URLSearchParams(location.search);const st=p.get('pagamento');if(!st)return;
-    history.replaceState({},'',location.pathname+location.hash);
-    if(st==='sucesso'){
-      alert('Pagamento concluído. A confirmação será validada automaticamente pelo Asaas. Seu acesso será atualizado em instantes.');
-      for(let i=0;i<6;i++){await new Promise(r=>setTimeout(r,i?2500:500));const a=await atualizarContadorCreditos();if(a?.acessoAtivo)break;}
-    }else if(st==='cancelado')alert('Pagamento cancelado. Nenhuma cobrança foi concluída.');
-    else if(st==='expirado')alert('O link de pagamento expirou. Você pode gerar um novo quando quiser.');
-  }catch(e){console.warn('Retorno de pagamento:',e)}
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',qraTratarRetornoPagamento);else qraTratarRetornoPagamento();
+// Retorno de pagamento Asaas removido (dez/2026): compras só pelas lojas.
 
 async function excluirMinhaConta(){
   if(!confirm('Excluir sua conta QRA FRETE permanentemente? Seu cadastro, histórico e dados associados serão apagados.'))return;
@@ -3096,4 +3094,5 @@ if('serviceWorker' in navigator){
 })();
 </script>
 
+<link rel="stylesheet" href="/pro.css"><script src="/pro.js"></script><style>body:not(.qraProOn) .qraProBtn{display:none!important}body.qraProOn .qraCustoBtn{display:none!important}</style><script>fetch('/api/pro').then(function(r){return r.json()}).then(function(d){if(d&&d.ativo)document.body.classList.add('qraProOn')}).catch(function(){});</script>
 </body></html>

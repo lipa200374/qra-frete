@@ -1,0 +1,62 @@
+/* QRA FRETE · Cálculo PRO (tela cheia, mesmo visual escuro/laranja do app) */
+#qraPro,#qraPro *{box-sizing:border-box}
+#qraPro{display:none;position:fixed;inset:0;z-index:2000;background:#080d12;color:#f4f6f8;flex-direction:column;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+#qraPro.on{display:flex}
+body.qraProAberto{overflow:hidden}
+#qraPro .proTopo{display:flex;gap:12px;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 10px;max-width:480px;width:100%;margin:0 auto}
+#qraPro .proTopo span{font-size:11px;letter-spacing:.14em;color:#ff8a00;font-weight:900}
+#qraPro .proTopo h3{margin:2px 0 0;font-size:20px;color:#fff}
+#qraPro .proVoltar{width:42px;height:42px;border-radius:12px;border:1px solid #333d4b;background:#151b24;color:#fff;font-size:20px;flex:none;cursor:pointer}
+#qraPro .proBarra{height:4px;background:#1c232e;max-width:448px;width:calc(100% - 32px);margin:0 auto;border-radius:9px;overflow:hidden}
+#qraPro .proBarra i{display:block;height:100%;background:linear-gradient(90deg,#ff6a00,#ffd27d);transition:width .3s}
+#qraPro .proCorpo{flex:1;overflow-y:auto;padding:16px;max-width:480px;width:100%;margin:0 auto}
+#qraPro .proRodape{display:flex;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));max-width:480px;width:100%;margin:0 auto;border-top:1px solid #ffffff10}
+#qraPro .proField{margin-bottom:14px}
+#qraPro .proField label{margin:0 0 6px}
+#qraPro .proField small{display:block;color:#aeb7c2;font-size:12px;margin-top:4px}
+#qraPro .proMoney{display:flex;align-items:center;border:1px solid #333d4b;background:#0d1117;border-radius:14px;padding-left:12px}
+#qraPro .proMoney span{color:#aeb7c2;font-weight:800}
+#qraPro .proMoney input{border:0;background:transparent;box-shadow:none}
+#qraPro .proGrid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+#qraPro .proReq{border:1px solid #ff8a0055;background:#ff8a0012;border-radius:14px;padding:12px;font-size:13px}
+#qraPro .proReq label{display:flex;gap:8px;align-items:flex-start;text-transform:none;letter-spacing:0;color:#f4f6f8;font-weight:500;font-size:13px;margin:8px 0}
+#qraPro .proReq input{width:auto;margin-top:2px}
+#qraPro .proReq small{color:#aeb7c2}
+#qraPro .proRota{border:1px solid #ffffff14;border-radius:18px;padding:6px 12px;margin-bottom:12px;background:#ffffff06}
+#qraPro .proPonto{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed #ffffff14}
+#qraPro .proPonto small{display:block;font-size:10.5px;color:#aeb7c2;letter-spacing:.1em;font-weight:800}
+#qraPro .proPonto b{font-size:15px}
+#qraPro .proPonto>div{flex:1}
+#qraPro .dot{width:14px;height:14px;border-radius:50%;flex:none;background:#ff6a00;box-shadow:0 0 0 4px rgba(255,106,0,.15)}
+#qraPro .dot.o{background:#fff}
+#qraPro .proX{width:32px;height:32px;border-radius:10px;border:1px solid #333d4b;background:#151b24;color:#ffb3b3;font-size:18px}
+#qraPro .proAdd{position:relative;padding:10px 0}
+#qraPro .proAdd input{border-style:dashed}
+#qraPro .proSug{position:absolute;left:0;right:0;top:100%;z-index:5;background:#111722;border:1px solid #333d4b;border-radius:14px;overflow:hidden}
+#qraPro .proSug:empty{display:none}
+#qraPro .proSug div{padding:12px;border-bottom:1px solid #ffffff0e;cursor:pointer}
+#qraPro .proBtnSec{width:100%;border:1px dashed #ffd19a88;background:transparent;color:#ffd19a;border-radius:14px;padding:12px;font-weight:900;cursor:pointer}
+#qraPro .proStatus{color:#aeb7c2;font-size:13px;margin:8px 0 14px}
+#qraPro .proAviso{border-left:4px solid #ff8a00;background:#ff8a0018;color:#ffe4c5;border-radius:12px;padding:10px 12px;font-size:12.5px;margin-bottom:12px}
+#qraPro .proAviso.bad{border-color:#ff6363;background:#ff636318;color:#ffc2c2}
+#qraPro .proErro{color:#ffc2c2;font-size:13px;font-weight:700;min-height:18px}
+#qraPro .proVeredito{border-radius:20px;padding:18px;background:linear-gradient(160deg,#0f2a1c,#0a1a12);border:1px solid #30d18455}
+#qraPro .proVeredito.alerta{background:linear-gradient(160deg,#2c230e,#1a150a);border-color:#ffcc6655}
+#qraPro .proVeredito.prejuizo{background:linear-gradient(160deg,#2c1010,#1a0a0a);border-color:#ff636355}
+#qraPro .proVeredito small{font-size:11px;letter-spacing:.14em;font-weight:900;color:#9ff0c5}
+#qraPro .proVeredito.alerta small{color:#ffe09c}#qraPro .proVeredito.prejuizo small{color:#ffc2c2}
+#qraPro .proVeredito strong{display:block;font-size:28px;font-weight:950;margin:6px 0}
+#qraPro .proVeredito p{color:#d6dde5;font-size:14px;margin:0 0 12px}
+#qraPro .proVerNum span{display:block;font-size:10.5px;letter-spacing:.12em;color:#aeb7c2;font-weight:800}
+#qraPro .proVerNum b{display:block;font-size:30px;font-weight:950;color:#30d184}
+#qraPro .proVeredito.alerta .proVerNum b{color:#ffcc66}#qraPro .proVeredito.prejuizo .proVerNum b{color:#ff6363}
+#qraPro .proVerNum em{font-style:normal;font-weight:900;margin-right:8px}
+#qraPro .proVerNum i{font-style:normal;font-size:11px;font-weight:900;border-radius:999px;padding:3px 9px;background:#30d18433;color:#9ff0c5}
+#qraPro .alerta .proVerNum i{background:#ffcc6633;color:#ffe09c}#qraPro .prejuizo .proVerNum i{background:#ff636333;color:#ffc2c2}
+#qraPro .proComp{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+#qraPro .proComp th{font-size:11px;color:#aeb7c2;text-align:right;padding:6px 4px;font-weight:800}
+#qraPro .proComp td{padding:9px 4px;border-bottom:1px solid #ffffff10;text-align:right;font-variant-numeric:tabular-nums}
+#qraPro .proComp td:first-child{text-align:left;color:#aeb7c2}
+#qraPro .proAntt{display:flex;justify-content:space-between;border:1px solid #ffffff14;border-radius:14px;padding:12px;font-size:14px}
+#qraPro .proAntt span{color:#aeb7c2}
+#qraPro .proNota{font-size:12px;color:#8e99a6;margin-top:12px}
