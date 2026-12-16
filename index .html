@@ -1130,6 +1130,7 @@ body{min-width:0!important}
 #qraCalcStage1 .qraVoiceBtn{width:100%!important;min-height:clamp(50px,6.8vh,58px)!important;border-radius:18px!important;border:1px solid #5a6679!important;background:rgba(17,23,38,.82)!important;color:#c8d0dc!important;font-size:clamp(13px,3.6vw,15px)!important;font-weight:600!important;box-shadow:none!important}
 #qraCalcStage1 .qraVoiceBtn:active{background:#171f31!important;border-color:#8792a4!important}
 #qraCalcStage1 .qraVoiceRow p{display:none!important}
+#qraCalcStage1 #voiceBox,#voiceBox{display:none!important}
 #qraCalcStage1 .qraRouteOnlyHint{margin:6px 4px 0!important;text-align:center!important;font-size:10px!important;color:#6f7e90!important;line-height:1.35!important}
 
 /* Etapa 2 */
@@ -1594,7 +1595,7 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
           <span class="qraRouteDot dest"></span>
           <div class="qraRouteField" id="destBox"></div>
         </div>
-        <div id="voiceBox" class="qraVoiceRow">
+        <div id="voiceBox" class="qraVoiceRow" hidden style="display:none!important">
           <button id="btnVoz" class="qraVoiceBtn" onclick="iniciarComandoVoz()">🎤 Falar origem e destino</button>
           <p id="vozStatus" class="mut">Ex.: “origem Mogi das Cruzes, destino São Paulo, depois Fortaleza”.</p>
         </div>
