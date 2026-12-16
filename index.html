@@ -13,22 +13,22 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0b0d11">
+<meta name="theme-color" content="#f3f6f4">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>QRA FRETE — MVP V27 Visual da Apresentação</title>
+<title>RAGAGI PRO — cálculo de frete para transportadoras</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Manrope:wght@700;800&display=swap');
-:root{--bg:#0c0f13;--card:#171c23;--card2:#202733;--line:#333d4b;--txt:#f4f6f8;--mut:#aeb7c2;--brand:#ff8a00;--brand2:#ffd19a;--ok:#30d184;--bad:#ff6363;--warn:#ffcc66}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#252b35,#0b0d11 55%,#050607);color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}html,body{width:100%;overflow-x:hidden}.app{width:100%;max-width:480px;margin:0 auto;min-height:100vh;background:linear-gradient(180deg,#151a21,#0b0d11);padding-bottom:90px;box-shadow:0 0 90px #000}header{position:sticky;top:0;z-index:5;background:rgba(14,17,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12;padding:20px 18px 14px}.head{display:flex;gap:12px;align-items:center}.mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--brand),#ffd27d);display:grid;place-items:center;color:#151515;font-weight:950}.head h1{font-size:20px;margin:0;font-weight:950}.head p{margin:3px 0 0;color:var(--mut);font-size:12px}main{padding:16px}.screen{display:none}.screen.on{display:block}.card{background:linear-gradient(180deg,#ffffff0e,#ffffff06);border:1px solid #ffffff14;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 18px 50px #0007}.flat{box-shadow:none;background:#ffffff08}h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;color:var(--brand2);margin:16px 0 8px}p{line-height:1.45}.mut{color:var(--mut);font-size:13px}label{display:block;margin:12px 0 6px;color:var(--mut);font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.04em}input,select,textarea{width:100%;border:1px solid var(--line);background:#0d1117;color:var(--txt);border-radius:14px;padding:13px 12px;font-size:16px;outline:none}textarea{min-height:125px;font:12px ui-monospace,Menlo,Consolas,monospace}input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px #ff8a0022}.row{display:grid;grid-template-columns:1fr;gap:10px}.btn{width:100%;border:0;border-radius:15px;padding:14px 12px;font-weight:950;font-size:15px;color:#151515;background:linear-gradient(135deg,var(--brand),#ffd27d);box-shadow:0 12px 30px #ff8a0030;cursor:pointer}.btn.sec{background:#242c38;color:var(--txt);border:1px solid var(--line);box-shadow:none}.btn.ghost{background:transparent;color:var(--brand2);border:1px dashed #ffd19a88;box-shadow:none}.btn.bad{background:#ff636322;color:#ffc2c2;border:1px solid #ff636366;box-shadow:none}.btn.small{padding:10px;font-size:13px}.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#0d1015f5;border-top:1px solid #ffffff14;padding:8px}.tab{background:transparent;border:0;color:var(--mut);border-radius:13px;padding:10px 4px;font-size:11px;font-weight:900}.tab.on{background:#ff8a0026;color:var(--brand2)}.suggestWrap{position:relative}.sugs{display:none;position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);max-height:250px;overflow:auto;background:#111722;border:1px solid var(--line);border-radius:15px;box-shadow:0 20px 60px #000b}.sugs.on{display:block}.sug{padding:12px;border-bottom:1px solid #ffffff0e;cursor:pointer}.sug:hover{background:#202733}.sug b{font-size:14px}.sug span{color:var(--brand2)}.sug small{display:block;color:var(--mut);margin-top:2px}.dest{border:1px solid #ffffff14;background:#ffffff08;border-radius:16px;padding:12px;margin:10px 0}.notice{border-left:4px solid var(--brand);background:#ff8a0018;color:#ffe4c5;border-radius:15px;padding:12px;font-size:13px;margin:10px 0}.metric{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff12;font-size:14px}.metric span:first-child{color:var(--mut)}.metric span:last-child{text-align:right;font-weight:900}.big{font-size:36px;font-weight:950;color:var(--brand2);letter-spacing:-1px}.pill{display:inline-flex;margin:4px 4px 4px 0;border:1px solid #ffffff14;border-radius:999px;background:#ffffff0a;padding:7px 10px;font-size:12px;color:var(--mut)}.pill b{color:var(--txt)}.status{margin-top:12px;border-radius:16px;padding:14px;text-align:center;font-weight:950}.status.ok{background:#30d18422;color:#9ff0c5;border:1px solid #30d18466}.status.warn{background:#ffcc6622;color:#ffe09c;border:1px solid #ffcc6666}.status.bad{background:#ff636322;color:#ffc2c2;border:1px solid #ff636366}.hide{display:none!important}.check label{text-transform:none;letter-spacing:0;color:var(--txt);font-size:13px;display:flex;gap:10px;align-items:flex-start}.check input{width:auto;margin-top:3px}.hist{border:1px solid #ffffff14;border-radius:16px;padding:12px;background:#ffffff08;margin:10px 0}.oktxt{color:#9ff0c5}.badtxt{color:#ffc2c2}code{background:#0c0f13;border:1px solid var(--line);border-radius:8px;padding:2px 5px;color:#ffd19a}.actions{display:flex;gap:8px}.actions .btn{flex:1}.anttTable{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}.anttTable th{color:var(--mut);text-transform:uppercase;font-size:11px;text-align:left;padding:8px 6px;border-bottom:1px solid #ffffff20}.anttTable td{padding:8px 6px;border-bottom:1px solid #ffffff10}
+:root{--bg:#f4f7f5;--card:#f8faf9;--card2:#fcfdfc;--line:#e6ece8;--txt:#181e1a;--mut:#415247;--brand:#0b8a4a;--brand2:#087a41;--ok:#087a41;--bad:#b42318;--warn:#9a5b00}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#fdfefd,#f3f6f4 55%,#f1f4f2);color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}html,body{width:100%;overflow-x:hidden}.app{width:100%;max-width:480px;margin:0 auto;min-height:100vh;background:linear-gradient(180deg,#f7f9f8,#f3f6f4);padding-bottom:90px;box-shadow:0 0 90px #eff3f0}header{position:sticky;top:0;z-index:5;background:rgba(245,247,246,0.92);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12;padding:20px 18px 14px}.head{display:flex;gap:12px;align-items:center}.mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--brand),#9a5b00);display:grid;place-items:center;color:#f6f8f6;font-weight:950}.head h1{font-size:20px;margin:0;font-weight:950}.head p{margin:3px 0 0;color:var(--mut);font-size:12px}main{padding:16px}.screen{display:none}.screen.on{display:block}.card{background:linear-gradient(180deg,#ffffff0e,#ffffff06);border:1px solid #ffffff14;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 18px 50px #0007}.flat{box-shadow:none;background:#ffffff08}h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;color:var(--brand2);margin:16px 0 8px}p{line-height:1.45}.mut{color:var(--mut);font-size:13px}label{display:block;margin:12px 0 6px;color:var(--mut);font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.04em}input,select,textarea{width:100%;border:1px solid var(--line);background:#f5f7f6;color:var(--txt);border-radius:14px;padding:13px 12px;font-size:16px;outline:none}textarea{min-height:125px;font:12px ui-monospace,Menlo,Consolas,monospace}input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px #ff8a0022}.row{display:grid;grid-template-columns:1fr;gap:10px}.btn{width:100%;border:0;border-radius:15px;padding:14px 12px;font-weight:950;font-size:15px;color:#f6f8f6;background:linear-gradient(135deg,var(--brand),#9a5b00);box-shadow:0 12px 30px #ff8a0030;cursor:pointer}.btn.sec{background:#fdfefe;color:var(--txt);border:1px solid var(--line);box-shadow:none}.btn.ghost{background:transparent;color:var(--brand2);border:1px dashed #ffd19a88;box-shadow:none}.btn.bad{background:#ff636322;color:#b42318;border:1px solid #ff636366;box-shadow:none}.btn.small{padding:10px;font-size:13px}.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#0d1015f5;border-top:1px solid #ffffff14;padding:8px}.tab{background:transparent;border:0;color:var(--mut);border-radius:13px;padding:10px 4px;font-size:11px;font-weight:900}.tab.on{background:#ff8a0026;color:var(--brand2)}.suggestWrap{position:relative}.sugs{display:none;position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);max-height:250px;overflow:auto;background:#f7f9f8;border:1px solid var(--line);border-radius:15px;box-shadow:0 20px 60px #000b}.sugs.on{display:block}.sug{padding:12px;border-bottom:1px solid #ffffff0e;cursor:pointer}.sug:hover{background:#fcfdfc}.sug b{font-size:14px}.sug span{color:var(--brand2)}.sug small{display:block;color:var(--mut);margin-top:2px}.dest{border:1px solid #ffffff14;background:#ffffff08;border-radius:16px;padding:12px;margin:10px 0}.notice{border-left:4px solid var(--brand);background:#ff8a0018;color:#087a41;border-radius:15px;padding:12px;font-size:13px;margin:10px 0}.metric{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff12;font-size:14px}.metric span:first-child{color:var(--mut)}.metric span:last-child{text-align:right;font-weight:900}.big{font-size:36px;font-weight:950;color:var(--brand2);letter-spacing:-1px}.pill{display:inline-flex;margin:4px 4px 4px 0;border:1px solid #ffffff14;border-radius:999px;background:#ffffff0a;padding:7px 10px;font-size:12px;color:var(--mut)}.pill b{color:var(--txt)}.status{margin-top:12px;border-radius:16px;padding:14px;text-align:center;font-weight:950}.status.ok{background:#30d18422;color:#087a41;border:1px solid #30d18466}.status.warn{background:#ffcc6622;color:#9a5b00;border:1px solid #ffcc6666}.status.bad{background:#ff636322;color:#b42318;border:1px solid #ff636366}.hide{display:none!important}.check label{text-transform:none;letter-spacing:0;color:var(--txt);font-size:13px;display:flex;gap:10px;align-items:flex-start}.check input{width:auto;margin-top:3px}.hist{border:1px solid #ffffff14;border-radius:16px;padding:12px;background:#ffffff08;margin:10px 0}.oktxt{color:#087a41}.badtxt{color:#b42318}code{background:#f4f7f5;border:1px solid var(--line);border-radius:8px;padding:2px 5px;color:#087a41}.actions{display:flex;gap:8px}.actions .btn{flex:1}.anttTable{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}.anttTable th{color:var(--mut);text-transform:uppercase;font-size:11px;text-align:left;padding:8px 6px;border-bottom:1px solid #ffffff20}.anttTable td{padding:8px 6px;border-bottom:1px solid #ffffff10}
 
 .logoMark{
-  background:#fff !important;
+  background:#121714 !important;
   padding:0 !important;
   overflow:hidden;
   display:flex;
   align-items:center;
   justify-content:center;
-  box-shadow:0 8px 24px rgba(255,138,0,.22);
+  box-shadow:0 8px 24px rgba(11,138,74,0.22);
 }
 .logoMark img{
   width:100%;
@@ -41,13 +41,13 @@
 
 .ofertaBanner{
   margin-top:14px;
-  border:1px solid rgba(120,190,255,.30);
+  border:1px solid rgba(0,111,214,0.3);
   background:
-    radial-gradient(circle at top left, rgba(120,190,255,.20), transparent 38%),
-    linear-gradient(135deg, rgba(58,150,255,.22), rgba(22,26,34,.98) 55%, rgba(12,15,19,.98));
+    radial-gradient(circle at top left, rgba(0,111,214,0.2), transparent 38%),
+    linear-gradient(135deg, rgba(0,100,214,0.22), rgba(248,250,248,0.98) 55%, rgba(244,247,245,0.98));
   border-radius:20px;
   padding:16px;
-  box-shadow:0 18px 42px rgba(0,0,0,.34);
+  box-shadow:0 18px 42px rgba(12,26,18,0.136);
   overflow:hidden;
   position:relative;
 }
@@ -55,132 +55,132 @@
   width:48px;
   height:48px;
   border-radius:16px;
-  background:linear-gradient(135deg,#3aa0ff,#8fd3ff);
-  color:#0a1a2b;
+  background:linear-gradient(135deg,#006fd6,#0082d6);
+  color:#f7f9f8;
   font-weight:950;
   display:flex;
   align-items:center;
   justify-content:center;
   font-size:22px;
-  box-shadow:0 10px 28px rgba(58,160,255,.30);
+  box-shadow:0 10px 28px rgba(0,111,214,0.3);
 }
 .ofertaTag{
   display:inline-flex;
-  border:1px solid rgba(255,255,255,.15);
-  background:rgba(255,255,255,.08);
+  border:1px solid rgba(12,26,18,0.15);
+  background:rgba(12,26,18,0.08);
   border-radius:999px;
   padding:7px 10px;
   font-size:12px;
-  color:#d6ecff;
+  color:#0073d6;
   margin:4px 4px 8px 0;
 }
 
 /* ===================== POLIMENTO PREMIUM ===================== */
 body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Arial,sans-serif !important; -webkit-font-smoothing:antialiased}
-.app{background:radial-gradient(ellipse at top, #1a2029 0%, #0b0d11 45%, #060708 100%) !important}
+.app{background:radial-gradient(ellipse at top, #fafbfa 0%, #f3f6f4 45%, #f1f5f2 100%) !important}
 
 header .head h1{
   font-family:'Manrope',sans-serif !important;
-  background:linear-gradient(120deg, #fff 20%, #ffd19a 60%, var(--brand) 100%);
+  background:linear-gradient(120deg, #121714 20%, #087a41 60%, var(--brand) 100%);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent !important;
   letter-spacing:-.3px;
   font-weight:800 !important;
 }
-header{border-bottom:1px solid rgba(255,255,255,.07) !important; box-shadow:0 1px 0 rgba(255,255,255,.03), 0 8px 24px rgba(0,0,0,.25)}
-.mark.logoMark{box-shadow:0 8px 20px rgba(255,138,0,.30), 0 0 0 1px rgba(255,255,255,.08) inset !important}
+header{border-bottom:1px solid rgba(12,26,18,0.07) !important; box-shadow:0 1px 0 rgba(12,26,18,0.03), 0 8px 24px rgba(12,26,18,0.1)}
+.mark.logoMark{box-shadow:0 8px 20px rgba(11,138,74,0.3), 0 0 0 1px rgba(12,26,18,0.08) inset !important}
 
 .card{
-  background:linear-gradient(165deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.02) 45%, rgba(255,255,255,.015) 100%) !important;
-  border:1px solid rgba(255,255,255,.09) !important;
-  box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 24px 60px rgba(0,0,0,.38) !important;
+  background:linear-gradient(165deg, rgba(12,26,18,0.055) 0%, rgba(12,26,18,0.02) 45%, rgba(12,26,18,0.015) 100%) !important;
+  border:1px solid rgba(12,26,18,0.09) !important;
+  box-shadow:0 1px 0 rgba(12,26,18,0.06) inset, 0 24px 60px rgba(12,26,18,0.152) !important;
   position:relative;
 }
-.card.flat{background:rgba(255,255,255,.035) !important; box-shadow:0 1px 0 rgba(255,255,255,.04) inset !important}
+.card.flat{background:rgba(12,26,18,0.035) !important; box-shadow:0 1px 0 rgba(12,26,18,0.04) inset !important}
 h2{font-family:'Manrope',sans-serif !important; font-weight:800 !important; letter-spacing:-.2px}
 h3{font-weight:800 !important; letter-spacing:.01em; opacity:.95}
 
 input,select,textarea{
-  background:rgba(8,11,15,.75) !important;
-  border:1px solid rgba(255,255,255,.10) !important;
+  background:rgba(243,246,244,0.75) !important;
+  border:1px solid rgba(12,26,18,0.1) !important;
   transition:border-color .15s ease, box-shadow .15s ease;
 }
 input:focus,select:focus,textarea:focus{
   border-color:var(--brand) !important;
-  box-shadow:0 0 0 4px rgba(255,138,0,.14) !important;
+  box-shadow:0 0 0 4px rgba(11,138,74,0.14) !important;
 }
 
 .btn{
-  background:linear-gradient(135deg, #ffb347 0%, var(--brand) 55%, #ff7300 100%) !important;
-  box-shadow:0 14px 32px rgba(255,138,0,.28), 0 2px 0 rgba(255,255,255,.25) inset !important;
+  background:linear-gradient(135deg, #9a5b00 0%, var(--brand) 55%, #0b8a4a 100%) !important;
+  box-shadow:0 14px 32px rgba(11,138,74,0.28), 0 2px 0 rgba(12,26,18,0.25) inset !important;
   letter-spacing:.01em;
   transition:transform .12s ease, box-shadow .12s ease, opacity .12s ease;
 }
-.btn:active{transform:scale(.97); box-shadow:0 6px 16px rgba(255,138,0,.22) inset !important}
+.btn:active{transform:scale(.97); box-shadow:0 6px 16px rgba(11,138,74,0.22) inset !important}
 .btn.sec{
-  background:linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,.02)) !important;
-  border:1px solid rgba(255,255,255,.14) !important;
+  background:linear-gradient(165deg, rgba(12,26,18,0.07), rgba(12,26,18,0.02)) !important;
+  border:1px solid rgba(12,26,18,0.14) !important;
 }
-.btn.ghost{border:1px dashed rgba(255,209,154,.45) !important}
+.btn.ghost{border:1px dashed rgba(11,138,74,0.45) !important}
 
 .big{
   font-family:'Manrope',sans-serif !important;
-  background:linear-gradient(120deg, #ffe9c9 0%, var(--brand2) 45%, var(--brand) 100%);
+  background:linear-gradient(120deg, #9a5b00 0%, var(--brand2) 45%, var(--brand) 100%);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent !important;
   font-weight:900 !important;
   letter-spacing:-1.5px !important;
-  filter:drop-shadow(0 4px 18px rgba(255,138,0,.25));
+  filter:drop-shadow(0 4px 18px rgba(11,138,74,0.25));
 }
 .metric{
-  background:rgba(255,255,255,.02);
+  background:rgba(12,26,18,0.02);
   border-radius:12px;
   padding:11px 12px !important;
   margin-bottom:6px !important;
   border-bottom:none !important;
-  border:1px solid rgba(255,255,255,.05);
+  border:1px solid rgba(12,26,18,0.05);
 }
 .metric span:last-child{font-family:'Manrope',sans-serif; font-weight:800 !important}
 .pill{
-  background:rgba(255,255,255,.05) !important;
-  border:1px solid rgba(255,255,255,.10) !important;
+  background:rgba(12,26,18,0.05) !important;
+  border:1px solid rgba(12,26,18,0.1) !important;
   backdrop-filter:blur(6px);
 }
 .status{
-  box-shadow:0 10px 30px rgba(0,0,0,.25);
+  box-shadow:0 10px 30px rgba(12,26,18,0.1);
   border-width:1px !important;
 }
-.status.ok{background:linear-gradient(135deg, rgba(48,209,132,.16), rgba(48,209,132,.06)) !important}
-.status.bad{background:linear-gradient(135deg, rgba(255,99,99,.16), rgba(255,99,99,.06)) !important}
+.status.ok{background:linear-gradient(135deg, rgba(11,138,74,0.16), rgba(11,138,74,0.06)) !important}
+.status.bad{background:linear-gradient(135deg, rgba(180,35,24,0.16), rgba(180,35,24,0.06)) !important}
 
 .tabs{
-  background:rgba(11,13,17,.85) !important;
+  background:rgba(243,246,244,0.85) !important;
   backdrop-filter:blur(18px) saturate(160%);
-  border-top:1px solid rgba(255,255,255,.08) !important;
-  box-shadow:0 -8px 30px rgba(0,0,0,.35);
+  border-top:1px solid rgba(12,26,18,0.08) !important;
+  box-shadow:0 -8px 30px rgba(12,26,18,0.14);
 }
 .tab.on{
-  background:linear-gradient(135deg, rgba(255,138,0,.22), rgba(255,138,0,.08)) !important;
-  box-shadow:0 2px 10px rgba(255,138,0,.18);
+  background:linear-gradient(135deg, rgba(11,138,74,0.22), rgba(11,138,74,0.08)) !important;
+  box-shadow:0 2px 10px rgba(11,138,74,0.18);
 }
 
 #res.card{animation:qraFadeIn .35s ease}
 @keyframes qraFadeIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
 
-.creditBanner,.ofertaBanner{box-shadow:0 20px 46px rgba(0,0,0,.32) !important}
+.creditBanner,.ofertaBanner{box-shadow:0 20px 46px rgba(12,26,18,0.128) !important}
 /* =============================================================== */
 
 .creditBanner{
   margin-top:14px;
-  border:1px solid rgba(255,209,154,.35);
+  border:1px solid rgba(11,138,74,0.35);
   background:
-    radial-gradient(circle at top left, rgba(255,209,154,.25), transparent 38%),
-    linear-gradient(135deg, rgba(255,138,0,.28), rgba(22,26,34,.98) 55%, rgba(12,15,19,.98));
+    radial-gradient(circle at top left, rgba(11,138,74,0.25), transparent 38%),
+    linear-gradient(135deg, rgba(11,138,74,0.28), rgba(248,250,248,0.98) 55%, rgba(244,247,245,0.98));
   border-radius:20px;
   padding:16px;
-  box-shadow:0 18px 42px rgba(0,0,0,.34);
+  box-shadow:0 18px 42px rgba(12,26,18,0.136);
   overflow:hidden;
   position:relative;
 }
@@ -191,7 +191,7 @@ input:focus,select:focus,textarea:focus{
   top:-18px;
   font-size:108px;
   font-weight:950;
-  color:rgba(255,255,255,.07);
+  color:rgba(12,26,18,0.07);
   line-height:1;
 }
 .creditTop{
@@ -205,24 +205,24 @@ input:focus,select:focus,textarea:focus{
   width:48px;
   height:48px;
   border-radius:16px;
-  background:linear-gradient(135deg,var(--brand),#ffd07a);
-  color:#141414;
+  background:linear-gradient(135deg,var(--brand),#9a5b00);
+  color:#f5f8f6;
   font-weight:950;
   display:flex;
   align-items:center;
   justify-content:center;
   font-size:24px;
-  box-shadow:0 10px 28px rgba(255,138,0,.25);
+  box-shadow:0 10px 28px rgba(11,138,74,0.25);
 }
 .creditTitle{
   font-size:17px;
   font-weight:950;
   margin:0;
-  color:#fff1df;
+  color:#087a41;
 }
 .creditSub{
   font-size:12px;
-  color:#ffd9ae;
+  color:#087a41;
   margin:2px 0 0;
 }
 .creditBanner p{
@@ -231,12 +231,12 @@ input:focus,select:focus,textarea:focus{
 }
 .creditTag{
   display:inline-flex;
-  border:1px solid rgba(255,255,255,.15);
-  background:rgba(255,255,255,.08);
+  border:1px solid rgba(12,26,18,0.15);
+  background:rgba(12,26,18,0.08);
   border-radius:999px;
   padding:7px 10px;
   font-size:12px;
-  color:#ffe3bd;
+  color:#9a5b00;
   margin:4px 4px 8px 0;
 }
 
@@ -244,7 +244,7 @@ input:focus,select:focus,textarea:focus{
 .legalModal{
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,.72);
+  background:rgba(12,26,18,0.288);
   z-index:100;
   display:none;
   align-items:flex-end;
@@ -256,10 +256,10 @@ input:focus,select:focus,textarea:focus{
   width:min(480px,100%);
   max-height:86vh;
   overflow:auto;
-  background:linear-gradient(180deg,#1b212a,#101318);
-  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(180deg,#fafbfa,#f5f8f6);
+  border:1px solid rgba(12,26,18,0.12);
   border-radius:22px;
-  box-shadow:0 22px 70px rgba(0,0,0,.55);
+  box-shadow:0 22px 70px rgba(12,26,18,0.22);
   padding:18px;
 }
 .legalBox h2{margin-top:0}
@@ -267,7 +267,7 @@ input:focus,select:focus,textarea:focus{
 .legalText{
   font-size:13px;
   line-height:1.48;
-  color:#e8edf3;
+  color:#1e2620;
 }
 .legalText ul{padding-left:18px}
 .legalActions{
@@ -276,7 +276,7 @@ input:focus,select:focus,textarea:focus{
   gap:10px;
   position:sticky;
   bottom:-18px;
-  background:linear-gradient(180deg,rgba(16,19,24,.1),#101318 40%);
+  background:linear-gradient(180deg,rgba(245,248,246,0.1),#f5f8f6 40%);
   padding-top:12px;
 }
 
@@ -285,7 +285,7 @@ input:focus,select:focus,textarea:focus{
   position:fixed;
   inset:0;
   z-index:200;
-  background:radial-gradient(circle at top,#27303b,#0b0d11 58%,#050607);
+  background:radial-gradient(circle at top,#fefffe,#f3f6f4 58%,#f1f4f2);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -295,10 +295,10 @@ input:focus,select:focus,textarea:focus{
 .authBox{
   width:min(440px,100%);
   background:linear-gradient(180deg,#ffffff0e,#ffffff05);
-  border:1px solid rgba(255,255,255,.13);
+  border:1px solid rgba(12,26,18,0.13);
   border-radius:26px;
   padding:20px;
-  box-shadow:0 28px 90px rgba(0,0,0,.55);
+  box-shadow:0 28px 90px rgba(12,26,18,0.22);
 }
 .authLogo{
   width:170px;
@@ -306,9 +306,9 @@ input:focus,select:focus,textarea:focus{
   display:block;
   margin:0 auto 14px;
   border-radius:20px;
-  background:#fff;
+  background:#121714;
   padding:8px;
-  box-shadow:0 18px 48px rgba(0,0,0,.24);
+  box-shadow:0 18px 48px rgba(12,26,18,0.096);
 }
 .authTitle{
   font-size:24px;
@@ -331,15 +331,15 @@ input:focus,select:focus,textarea:focus{
 }
 .authTabs button{
   border:1px solid var(--line);
-  background:#202733;
+  background:#fcfdfc;
   color:var(--txt);
   border-radius:14px;
   padding:12px;
   font-weight:900;
 }
 .authTabs button.on{
-  background:linear-gradient(135deg,var(--brand),#ffd07a);
-  color:#141414;
+  background:linear-gradient(135deg,var(--brand),#9a5b00);
+  color:#f5f8f6;
   border-color:transparent;
 }
 .authPane{display:none}
@@ -360,35 +360,35 @@ input:focus,select:focus,textarea:focus{
    Mantém toda a operação e aproxima o app do mock mostrado ao banco
    ============================ */
 :root{
-  --bg:#05070a !important;
-  --card:#0b1017 !important;
-  --card2:#101823 !important;
-  --line:rgba(255,255,255,.09) !important;
-  --txt:#f7f9fc !important;
-  --mut:#95a7ba !important;
-  --brand:#ff6a00 !important;
-  --brand2:#ffb14d !important;
-  --ok:#7ceb9d !important;
-  --bad:#ff8f8f !important;
-  --warn:#ffb74a !important;
+  --bg:#f1f5f2 !important;
+  --card:#f4f7f5 !important;
+  --card2:#f7f9f8 !important;
+  --line:rgba(12,26,18,0.09) !important;
+  --txt:#161b18 !important;
+  --mut:#4c6053 !important;
+  --brand:#0b8a4a !important;
+  --brand2:#12a058 !important;
+  --ok:#087a41 !important;
+  --bad:#b42318 !important;
+  --warn:#9a5b00 !important;
 }
 body{
   background:
-    radial-gradient(circle at 18% 0%, rgba(255,106,0,.18), transparent 24%),
-    radial-gradient(circle at 100% 100%, rgba(255,106,0,.08), transparent 22%),
-    linear-gradient(180deg,#040608 0%,#0a0d12 42%,#05070a 100%) !important;
+    radial-gradient(circle at 18% 0%, rgba(11,138,74,0.18), transparent 24%),
+    radial-gradient(circle at 100% 100%, rgba(11,138,74,0.08), transparent 22%),
+    linear-gradient(180deg,#f1f4f2 0%,#f3f6f4 42%,#f1f5f2 100%) !important;
 }
 .app{
   max-width:430px !important;
   min-height:100vh !important;
   background:
-    linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)),
-    linear-gradient(180deg,#0a0f16 0%, #0b1118 100%) !important;
-  border-left:1px solid rgba(255,255,255,.07);
-  border-right:1px solid rgba(255,255,255,.07);
+    linear-gradient(180deg, rgba(12,26,18,0.03), rgba(12,26,18,0.01)),
+    linear-gradient(180deg,#f4f7f5 0%, #f4f7f5 100%) !important;
+  border-left:1px solid rgba(12,26,18,0.07);
+  border-right:1px solid rgba(12,26,18,0.07);
   box-shadow:
-    0 30px 90px rgba(0,0,0,.45),
-    inset 0 1px 0 rgba(255,255,255,.03) !important;
+    0 30px 90px rgba(12,26,18,0.18),
+    inset 0 1px 0 rgba(12,26,18,0.03) !important;
   position:relative;
 }
 .homeIndicator{
@@ -402,7 +402,7 @@ body{
   width:134px;
   height:5px;
   border-radius:999px;
-  background:rgba(255,255,255,.55);
+  background:rgba(12,26,18,0.55);
 }
 .app{-webkit-tap-highlight-color:transparent}
 .btn, .tab, .authTabs button, .iconMini{transition:transform .12s ease, opacity .12s ease}
@@ -414,17 +414,17 @@ body{
   align-items:center;
   justify-content:space-between;
   padding:14px 16px 8px;
-  background:linear-gradient(180deg, rgba(8,12,17,.98), rgba(8,12,17,.78));
+  background:linear-gradient(180deg, rgba(243,246,244,0.98), rgba(243,246,244,0.78));
   position:sticky;
   top:34px;
   z-index:30;
   backdrop-filter: blur(12px);
-  border-bottom:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(12,26,18,0.06);
 }
 .iconMini{
   border:0;
   background:transparent;
-  color:#eef3f9;
+  color:#1a211c;
   font-size:21px;
   line-height:1;
   width:34px;
@@ -438,18 +438,18 @@ body{
   letter-spacing:.03em;
 }
 .mockBrandDot{
-  color:#fff3e2;
+  color:#9a5b00;
   font-size:22px;
 }
 .mockBrandText{
-  color:#ff7a12;
+  color:#0b8a4a;
   font-size:15px;
   margin-top:5px;
   letter-spacing:.12em;
 }
 header{
-  background:linear-gradient(180deg, rgba(10,16,23,.92), rgba(10,16,23,.74)) !important;
-  border-bottom:1px solid rgba(255,255,255,.05) !important;
+  background:linear-gradient(180deg, rgba(244,247,245,0.92), rgba(244,247,245,0.74)) !important;
+  border-bottom:1px solid rgba(12,26,18,0.05) !important;
   padding:14px 16px 12px !important;
   position:sticky;
   top:0;
@@ -465,18 +465,18 @@ header{
   border-radius:18px !important;
   overflow:hidden;
   box-shadow:
-    0 14px 28px rgba(0,0,0,.25),
-    0 0 0 1px rgba(255,255,255,.08) !important;
+    0 14px 28px rgba(12,26,18,0.1),
+    0 0 0 1px rgba(12,26,18,0.08) !important;
 }
 .head h1{
   font-size:22px !important;
   font-weight:1000 !important;
   margin:0 0 3px !important;
-  color:#fff7ee !important;
+  color:#087a41 !important;
 }
 .head p{
   margin:0 !important;
-  color:#8ea1b4 !important;
+  color:#506657 !important;
   font-size:12px !important;
 }
 .logoutBtn{
@@ -495,37 +495,37 @@ main{
 }
 .card{
   background:
-    linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.015)),
-    linear-gradient(180deg, #0b1118, #0a0f16) !important;
-  border:1px solid rgba(255,255,255,.08) !important;
+    linear-gradient(180deg, rgba(12,26,18,0.035), rgba(12,26,18,0.015)),
+    linear-gradient(180deg, #f4f7f5, #f4f7f5) !important;
+  border:1px solid rgba(12,26,18,0.08) !important;
   border-radius:22px !important;
   box-shadow:
-    0 20px 40px rgba(0,0,0,.24),
-    inset 0 1px 0 rgba(255,255,255,.03) !important;
+    0 20px 40px rgba(12,26,18,0.096),
+    inset 0 1px 0 rgba(12,26,18,0.03) !important;
   padding:16px !important;
   margin-bottom:14px !important;
 }
 .card.flat{
   background:
-    linear-gradient(180deg, rgba(255,255,255,.028), rgba(255,255,255,.012)),
-    linear-gradient(180deg, #0b1117, #0a0e14) !important;
+    linear-gradient(180deg, rgba(12,26,18,0.028), rgba(12,26,18,0.012)),
+    linear-gradient(180deg, #f4f7f5, #f4f6f5) !important;
 }
 h2{
   margin:0 0 6px !important;
   font-size:19px !important;
   font-weight:900 !important;
-  color:#fff7ed !important;
+  color:#087a41 !important;
 }
 h3{
   margin:14px 0 8px !important;
   font-size:15px !important;
-  color:#fff3e1 !important;
+  color:#9a5b00 !important;
 }
 .mut, .muted, p{
-  color:#92a4b6 !important;
+  color:#4e6355 !important;
 }
 label{
-  color:#ff8d30 !important;
+  color:#12a058 !important;
   font-size:11px !important;
   font-weight:900 !important;
   text-transform:none !important;
@@ -534,63 +534,63 @@ label{
 }
 input, select, textarea{
   background:
-    linear-gradient(180deg, rgba(255,255,255,.028), rgba(255,255,255,.012)),
-    #0d141c !important;
-  border:1px solid rgba(255,255,255,.10) !important;
+    linear-gradient(180deg, rgba(12,26,18,0.028), rgba(12,26,18,0.012)),
+    #f5f8f6 !important;
+  border:1px solid rgba(12,26,18,0.1) !important;
   border-radius:14px !important;
-  color:#fff !important;
+  color:#121714 !important;
   min-height:48px !important;
   padding:12px 14px !important;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.02),
-    inset 0 -12px 18px rgba(0,0,0,.12) !important;
+    inset 0 1px 0 rgba(12,26,18,0.02),
+    inset 0 -12px 18px rgba(12,26,18,0.048) !important;
 }
 input::placeholder, textarea::placeholder{
-  color:#7d90a5 !important;
+  color:#5b7363 !important;
 }
 input:focus, select:focus, textarea:focus{
-  border-color:rgba(255,106,0,.44) !important;
-  box-shadow:0 0 0 3px rgba(255,106,0,.12) !important;
+  border-color:rgba(11,138,74,0.44) !important;
+  box-shadow:0 0 0 3px rgba(11,138,74,0.12) !important;
 }
 .row{gap:10px !important}
 .actions{gap:10px !important}
 .btn{
   min-height:48px !important;
   border-radius:14px !important;
-  background:linear-gradient(180deg,#ff780f,#ff5a00) !important;
-  color:#fff !important;
+  background:linear-gradient(180deg,#0b8a4a,#0b8a4a) !important;
+  color:#121714 !important;
   border:0 !important;
   font-weight:900 !important;
   box-shadow:
-    0 12px 24px rgba(255,106,0,.18),
-    inset 0 1px 0 rgba(255,255,255,.18) !important;
+    0 12px 24px rgba(11,138,74,0.18),
+    inset 0 1px 0 rgba(12,26,18,0.18) !important;
 }
 .btn.sec{
-  background:linear-gradient(180deg, #151d27, #111821) !important;
-  color:#f1f6fb !important;
-  border:1px solid rgba(255,255,255,.10) !important;
+  background:linear-gradient(180deg, #f8faf9, #f7f9f8) !important;
+  color:#181e1a !important;
+  border:1px solid rgba(12,26,18,0.1) !important;
   box-shadow:none !important;
 }
 .btn.ghost{
   background:transparent !important;
-  color:#ff9a4d !important;
-  border:1px dashed rgba(255,154,77,.34) !important;
+  color:#12a058 !important;
+  border:1px dashed rgba(11,138,74,0.34) !important;
   box-shadow:none !important;
 }
 .notice{
   background:
-    linear-gradient(180deg, rgba(255,106,0,.09), rgba(255,106,0,.03)),
-    rgba(255,255,255,.01) !important;
-  border:1px solid rgba(255,106,0,.22) !important;
-  border-left:3px solid #ff6a00 !important;
+    linear-gradient(180deg, rgba(11,138,74,0.09), rgba(11,138,74,0.03)),
+    rgba(12,26,18,0.01) !important;
+  border:1px solid rgba(11,138,74,0.22) !important;
+  border-left:3px solid #0b8a4a !important;
   border-radius:16px !important;
-  color:#ffe2c3 !important;
+  color:#087a41 !important;
 }
 .metric{
   background:
-    linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015)),
-    #0c1218 !important;
-  border:1px solid rgba(255,255,255,.08) !important;
+    linear-gradient(180deg, rgba(12,26,18,0.03), rgba(12,26,18,0.015)),
+    #f5f7f6 !important;
+  border:1px solid rgba(12,26,18,0.08) !important;
   border-radius:14px !important;
   padding:12px 14px !important;
   margin-bottom:8px !important;
@@ -605,11 +605,11 @@ input:focus, select:focus, textarea:focus{
   text-align:right;
 }
 .metric span:first-child{
-  color:#95a8bb !important;
+  color:#4b6052 !important;
   font-size:12px !important;
 }
 .metric span:last-child{
-  color:#fff4e2 !important;
+  color:#9a5b00 !important;
   font-size:17px !important;
   font-weight:900 !important;
 }
@@ -618,24 +618,24 @@ input:focus, select:focus, textarea:focus{
 }
 .sugs{
   border-radius:16px !important;
-  background:#0d141c !important;
-  border:1px solid rgba(255,255,255,.08) !important;
-  box-shadow:0 16px 40px rgba(0,0,0,.24) !important;
+  background:#f5f8f6 !important;
+  border:1px solid rgba(12,26,18,0.08) !important;
+  box-shadow:0 16px 40px rgba(12,26,18,0.096) !important;
 }
 .sug{
-  border-bottom:1px solid rgba(255,255,255,.05) !important;
+  border-bottom:1px solid rgba(12,26,18,0.05) !important;
 }
 .sug b{
-  color:#ff9d55 !important;
+  color:#12a058 !important;
 }
 .tabs{
-  background:linear-gradient(180deg, rgba(11,16,22,.92), rgba(9,13,18,.98)) !important;
-  border-top:1px solid rgba(255,255,255,.06) !important;
+  background:linear-gradient(180deg, rgba(244,247,245,0.92), rgba(243,246,244,0.98)) !important;
+  border-top:1px solid rgba(12,26,18,0.06) !important;
   backdrop-filter: blur(14px);
-  box-shadow:0 -14px 28px rgba(0,0,0,.22);
+  box-shadow:0 -14px 28px rgba(12,26,18,0.088);
 }
 .tab{
-  color:#899db1 !important;
+  color:#53695a !important;
   font-weight:850 !important;
   font-size:10.5px !important;
   display:flex !important;
@@ -647,44 +647,44 @@ input:focus, select:focus, textarea:focus{
 }
 .tabIco{font-size:20px;line-height:1;filter:grayscale(1) opacity(.7)}
 .tab.on{
-  color:#fff3e0 !important;
+  color:#9a5b00 !important;
   position:relative;
 }
 .tab.on .tabIco{filter:none;opacity:1}
 #telMsg,#cpfMsg,#cepMsg,#consBancoStatus{
   font-size:11px !important;
-  color:#7d90a5 !important;
+  color:#5b7363 !important;
 }
 #placaDados h3{
   margin-top:0 !important;
 }
 #sCad .card > p.mut:first-of-type,
 #sCalc .card > p.mut:first-of-type{
-  color:#8fa0b1 !important;
+  color:#516758 !important;
   margin:0 0 12px !important;
 }
 #altoBox{
   border-radius:18px !important;
 }
 .check label{
-  color:#dce6f2 !important;
+  color:#3a679c !important;
   font-weight:600 !important;
 }
 .authOverlay{
   background:
-    radial-gradient(circle at 18% 0%, rgba(255,106,0,.16), transparent 24%),
-    linear-gradient(180deg,#05070a 0%,#0b1117 58%,#07090d 100%) !important;
+    radial-gradient(circle at 18% 0%, rgba(11,138,74,0.16), transparent 24%),
+    linear-gradient(180deg,#f1f5f2 0%,#f4f7f5 58%,#f2f5f3 100%) !important;
 }
 .authBox{
   width:min(420px,100%) !important;
   background:
-    linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.018)),
-    linear-gradient(180deg, #0a1016, #0b1016) !important;
-  border:1px solid rgba(255,255,255,.08) !important;
+    linear-gradient(180deg, rgba(12,26,18,0.045), rgba(12,26,18,0.018)),
+    linear-gradient(180deg, #f4f7f5, #f4f7f5) !important;
+  border:1px solid rgba(12,26,18,0.08) !important;
   border-radius:30px !important;
   box-shadow:
-    0 30px 100px rgba(0,0,0,.52),
-    inset 0 1px 0 rgba(255,255,255,.04) !important;
+    0 30px 100px rgba(12,26,18,0.208),
+    inset 0 1px 0 rgba(12,26,18,0.04) !important;
   padding:22px !important;
 }
 .authLogo{
@@ -698,28 +698,28 @@ input:focus, select:focus, textarea:focus{
 }
 .authTitle{
   font-size:28px !important;
-  color:#fff7ef !important;
+  color:#087a41 !important;
   margin-bottom:6px !important;
 }
 .authBadge{
   margin:0 auto 16px;
   text-align:center;
-  color:#ff9a4d;
+  color:#12a058;
   font-size:12px;
   font-weight:700;
 }
 .authSub{
-  color:#94a7bb !important;
+  color:#4c6053 !important;
 }
 .authTabs button{
-  background:#111922 !important;
-  border:1px solid rgba(255,255,255,.08) !important;
-  color:#dbe7f2 !important;
+  background:#f7f9f8 !important;
+  border:1px solid rgba(12,26,18,0.08) !important;
+  color:#396d9d !important;
   border-radius:14px !important;
 }
 .authTabs button.on{
-  background:linear-gradient(180deg,#ff780f,#ff5a00) !important;
-  color:#fff !important;
+  background:linear-gradient(180deg,#0b8a4a,#0b8a4a) !important;
+  color:#121714 !important;
   border-color:transparent !important;
 }
 .authPane .btn{
@@ -729,7 +729,7 @@ input:focus, select:focus, textarea:focus{
   margin-top:10px !important;
 }
 #authOverlay label{
-  color:#cfd9e5 !important;
+  color:#2a362e !important;
   font-size:12px !important;
 }
 #authOverlay input{
@@ -747,24 +747,24 @@ input:focus, select:focus, textarea:focus{
    Camada somente de apresentação/navegação. Motor funcional intacto.
    ============================================================ */
 :root{
-  --qra-orange:#ff6a00;
-  --qra-orange2:#ff7b18;
-  --qra-bg:#070b10;
-  --qra-card:#0d141c;
-  --qra-card2:#111b25;
-  --qra-line:rgba(255,255,255,.085);
-  --qra-text:#f6f8fb;
-  --qra-muted:#91a2b3;
+  --qra-orange:#0b8a4a;
+  --qra-orange2:#0b8a4a;
+  --qra-bg:#f3f6f4;
+  --qra-card:#f5f8f6;
+  --qra-card2:#f7f9f8;
+  --qra-line:rgba(12,26,18,0.085);
+  --qra-text:#161c18;
+  --qra-muted:#4f6557;
 }
 html{scroll-behavior:smooth}
 body{background:var(--qra-bg)!important}
 .app{padding-bottom:94px!important}
-header{position:sticky!important;top:0;z-index:90;backdrop-filter:blur(18px);background:rgba(6,10,14,.88)!important;border-bottom:1px solid rgba(255,255,255,.055)!important}
-header .head p{font-size:11px!important;color:#8495a7!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58vw}
+header{position:sticky!important;top:0;z-index:90;backdrop-filter:blur(18px);background:rgba(242,245,243,0.88)!important;border-bottom:1px solid rgba(12,26,18,0.055)!important}
+header .head p{font-size:11px!important;color:#586f60!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58vw}
 .logoutBtn{min-height:38px!important;padding:8px 12px!important;border-radius:12px!important}
-.tabs{grid-template-columns:repeat(3,1fr)!important;gap:4px!important;padding:9px 12px calc(9px + env(safe-area-inset-bottom))!important;background:rgba(8,12,17,.94)!important;backdrop-filter:blur(20px)!important;border-top:1px solid rgba(255,255,255,.08)!important}
+.tabs{grid-template-columns:repeat(3,1fr)!important;gap:4px!important;padding:9px 12px calc(9px + env(safe-area-inset-bottom))!important;background:rgba(243,246,244,0.94)!important;backdrop-filter:blur(20px)!important;border-top:1px solid rgba(12,26,18,0.08)!important}
 .tab{min-height:54px!important;border-radius:15px!important}
-.tab.on{background:rgba(255,106,0,.13)!important;color:#ff8b37!important}
+.tab.on{background:rgba(11,138,74,0.13)!important;color:#12a058!important}
 .tabIco{font-size:20px!important}
 main{padding:12px 12px 6px!important}
 .screen.on{animation:qraFade .22s ease-out}
@@ -774,34 +774,34 @@ main{padding:12px 12px 6px!important}
 .qraCalcIntro{padding-top:4px!important}
 .qraCalcIntro,#qraCalcStage1{zoom:.9}
 @media(max-width:390px){#qraCalcStage2 .qraStageTop{gap:8px!important;margin-bottom:4px!important}#qraCalcStage2 .qraStageBack{width:38px!important;height:38px!important;flex:0 0 38px!important}#qraCalcStage2 .qraChoiceField{min-height:38px!important;padding:5px 11px 6px!important}#qraCalcStage2 .qraChoiceField label{font-size:8.5px!important}#qraCalcStage2 .qraChoiceField select,#qraCalcStage2 .qraChoiceField input{font-size:12px!important;min-height:18px!important}#qraCalcStage2 .qraConfirmCalculate{min-height:40px!important;font-size:12px!important}}
-.qraScreenIntro h2{font-size:29px!important;line-height:1.05!important;margin:4px 0 7px!important;letter-spacing:-.8px;color:#fff!important}
+.qraScreenIntro h2{font-size:29px!important;line-height:1.05!important;margin:4px 0 7px!important;letter-spacing:-.8px;color:#121714!important}
 .qraScreenIntro p{margin:0;color:var(--qra-muted);font-size:13px;line-height:1.45}
-.qraEyebrow{display:block;color:#ff8530;font-size:10px;letter-spacing:1.8px;font-weight:900;margin-bottom:8px}
+.qraEyebrow{display:block;color:#12a058;font-size:10px;letter-spacing:1.8px;font-weight:900;margin-bottom:8px}
 .qraCalcIntro{display:block}
-.qraCalcIntro #creditosInfo{display:block;text-align:left;font-size:11px!important;max-width:none;margin:6px 0 0!important;color:#8ea1b3!important}
+.qraCalcIntro #creditosInfo{display:block;text-align:left;font-size:11px!important;max-width:none;margin:6px 0 0!important;color:#506658!important}
 
 .card{border-radius:22px!important}
-.qraRouteCard,.qraOfferCard,.qraOperationCard,.qraProfileStep{background:linear-gradient(180deg,rgba(255,255,255,.038),rgba(255,255,255,.016)),var(--qra-card)!important;border:1px solid var(--qra-line)!important;box-shadow:0 14px 35px rgba(0,0,0,.18)!important}
+.qraRouteCard,.qraOfferCard,.qraOperationCard,.qraProfileStep{background:linear-gradient(180deg,rgba(12,26,18,0.038),rgba(12,26,18,0.016)),var(--qra-card)!important;border:1px solid var(--qra-line)!important;box-shadow:0 14px 35px rgba(12,26,18,0.072)!important}
 .qraRouteCard{padding:10px 16px 13px!important;position:relative;margin-bottom:11px!important}
 .qraRouteLine{display:grid;grid-template-columns:22px 1fr;gap:10px;position:relative;align-items:center}
 .qraRouteField{min-width:0}
-.qraRouteField label,.qraRouteCard #destBox>label{display:block;margin:0 0 3px!important;font-size:10px!important;letter-spacing:1.25px!important;color:#7f91a2!important;font-weight:900!important}
-.qraRouteField input,.qraRouteCard #destBox input{border:0!important;background:transparent!important;padding:5px 2px 9px!important;min-height:40px!important;font-size:19px!important;font-weight:760!important;color:#fff!important;box-shadow:none!important}
-.qraRouteField input::placeholder,.qraRouteCard #destBox input::placeholder{color:#526170!important;font-weight:650}
-.qraRouteDot,.qraRouteDot.origin,.qraRouteDot.dest{width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;border-radius:50%!important;display:block!important;justify-self:center!important;align-self:center!important;position:relative!important;z-index:2!important;background:#ff6a00!important;box-shadow:0 0 0 4px rgba(255,106,0,.14)!important;transform:none!important}
-.qraRouteStem{height:18px;border-left:2px dashed rgba(255,255,255,.16);margin-left:10px}
-.qraRouteLine.destination{border-top:1px solid rgba(255,255,255,.06);padding-top:9px}
+.qraRouteField label,.qraRouteCard #destBox>label{display:block;margin:0 0 3px!important;font-size:10px!important;letter-spacing:1.25px!important;color:#5b7463!important;font-weight:900!important}
+.qraRouteField input,.qraRouteCard #destBox input{border:0!important;background:transparent!important;padding:5px 2px 9px!important;min-height:40px!important;font-size:19px!important;font-weight:760!important;color:#121714!important;box-shadow:none!important}
+.qraRouteField input::placeholder,.qraRouteCard #destBox input::placeholder{color:#c7d4cb!important;font-weight:650}
+.qraRouteDot,.qraRouteDot.origin,.qraRouteDot.dest{width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;border-radius:50%!important;display:block!important;justify-self:center!important;align-self:center!important;position:relative!important;z-index:2!important;background:#0b8a4a!important;box-shadow:0 0 0 4px rgba(11,138,74,0.14)!important;transform:none!important}
+.qraRouteStem{height:18px;border-left:2px dashed rgba(12,26,18,0.16);margin-left:10px}
+.qraRouteLine.destination{border-top:1px solid rgba(12,26,18,0.06);padding-top:9px}
 .qraRouteCard #destBox{width:100%}
-.qraVoiceRow{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.065);display:flex;align-items:center;gap:9px}
-.qraVoiceBtn{appearance:none;border:1px solid rgba(255,130,45,.32);background:rgba(255,106,0,.08);color:#ff9b56;border-radius:999px;padding:9px 12px;font-size:11px;font-weight:800;white-space:nowrap}
+.qraVoiceRow{margin-top:10px;padding-top:10px;border-top:1px solid rgba(12,26,18,0.065);display:flex;align-items:center;gap:9px}
+.qraVoiceBtn{appearance:none;border:1px solid rgba(11,138,74,0.32);background:rgba(11,138,74,0.08);color:#12a058;border-radius:999px;padding:9px 12px;font-size:11px;font-weight:800;white-space:nowrap}
 .qraVoiceRow p{margin:0!important;font-size:10px!important;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 
 .qraOfferCard{padding:15px 16px!important;margin-bottom:11px!important}
-.qraOfferCard>label{margin:0 0 7px!important;font-size:10px!important;letter-spacing:1.2px!important;color:#899aaa!important}
-.qraMoneyInput{display:flex;align-items:center;gap:7px;background:#080d12;border:1px solid rgba(255,255,255,.09);border-radius:17px;padding:0 14px}
-.qraMoneyInput>span{font-size:17px;font-weight:900;color:#ff8b3e}
-.qraMoneyInput input{margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;font-size:28px!important;font-weight:900!important;letter-spacing:-.7px!important;padding:11px 0!important;min-height:58px!important;color:#fff!important}
-.qraOfferCard small{display:block;color:#657686;margin-top:7px;font-size:10px}
+.qraOfferCard>label{margin:0 0 7px!important;font-size:10px!important;letter-spacing:1.2px!important;color:#556c5d!important}
+.qraMoneyInput{display:flex;align-items:center;gap:7px;background:#f3f6f4;border:1px solid rgba(12,26,18,0.09);border-radius:17px;padding:0 14px}
+.qraMoneyInput>span{font-size:17px;font-weight:900;color:#12a058}
+.qraMoneyInput input{margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;font-size:28px!important;font-weight:900!important;letter-spacing:-.7px!important;padding:11px 0!important;min-height:58px!important;color:#121714!important}
+.qraOfferCard small{display:block;color:#6d8a77;margin-top:7px;font-size:10px}
 
 .qraCalcStage{display:none}
 .qraCalcStage.on{display:block;animation:qraStageIn .24s ease-out}
@@ -811,10 +811,10 @@ main{padding:12px 12px 6px!important}
 #qraCalcStage2{padding-bottom:6px!important}
 @keyframes qraStageIn{from{opacity:.15;transform:translateX(14px)}to{opacity:1;transform:none}}
 .qraStageTop{display:flex;gap:10px;align-items:center;margin:0 3px 8px}
-.qraStageBack{width:42px;height:42px;flex:0 0 42px;border-radius:14px;border:1px solid rgba(255,255,255,.10);background:rgba(15,22,31,.92)!important;color:#fff;font-size:22px;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 24px rgba(0,0,0,.16)}
+.qraStageBack{width:42px;height:42px;flex:0 0 42px;border-radius:14px;border:1px solid rgba(12,26,18,0.1);background:rgba(246,248,247,0.92)!important;color:#121714;font-size:22px;font-weight:900;box-shadow:inset 0 1px 0 rgba(12,26,18,0.04),0 10px 24px rgba(12,26,18,0.064)}
 .qraStageTop .qraEyebrow{margin-bottom:3px}
-.qraStageTop h3{margin:0!important;font-size:17px!important;line-height:1.02;color:#fff!important;letter-spacing:-0.25px!important}
-.qraStageTop p{margin:2px 0 0!important;font-size:10px!important;color:#7e91a2!important}
+.qraStageTop h3{margin:0!important;font-size:17px!important;line-height:1.02;color:#121714!important;letter-spacing:-0.25px!important}
+.qraStageTop p{margin:2px 0 0!important;font-size:10px!important;color:#5b7464!important}
 #qraCalcStage1 .qraOfferCard{margin-bottom:0!important}
 .qraCalcShell.qraStageTwo .qraCalcIntro{display:none}
 /* V4.6: modo de resultado determinístico */
@@ -825,17 +825,17 @@ main{padding:12px 12px 6px!important}
 #sCalc.qraResultMode{display:block!important}
 
 .qraConfirmTop{margin-bottom:10px!important}
-.qraConfirmCard{padding:14px!important;margin:0 0 10px!important;background:linear-gradient(180deg,rgba(255,106,0,.045),rgba(255,255,255,.018)),var(--qra-card)!important;border:1px solid rgba(255,255,255,.085)!important}
+.qraConfirmCard{padding:14px!important;margin:0 0 10px!important;background:linear-gradient(180deg,rgba(11,138,74,0.045),rgba(12,26,18,0.018)),var(--qra-card)!important;border:1px solid rgba(12,26,18,0.085)!important}
 .qraConfirmTruck{display:grid;grid-template-columns:42px 1fr 28px;gap:11px;align-items:center}
 .qraConfirmTruckText{min-width:0}
-.qraConfirmTruckText b{display:block;color:#fff;font-size:16px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qraConfirmTruckText small{display:block;color:#899bab;font-size:11px;line-height:1.25;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qraConfirmOk{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.24);color:#7de6aa;font-weight:950;font-size:14px}
+.qraConfirmTruckText b{display:block;color:#121714;font-size:16px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qraConfirmTruckText small{display:block;color:#556c5c;font-size:11px;line-height:1.25;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qraConfirmOk{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(11,138,74,0.12);border:1px solid rgba(11,138,74,0.24);color:#087a41;font-weight:950;font-size:14px}
 .qraConfirmMiniGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.qraConfirmMiniGrid>div{padding:10px 11px;border-radius:14px;background:rgba(255,255,255,.026);border:1px solid rgba(255,255,255,.055)}
-.qraConfirmMiniGrid span{display:block;color:#748899;font-size:9px;font-weight:850;text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px}
-.qraConfirmMiniGrid b{display:block;color:#eaf1f6;font-size:13px}
-.qraEditDetailsBtn{width:100%;min-height:42px;margin-top:10px;border-radius:13px;border:1px solid rgba(255,127,42,.24);background:rgba(255,106,0,.065);color:#ff9a53;font-size:12px;font-weight:900}
+.qraConfirmMiniGrid>div{padding:10px 11px;border-radius:14px;background:rgba(12,26,18,0.026);border:1px solid rgba(12,26,18,0.055)}
+.qraConfirmMiniGrid span{display:block;color:#617c6a;font-size:9px;font-weight:850;text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px}
+.qraConfirmMiniGrid b{display:block;color:#1c231e;font-size:13px}
+.qraEditDetailsBtn{width:100%;min-height:42px;margin-top:10px;border-radius:13px;border:1px solid rgba(11,138,74,0.24);background:rgba(11,138,74,0.065);color:#12a058;font-size:12px;font-weight:900}
 #qraCalcStage2 .qraEditableOperation{display:none;margin:0 0 10px!important}
 #qraCalcStage2 .qraEditableOperation[open]{display:block}
 #qraCalcStage2 .qraEditableOperation>summary{display:none}
@@ -847,138 +847,138 @@ main{padding:12px 12px 6px!important}
 .qraInlineChoices{padding:4px 0 6px!important;margin-bottom:6px!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .qraInlineChoices>summary{display:none!important}
 .qraInlineChoices .qraAdvancedBody{padding:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px!important}.qraInlineChoices .qraChoiceField.qraFull{grid-column:1 / -1!important}.qraInlineChoices #eixosHint{grid-column:1 / -1!important}
-.qraChoiceField{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02)),#0f1721!important;border:1px solid rgba(122,148,173,.15)!important;border-radius:18px!important;padding:6px 12px 7px!important;min-height:46px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;position:relative!important;cursor:pointer!important;transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 18px rgba(0,0,0,.10)!important}.qraChoiceField:active{transform:scale(.995)}.qraChoiceField:focus-within{border-color:rgba(255,122,24,.36)!important;box-shadow:0 0 0 3px rgba(255,106,0,.08)!important, inset 0 1px 0 rgba(255,255,255,.035),0 8px 18px rgba(0,0,0,.10)!important}.qraChoiceField.isSelect::after{content:"⌄";position:absolute;right:13px;top:50%;transform:translateY(-3px);font-size:16px;font-weight:900;color:#f5f7fa;pointer-events:none;opacity:.9}
-.qraChoiceField label{margin:0 0 2px!important;font-size:9px!important;letter-spacing:.95px!important;color:#96adc3!important;font-weight:900!important}
-.qraChoiceField select,.qraChoiceField input{margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0 24px 0 0!important;min-height:20px!important;font-size:14px!important;font-weight:800!important;color:#fff!important;width:100%!important;cursor:pointer!important;line-height:1.12!important}.qraChoiceField select{-webkit-appearance:none!important;appearance:none!important;background-image:none!important}.qraChoiceField input[type="number"]{-moz-appearance:textfield;appearance:textfield}.qraChoiceField input[type="number"]::-webkit-outer-spin-button,.qraChoiceField input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.qraChoiceField select option{background:#111820!important;color:#f6f8fb!important;font-weight:700!important;padding:10px!important}.qraChoiceField select option:checked{background:#27313d!important;color:#fff!important}
+.qraChoiceField{background:linear-gradient(180deg,rgba(12,26,18,0.05),rgba(12,26,18,0.02)),#f7f9f7!important;border:1px solid rgba(89,113,97,0.15)!important;border-radius:18px!important;padding:6px 12px 7px!important;min-height:46px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;position:relative!important;cursor:pointer!important;transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease!important;box-shadow:inset 0 1px 0 rgba(12,26,18,0.035),0 8px 18px rgba(12,26,18,0.04)!important}.qraChoiceField:active{transform:scale(.995)}.qraChoiceField:focus-within{border-color:rgba(11,138,74,0.36)!important;box-shadow:0 0 0 3px rgba(11,138,74,0.08)!important, inset 0 1px 0 rgba(12,26,18,0.035),0 8px 18px rgba(12,26,18,0.04)!important}.qraChoiceField.isSelect::after{content:"⌄";position:absolute;right:13px;top:50%;transform:translateY(-3px);font-size:16px;font-weight:900;color:#171d19;pointer-events:none;opacity:.9}
+.qraChoiceField label{margin:0 0 2px!important;font-size:9px!important;letter-spacing:.95px!important;color:#485c4f!important;font-weight:900!important}
+.qraChoiceField select,.qraChoiceField input{margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0 24px 0 0!important;min-height:20px!important;font-size:14px!important;font-weight:800!important;color:#121714!important;width:100%!important;cursor:pointer!important;line-height:1.12!important}.qraChoiceField select{-webkit-appearance:none!important;appearance:none!important;background-image:none!important}.qraChoiceField input[type="number"]{-moz-appearance:textfield;appearance:textfield}.qraChoiceField input[type="number"]::-webkit-outer-spin-button,.qraChoiceField input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.qraChoiceField select option{background:#f7f9f7!important;color:#161c18!important;font-weight:700!important;padding:10px!important}.qraChoiceField select option:checked{background:#ffffff!important;color:#121714!important}
 .qraChoiceField input{padding-right:0!important}
 .qraChoiceField select:focus,.qraChoiceField input:focus{outline:none!important}
 .qraInlineChoices #altoBox{margin:0!important;border-radius:16px!important}
-.qraConfirmCalculate{min-height:46px!important;font-size:13px!important;margin-top:0!important;border-radius:16px!important;box-shadow:0 14px 28px rgba(255,106,0,.20)!important}
+.qraConfirmCalculate{min-height:46px!important;font-size:13px!important;margin-top:0!important;border-radius:16px!important;box-shadow:0 14px 28px rgba(11,138,74,0.2)!important}
 @media(min-height:760px){.qraChoiceField{min-height:46px!important}.qraInlineChoices .qraAdvancedBody{gap:7px!important}}
 .qraOperationCard{padding:0!important;overflow:visible;margin:0 0 11px!important}
 .qraOperationCard>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .qraOperationCard>summary::-webkit-details-marker{display:none}
 .qraOperationCard>summary>div{display:flex;align-items:center;gap:11px;min-width:0}
-.qraTruckIcon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:rgba(255,106,0,.10);font-size:20px}
-.qraOperationCard>summary b{display:block;color:#edf3f8;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
-.qraOperationCard>summary small{display:block;color:#778999;font-size:10px;margin-top:2px}
-.qraChevron{color:#ff8c40;font-size:22px;transition:.2s}
+.qraTruckIcon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:rgba(11,138,74,0.1);font-size:20px}
+.qraOperationCard>summary b{display:block;color:#1a211d;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+.qraOperationCard>summary small{display:block;color:#607b69;font-size:10px;margin-top:2px}
+.qraChevron{color:#12a058;font-size:22px;transition:.2s}
 .qraOperationCard[open] .qraChevron{transform:rotate(180deg)}
-.qraAdvancedBody{padding:2px 16px 16px;border-top:1px solid rgba(255,255,255,.06)}
+.qraAdvancedBody{padding:2px 16px 16px;border-top:1px solid rgba(12,26,18,0.06)}
 .qraAdvancedBody label{font-size:11px!important;margin-top:12px!important}
-.qraHighPerf{margin-top:10px;border:1px solid rgba(255,255,255,.07);border-radius:15px;background:rgba(255,255,255,.018);padding:0 12px}
-.qraHighPerf>summary{padding:12px 0;cursor:pointer;color:#cdd8e2;font-size:12px;font-weight:800}
+.qraHighPerf{margin-top:10px;border:1px solid rgba(12,26,18,0.07);border-radius:15px;background:rgba(12,26,18,0.018);padding:0 12px}
+.qraHighPerf>summary{padding:12px 0;cursor:pointer;color:#2c3830;font-size:12px;font-weight:800}
 
-.qraCalculateBtn{min-height:60px!important;border-radius:18px!important;font-size:15px!important;font-weight:950!important;letter-spacing:.3px;display:flex!important;align-items:center;justify-content:space-between!important;padding:0 20px!important;box-shadow:0 14px 30px rgba(255,92,0,.18)!important}
+.qraCalculateBtn{min-height:60px!important;border-radius:18px!important;font-size:15px!important;font-weight:950!important;letter-spacing:.3px;display:flex!important;align-items:center;justify-content:space-between!important;padding:0 20px!important;box-shadow:0 14px 30px rgba(11,138,74,0.18)!important}
 .qraCalculateBtn b{font-size:24px}
 
 /* RESULTADO: visual editorial, um cartão só, divisórias finas em vez de caixinhas */
-.qraResultCard{margin-top:12px!important;padding:22px 20px!important;scroll-margin-top:85px;background:#0f141b!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:22px!important;text-align:center!important;position:relative;overflow:hidden}
-.qraResultCard:before{content:'';position:absolute;top:0;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,#ff8a00,transparent)}
-.qraResultCard>h2{font-size:10px!important;text-transform:uppercase;letter-spacing:2.2px;color:#7c8b9a!important;font-weight:800!important;margin:2px 0 8px!important}
-.qraResultCard>p.mut:first-of-type{font-size:15px!important;color:#e7ecf1!important;font-weight:650!important;letter-spacing:-.1px;margin-bottom:10px!important}
+.qraResultCard{margin-top:12px!important;padding:22px 20px!important;scroll-margin-top:85px;background:#f6f8f6!important;border:1px solid rgba(12,26,18,0.06)!important;border-radius:22px!important;text-align:center!important;position:relative;overflow:hidden}
+.qraResultCard:before{content:'';position:absolute;top:0;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,#0b8a4a,transparent)}
+.qraResultCard>h2{font-size:10px!important;text-transform:uppercase;letter-spacing:2.2px;color:#5f7867!important;font-weight:800!important;margin:2px 0 8px!important}
+.qraResultCard>p.mut:first-of-type{font-size:15px!important;color:#1e2721!important;font-weight:650!important;letter-spacing:-.1px;margin-bottom:10px!important}
 .qraResultCard>h3{display:none!important}
-.qraResultCard>.big.qraKmSecondary{display:block!important;font-size:11px!important;line-height:1!important;margin:10px 0 0!important;padding:0!important;background:none!important;color:#7c8b9a!important;font-weight:650!important;letter-spacing:.3px!important}
-.qraResultCard>.big.qraKmSecondary:before{content:'Distância · ';color:#5b6b7a;font-weight:500}
-.qraResultCard>.pill{display:inline!important;margin:10px 2px 0!important;border:0!important;background:none!important;padding:0!important;font-size:11px!important;color:#7c8b9a!important;font-weight:650!important;letter-spacing:.3px!important}
+.qraResultCard>.big.qraKmSecondary{display:block!important;font-size:11px!important;line-height:1!important;margin:10px 0 0!important;padding:0!important;background:none!important;color:#5f7867!important;font-weight:650!important;letter-spacing:.3px!important}
+.qraResultCard>.big.qraKmSecondary:before{content:'Distância · ';color:#becec3;font-weight:500}
+.qraResultCard>.pill{display:inline!important;margin:10px 2px 0!important;border:0!important;background:none!important;padding:0!important;font-size:11px!important;color:#5f7867!important;font-weight:650!important;letter-spacing:.3px!important}
 .qraResultCard>.pill:before{content:'· '}
 .qraResultCard>.pill:first-of-type:before{content:''}
 .qraAnttHero{display:block!important;text-align:center!important;background:none!important;border:0!important;border-radius:0!important;padding:8px 0 0!important;margin:0!important}
-.qraAnttHero span:first-child{display:block!important;text-align:center!important;color:#ff9b58!important;font-size:9.5px!important;font-weight:800!important;letter-spacing:1.6px!important;text-transform:uppercase;margin-bottom:5px}
-.qraAnttHero span:last-child{display:block!important;text-align:center!important;color:#fff!important;font-size:34px!important;line-height:1.05!important;font-weight:800!important;letter-spacing:-1px!important;font-variant-numeric:tabular-nums}
-.qraResultCard>.metric:not(.qraAnttHero),.qraTechBody .metric{display:flex!important;justify-content:space-between!important;align-items:baseline!important;text-align:left!important;padding:11px 0!important;border-bottom:1px solid rgba(255,255,255,.055)!important;font-size:13.5px!important}
-.qraResultCard>.metric:not(.qraAnttHero) span:first-child,.qraTechBody .metric span:first-child{color:#8695a4!important;font-weight:500!important}
+.qraAnttHero span:first-child{display:block!important;text-align:center!important;color:#12a058!important;font-size:9.5px!important;font-weight:800!important;letter-spacing:1.6px!important;text-transform:uppercase;margin-bottom:5px}
+.qraAnttHero span:last-child{display:block!important;text-align:center!important;color:#121714!important;font-size:34px!important;line-height:1.05!important;font-weight:800!important;letter-spacing:-1px!important;font-variant-numeric:tabular-nums}
+.qraResultCard>.metric:not(.qraAnttHero),.qraTechBody .metric{display:flex!important;justify-content:space-between!important;align-items:baseline!important;text-align:left!important;padding:11px 0!important;border-bottom:1px solid rgba(12,26,18,0.055)!important;font-size:13.5px!important}
+.qraResultCard>.metric:not(.qraAnttHero) span:first-child,.qraTechBody .metric span:first-child{color:#587060!important;font-weight:500!important}
 .qraResultCard>.metric:not(.qraAnttHero) span:last-child{font-weight:700!important;font-variant-numeric:tabular-nums}
 .qraOfferMetric,.qraDiffMetric{border-radius:0!important;padding:11px 0!important;background:none!important;margin:0!important}
 .qraOfferMetric{margin-top:14px!important}
 .qraDiffMetric span:last-child{font-size:16px!important;font-weight:800!important}
 .qraResultCard>.status{border-radius:12px!important;padding:12px 14px!important;font-size:12.5px!important;font-weight:650!important;margin:12px 0 4px!important;background:none!important}
-.qraResultCard>.status.ok{border:1px solid rgba(48,209,132,.28)!important;color:#8fe8b8!important}
-.qraResultCard>.status.bad{border:1px solid rgba(255,99,99,.28)!important;color:#ffb3b3!important}
-.qraOfferAfterAntt{margin:16px 0 2px!important;padding:14px 14px 12px!important;border:1px solid rgba(255,132,56,.22)!important;border-radius:16px!important;background:linear-gradient(180deg,rgba(255,132,56,.06),rgba(255,255,255,.018))!important;text-align:left!important}
-.qraOfferAfterAntt label{display:block!important;margin:0 0 7px!important;color:#ff9a5a!important;font-size:9.5px!important;letter-spacing:1.25px!important;font-weight:900!important}
-.qraOfferAfterAnttInput{display:flex!important;align-items:center!important;gap:7px!important;min-height:52px!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:13px!important;background:#090f17!important;padding:0 12px!important}
-.qraOfferAfterAnttInput>span{color:#ff8b42!important;font-weight:900!important;font-size:16px!important}
-.qraOfferAfterAnttInput input{margin:0!important;padding:10px 0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#fff!important;font-size:22px!important;font-weight:900!important;min-height:48px!important}
+.qraResultCard>.status.ok{border:1px solid rgba(11,138,74,0.28)!important;color:#087a41!important}
+.qraResultCard>.status.bad{border:1px solid rgba(180,35,24,0.28)!important;color:#b42318!important}
+.qraOfferAfterAntt{margin:16px 0 2px!important;padding:14px 14px 12px!important;border:1px solid rgba(11,138,74,0.22)!important;border-radius:16px!important;background:linear-gradient(180deg,rgba(11,138,74,0.06),rgba(12,26,18,0.018))!important;text-align:left!important}
+.qraOfferAfterAntt label{display:block!important;margin:0 0 7px!important;color:#12a058!important;font-size:9.5px!important;letter-spacing:1.25px!important;font-weight:900!important}
+.qraOfferAfterAnttInput{display:flex!important;align-items:center!important;gap:7px!important;min-height:52px!important;border:1px solid rgba(12,26,18,0.09)!important;border-radius:13px!important;background:#f4f7f5!important;padding:0 12px!important}
+.qraOfferAfterAnttInput>span{color:#12a058!important;font-weight:900!important;font-size:16px!important}
+.qraOfferAfterAnttInput input{margin:0!important;padding:10px 0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#121714!important;font-size:22px!important;font-weight:900!important;min-height:48px!important}
 .qraOfferAfterAnttInput input:focus{outline:none!important;box-shadow:none!important}
-.qraOfferAfterAnttStatus{margin:7px 2px 0!important;font-size:10.5px!important;line-height:1.35!important;color:#8090a0!important}
-.qraOfferAfterAnttStatus.ok{color:#8fe8b8!important}.qraOfferAfterAnttStatus.bad{color:#ffb3b3!important}
+.qraOfferAfterAnttStatus{margin:7px 2px 0!important;font-size:10.5px!important;line-height:1.35!important;color:#5b7464!important}
+.qraOfferAfterAnttStatus.ok{color:#087a41!important}.qraOfferAfterAnttStatus.bad{color:#b42318!important}
 .qraResultPrimaryActions{display:grid;gap:8px;margin:14px 0 0}
 .qraResultPrimaryActions .btn{margin:0!important;min-height:52px!important;border-radius:14px!important;letter-spacing:.2px}
-.qraResultPrimaryActions .btn.sec{background:rgba(255,255,255,.04)!important}
+.qraResultPrimaryActions .btn.sec{background:rgba(12,26,18,0.04)!important}
 .qraTechDetails{margin:14px 0 0;border:0;border-radius:0;background:none;text-align:center!important}
-.qraTechDetails>summary{padding:0;cursor:pointer;color:#6c7c8c;font-size:11px;font-weight:650;list-style:none;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.2)}
+.qraTechDetails>summary{padding:0;cursor:pointer;color:#688572;font-size:11px;font-weight:650;list-style:none;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(12,26,18,0.2)}
 .qraTechDetails>summary::-webkit-details-marker{display:none}
 .qraTechBody{padding:14px 0 0;text-align:left}
 .qraTechBody .metric{font-size:12px!important}
-.qraOpportunityTitle{margin:18px 2px 8px;color:#8496a6;font-size:10px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase}
+.qraOpportunityTitle{margin:18px 2px 8px;color:#587060;font-size:10px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase}
 .creditBanner,.ofertaBanner{border-radius:18px!important;margin-top:9px!important}
 
 /* CASCALHO vira uma experiência de tela inteira sem mudar o cálculo */
-#custoBox:not(.hide){position:fixed!important;z-index:1400!important;inset:0!important;margin:0!important;border-radius:0!important;background:#080d12!important;padding:74px 16px calc(115px + env(safe-area-inset-bottom))!important;overflow-y:auto!important;overscroll-behavior:contain!important;box-shadow:none!important}
+#custoBox:not(.hide){position:fixed!important;z-index:1400!important;inset:0!important;margin:0!important;border-radius:0!important;background:#f3f6f4!important;padding:74px 16px calc(115px + env(safe-area-inset-bottom))!important;overflow-y:auto!important;overscroll-behavior:contain!important;box-shadow:none!important}
 body.qraCostOpen{overflow:hidden!important}
-.qraCostTopbar{position:fixed;z-index:1402;top:0;left:0;right:0;height:60px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,13,18,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}
-.qraCostTopbar b{font-size:15px;color:#fff}
-.qraCostClose{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:#111820;color:#fff;font-size:20px}
-#custoBox>h3{font-size:11px!important;text-transform:uppercase;letter-spacing:2px;line-height:1.2;margin:4px 0 18px!important;color:#7c8b9a!important;font-weight:800!important;text-align:left}
+.qraCostTopbar{position:fixed;z-index:1402;top:0;left:0;right:0;height:60px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;background:rgba(243,246,244,0.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(12,26,18,0.07)}
+.qraCostTopbar b{font-size:15px;color:#121714}
+.qraCostClose{width:38px;height:38px;border-radius:50%;border:1px solid rgba(12,26,18,0.1);background:#f7f9f7;color:#121714;font-size:20px}
+#custoBox>h3{font-size:11px!important;text-transform:uppercase;letter-spacing:2px;line-height:1.2;margin:4px 0 18px!important;color:#5f7867!important;font-weight:800!important;text-align:left}
 #custoBox>h3:before{content:'💰 ';}
 #custoBox{text-align:left!important}
 #custoBox .row{gap:8px!important}
-#custoBox label{font-size:10px!important;color:#9aaaba!important;margin-top:16px!important}
+#custoBox label{font-size:10px!important;color:#4a5e51!important;margin-top:16px!important}
 #custoBox input{min-height:48px!important}
 #custoResultado:empty{display:none!important}
-#custoResultado{margin-top:37px!important;padding:20px 18px!important;background:#0f141b!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:22px!important;text-align:center!important;position:relative;overflow:hidden;zoom:.9}
-#custoResultado:before{content:'';position:absolute;top:0;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,#ff8a00,transparent)}
-#custoResultado>h3{font-size:10px!important;text-transform:uppercase;letter-spacing:2px;color:#7c8b9a!important;font-weight:800!important;margin:2px 0 14px!important}
-#custoResultado>.metric:not(.qraCascalhoHero){display:flex!important;justify-content:space-between!important;align-items:baseline!important;text-align:left!important;padding:11px 0!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;border-bottom:1px solid rgba(255,255,255,.055)!important;font-size:13.5px!important}
-#custoResultado>.metric:not(.qraCascalhoHero) span:first-child{color:#8695a4!important;font-size:12.5px!important}
-#custoResultado>.metric:not(.qraCascalhoHero) span:last-child{color:#fff!important;font-size:14px!important;font-weight:700!important;font-variant-numeric:tabular-nums}
+#custoResultado{margin-top:37px!important;padding:20px 18px!important;background:#f6f8f6!important;border:1px solid rgba(12,26,18,0.06)!important;border-radius:22px!important;text-align:center!important;position:relative;overflow:hidden;zoom:.9}
+#custoResultado:before{content:'';position:absolute;top:0;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,#0b8a4a,transparent)}
+#custoResultado>h3{font-size:10px!important;text-transform:uppercase;letter-spacing:2px;color:#5f7867!important;font-weight:800!important;margin:2px 0 14px!important}
+#custoResultado>.metric:not(.qraCascalhoHero){display:flex!important;justify-content:space-between!important;align-items:baseline!important;text-align:left!important;padding:11px 0!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;border-bottom:1px solid rgba(12,26,18,0.055)!important;font-size:13.5px!important}
+#custoResultado>.metric:not(.qraCascalhoHero) span:first-child{color:#587060!important;font-size:12.5px!important}
+#custoResultado>.metric:not(.qraCascalhoHero) span:last-child{color:#121714!important;font-size:14px!important;font-weight:700!important;font-variant-numeric:tabular-nums}
 #custoResultado>.status,#custoResultado>.notice{border-radius:12px!important;padding:12px 14px!important;font-size:12.5px!important;font-weight:650!important;margin:14px 0 4px!important;background:none!important;text-align:center!important}
-#custoResultado>.status.ok,#custoResultado>.notice.ok{border:1px solid rgba(48,209,132,.28)!important;color:#8fe8b8!important}
-#custoResultado>.status.bad,#custoResultado>.notice.bad{border:1px solid rgba(255,99,99,.28)!important;color:#ffb3b3!important}
+#custoResultado>.status.ok,#custoResultado>.notice.ok{border:1px solid rgba(11,138,74,0.28)!important;color:#087a41!important}
+#custoResultado>.status.bad,#custoResultado>.notice.bad{border:1px solid rgba(180,35,24,0.28)!important;color:#b42318!important}
 #custoResultado .qraResultPrimaryActions{margin-top:16px!important}
 #fipeStatus,#pneusStatus{display:none!important}
-.qraCascalhoHero{display:block!important;padding:13px!important;border-radius:19px!important;background:linear-gradient(135deg,rgba(255,106,0,.13),rgba(255,255,255,.03))!important;border:1px solid rgba(255,123,24,.28)!important;margin:0 0 8px!important}
-.qraCascalhoHero span:first-child{display:block!important;font-size:10px!important;letter-spacing:1.2px;text-transform:uppercase;color:#ff9a54!important;margin-bottom:3px}
+.qraCascalhoHero{display:block!important;padding:13px!important;border-radius:19px!important;background:linear-gradient(135deg,rgba(11,138,74,0.13),rgba(12,26,18,0.03))!important;border:1px solid rgba(11,138,74,0.28)!important;margin:0 0 8px!important}
+.qraCascalhoHero span:first-child{display:block!important;font-size:10px!important;letter-spacing:1.2px;text-transform:uppercase;color:#12a058!important;margin-bottom:3px}
 .qraCascalhoHero span:last-child{display:block!important;font-size:26px!important;font-weight:800!important;letter-spacing:-.6px!important}
 
 /* PERFIL EM 3 ETAPAS */
 .qraProfileShell{max-width:580px;margin:0 auto}
 .qraStepper{display:flex;align-items:center;padding:2px 8px 16px}
-.qraStepper>i{height:1px;background:rgba(255,255,255,.10);flex:1;margin:0 4px 18px}
-.qraStepDot{appearance:none;border:0;background:transparent;color:#657686;text-align:center;padding:0;min-width:56px}
-.qraStepDot b{margin:0 auto 5px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#111820;border:1px solid rgba(255,255,255,.09);font-size:11px}
+.qraStepper>i{height:1px;background:rgba(12,26,18,0.1);flex:1;margin:0 4px 18px}
+.qraStepDot{appearance:none;border:0;background:transparent;color:#6d8a77;text-align:center;padding:0;min-width:56px}
+.qraStepDot b{margin:0 auto 5px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f7f9f7;border:1px solid rgba(12,26,18,0.09);font-size:11px}
 .qraStepDot span{display:block;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.7px}
-.qraStepDot.on{color:#ff8c41}.qraStepDot.on b{background:#ff6a00;color:#fff;border-color:#ff6a00;box-shadow:0 0 0 5px rgba(255,106,0,.09)}
+.qraStepDot.on{color:#12a058}.qraStepDot.on b{background:#0b8a4a;color:#121714;border-color:#0b8a4a;box-shadow:0 0 0 5px rgba(11,138,74,0.09)}
 .qraProfileStep{display:none!important;padding:17px!important}
 .qraProfileStep.on{display:block!important;animation:qraFade .22s ease}
-.qraStepTitle>span{color:#ff8b3d;font-size:9px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase}
-.qraStepTitle h3{font-size:23px!important;margin:5px 0 3px!important;color:#fff!important}
-.qraStepTitle p{margin:0 0 15px;color:#8294a4;font-size:11px}
-.qraProfileStep label{font-size:10px!important;margin-top:11px!important;color:#9bacbc!important}
+.qraStepTitle>span{color:#12a058;font-size:9px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase}
+.qraStepTitle h3{font-size:23px!important;margin:5px 0 3px!important;color:#121714!important}
+.qraStepTitle p{margin:0 0 15px;color:#597261;font-size:11px}
+.qraProfileStep label{font-size:10px!important;margin-top:11px!important;color:#495d50!important}
 .qraFieldHint{font-size:9px!important;margin:4px 1px 0!important}
 .qraPrimaryCta{margin-top:17px!important;min-height:55px!important;border-radius:17px!important;font-size:13px!important;font-weight:950!important;display:flex!important;align-items:center;justify-content:space-between!important}
 .qraPrimaryCta span{font-size:22px}
 .qraMiniSection{padding-bottom:13px}
-.qraAxleBadge{display:flex;align-items:center;justify-content:space-between;border-radius:14px;background:rgba(255,106,0,.07);border:1px solid rgba(255,106,0,.13);padding:11px 12px;margin-top:12px}
-.qraAxleBadge span{color:#a7b6c3;font-size:11px}.qraAxleBadge strong{font-size:18px;color:#ff974d}
-.qraPlateCard{padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
-.qraPlateHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}.qraPlateHead span{font-size:10px;font-weight:900;letter-spacing:1.2px;color:#ff8a38}.qraPlateHead small{font-size:9px;color:#657788;text-align:right}
-.qraPlateInput{text-transform:uppercase;font-size:24px!important;font-weight:950!important;letter-spacing:2.5px!important;text-align:center;background:#080d12!important}
+.qraAxleBadge{display:flex;align-items:center;justify-content:space-between;border-radius:14px;background:rgba(11,138,74,0.07);border:1px solid rgba(11,138,74,0.13);padding:11px 12px;margin-top:12px}
+.qraAxleBadge span{color:#435549;font-size:11px}.qraAxleBadge strong{font-size:18px;color:#12a058}
+.qraPlateCard{padding-top:14px;border-top:1px solid rgba(12,26,18,0.07)}
+.qraPlateHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}.qraPlateHead span{font-size:10px;font-weight:900;letter-spacing:1.2px;color:#12a058}.qraPlateHead small{font-size:9px;color:#6c8a76;text-align:right}
+.qraPlateInput{text-transform:uppercase;font-size:24px!important;font-weight:950!important;letter-spacing:2.5px!important;text-align:center;background:#f3f6f4!important}
 .qraPlateActions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}
 .qraPlateActions .btn{width:100%!important}
-.qraVehicleFound{margin-top:10px!important;padding:13px!important;background:rgba(19,135,85,.07)!important;border-color:rgba(49,191,123,.18)!important}
-.qraFoundTitle{color:#72dca8;font-size:13px;font-weight:900;margin-bottom:6px}
+.qraVehicleFound{margin-top:10px!important;padding:13px!important;background:rgba(11,138,74,0.07)!important;border-color:rgba(11,138,74,0.18)!important}
+.qraFoundTitle{color:#087a41;font-size:13px;font-weight:900;margin-bottom:6px}
 .qraStepActions{display:grid;grid-template-columns:.85fr 1.4fr;gap:8px;margin-top:15px}.qraStepActions .btn{margin:0!important}
 .qraProfileSummary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
-.qraProfileSummary>div{padding:12px;border-radius:14px;background:#090f15;border:1px solid rgba(255,255,255,.07);min-width:0}
-.qraProfileSummary span{display:block;color:#657687;font-size:9px;text-transform:uppercase;letter-spacing:.8px}.qraProfileSummary strong{display:block;margin-top:3px;color:#e7eef4;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qraConsentDetails{border:1px solid rgba(255,255,255,.07);border-radius:15px;background:rgba(255,255,255,.018);margin-top:10px}
-.qraConsentDetails>summary{padding:12px 13px;cursor:pointer;color:#aab8c4;font-size:11px;font-weight:800}.qraConsentDetails>summary span{float:right;color:#647687;font-size:9px;text-transform:uppercase}
-.qraConsentBody{padding:0 13px 12px}.qraConsentBody p{color:#7f91a1;font-size:10px}
+.qraProfileSummary>div{padding:12px;border-radius:14px;background:#f4f6f5;border:1px solid rgba(12,26,18,0.07);min-width:0}
+.qraProfileSummary span{display:block;color:#6c8a76;font-size:9px;text-transform:uppercase;letter-spacing:.8px}.qraProfileSummary strong{display:block;margin-top:3px;color:#1e2620;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qraConsentDetails{border:1px solid rgba(12,26,18,0.07);border-radius:15px;background:rgba(12,26,18,0.018);margin-top:10px}
+.qraConsentDetails>summary{padding:12px 13px;cursor:pointer;color:#415347;font-size:11px;font-weight:800}.qraConsentDetails>summary span{float:right;color:#6d8a77;font-size:9px;text-transform:uppercase}
+.qraConsentBody{padding:0 13px 12px}.qraConsentBody p{color:#5b7464;font-size:10px}
 
 /* HISTÓRICO */
-.qraHistoryShell{max-width:620px;margin:0 auto}.qraHistoryList .hist{border-radius:18px!important;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.012)),#0d141c!important;border:1px solid rgba(255,255,255,.07)!important;padding:14px!important;margin-bottom:9px!important}.qraHistoryList .hist>b{font-size:13px;color:#eef4f8}.qraHistoryList .hist p{font-size:9px!important;margin:4px 0 8px!important}.qraHistoryList .metric{font-size:11px!important}.qraClearHistory{margin-top:12px!important;opacity:.74;min-height:44px!important}
+.qraHistoryShell{max-width:620px;margin:0 auto}.qraHistoryList .hist{border-radius:18px!important;background:linear-gradient(180deg,rgba(12,26,18,0.03),rgba(12,26,18,0.012)),#f5f8f6!important;border:1px solid rgba(12,26,18,0.07)!important;padding:14px!important;margin-bottom:9px!important}.qraHistoryList .hist>b{font-size:13px;color:#1a211c}.qraHistoryList .hist p{font-size:9px!important;margin:4px 0 8px!important}.qraHistoryList .metric{font-size:11px!important}.qraClearHistory{margin-top:12px!important;opacity:.74;min-height:44px!important}
 
 /* Remove recuperação incompleta da experiência publicada */
 button[onclick="authTab('reset')"]{display:none!important}
@@ -987,32 +987,32 @@ button[onclick="authTab('reset')"]{display:none!important}
 .sugs{z-index:120!important}
 
 /* QRA CADASTRO 2 ETAPAS — UX DE ENTRADA */
-.qraCreateStepHead{margin:2px 0 12px;padding:11px 12px;border-radius:16px;background:rgba(255,106,0,.07);border:1px solid rgba(255,106,0,.13)}
-.qraCreateStepHead span{display:block;color:#ff8a38;font-size:10px;font-weight:950;letter-spacing:1.1px;text-transform:uppercase;margin-bottom:3px}
-.qraCreateStepHead b{display:block;color:#fff;font-size:18px;line-height:1.08}
-.qraCreateStepHead small{display:block;color:#8295a7;font-size:10px;margin-top:4px}
+.qraCreateStepHead{margin:2px 0 12px;padding:11px 12px;border-radius:16px;background:rgba(11,138,74,0.07);border:1px solid rgba(11,138,74,0.13)}
+.qraCreateStepHead span{display:block;color:#12a058;font-size:10px;font-weight:950;letter-spacing:1.1px;text-transform:uppercase;margin-bottom:3px}
+.qraCreateStepHead b{display:block;color:#121714;font-size:18px;line-height:1.08}
+.qraCreateStepHead small{display:block;color:#587060;font-size:10px;margin-top:4px}
 .qraOnboardShell{max-width:520px;margin:0 auto}
 .qraOnboardHead{padding:10px 4px 12px}
 .qraOnboardHead .qraEyebrow{margin-bottom:5px}
 .qraOnboardHead h2{font-size:25px!important;margin:0 0 5px!important;letter-spacing:-.5px}
-.qraOnboardHead p{font-size:11px!important;margin:0!important;color:#8598aa!important}
+.qraOnboardHead p{font-size:11px!important;margin:0!important;color:#566e5e!important}
 .qraOnboardCard{padding:14px!important;border-radius:22px!important}
-.qraOnboardCard>label{margin:0 0 6px!important;font-size:10px!important;color:#91a5b9!important;letter-spacing:1px!important}
+.qraOnboardCard>label{margin:0 0 6px!important;font-size:10px!important;color:#4d6254!important;letter-spacing:1px!important}
 .qraOnboardPlateRow{display:grid;grid-template-columns:1fr 122px;gap:8px;align-items:stretch}
 .qraOnboardPlateRow .qraPlateInput{margin:0!important;min-height:52px!important}
 .qraOnboardPlateRow .btn{margin:0!important;min-height:52px!important;padding:10px 8px!important;font-size:12px!important}
-.qraVehicleFoundLite{margin:11px 0 0!important;padding:12px!important;border-radius:18px!important;background:linear-gradient(180deg,rgba(49,198,128,.055),rgba(255,255,255,.018)),#0d151d!important;border:1px solid rgba(80,212,150,.15)!important}
-.qraVehicleFoundLite .qraFoundTitle{color:#73dfa6!important;font-size:10px!important;letter-spacing:.9px!important;margin-bottom:7px!important}
-.qraVehicleName{font-size:19px;font-weight:950;color:#fff;line-height:1.08;letter-spacing:-.25px}
-.qraVehicleName span{color:#ff9a55}
-.qraVehicleMeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px;color:#8296a8;font-size:10px}
-.qraVehicleMeta b{color:#cdd8e1}
-.qraAxleBlock{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)}
-.qraAxleBlock>label{margin:0 0 7px!important;font-size:10px!important;letter-spacing:1px!important;color:#91a5b9!important}
-.qraAxleQuestion{font-size:13px;color:#e8eef3;font-weight:800;margin:0 0 9px}
+.qraVehicleFoundLite{margin:11px 0 0!important;padding:12px!important;border-radius:18px!important;background:linear-gradient(180deg,rgba(11,138,74,0.055),rgba(12,26,18,0.018)),#f6f8f6!important;border:1px solid rgba(11,138,74,0.15)!important}
+.qraVehicleFoundLite .qraFoundTitle{color:#087a41!important;font-size:10px!important;letter-spacing:.9px!important;margin-bottom:7px!important}
+.qraVehicleName{font-size:19px;font-weight:950;color:#121714;line-height:1.08;letter-spacing:-.25px}
+.qraVehicleName span{color:#12a058}
+.qraVehicleMeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px;color:#587060;font-size:10px}
+.qraVehicleMeta b{color:#2c3830}
+.qraAxleBlock{margin-top:14px;padding-top:12px;border-top:1px solid rgba(12,26,18,0.06)}
+.qraAxleBlock>label{margin:0 0 7px!important;font-size:10px!important;letter-spacing:1px!important;color:#4d6254!important}
+.qraAxleQuestion{font-size:13px;color:#1e2620;font-weight:800;margin:0 0 9px}
 .qraAxleGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.qraAxleBtn{min-height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:#111a24;color:#dbe4ec;font-size:15px;font-weight:950;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
-.qraAxleBtn.on{background:linear-gradient(135deg,#ff6a00,#ff9346);color:#141414;border-color:#ff7b23;box-shadow:0 9px 22px rgba(255,106,0,.20)}
+.qraAxleBtn{min-height:46px;border-radius:14px;border:1px solid rgba(12,26,18,0.09);background:#f7f9f8;color:#242e27;font-size:15px;font-weight:950;cursor:pointer;box-shadow:inset 0 1px 0 rgba(12,26,18,0.025)}
+.qraAxleBtn.on{background:linear-gradient(135deg,#0b8a4a,#12a058);color:#f5f8f6;border-color:#12a058;box-shadow:0 9px 22px rgba(11,138,74,0.2)}
 .qraOnboardCta{min-height:54px!important;margin-top:13px!important;border-radius:17px!important;font-size:14px!important}
 .qraOnboardChangePlate{margin-top:8px!important;min-height:38px!important;padding:8px!important;font-size:11px!important}
 .qraLegacyHidden{display:none!important}
@@ -1031,11 +1031,11 @@ button[onclick="authTab('reset')"]{display:none!important}
 }
 
 /* QRA V4.8 — RESULTADO EM PORTAL INDEPENDENTE DO WIZARD */
-.qraResultPortal{position:fixed!important;inset:0!important;z-index:1000!important;background:#070b10!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;padding:calc(10px + env(safe-area-inset-top)) 12px calc(26px + env(safe-area-inset-bottom))!important}
+.qraResultPortal{position:fixed!important;inset:0!important;z-index:1000!important;background:#f3f6f4!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;padding:calc(10px + env(safe-area-inset-top)) 12px calc(26px + env(safe-area-inset-bottom))!important}
 .qraResultPortal.hide{display:none!important}
 .qraResultPortal.on{display:block!important}
-.qraResultPortalTop{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 10px;background:linear-gradient(180deg,#070b10 75%,rgba(7,11,16,0))}
-.qraResultPortalTitle{min-width:0}.qraResultPortalTitle span{display:block;color:#ff8530;font-size:10px;letter-spacing:1.7px;font-weight:900}.qraResultPortalTitle b{display:block;color:#fff;font-size:18px;line-height:1.1;margin-top:2px}
+.qraResultPortalTop{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 10px;background:linear-gradient(180deg,#f3f6f4 75%,rgba(243,246,244,0.0))}
+.qraResultPortalTitle{min-width:0}.qraResultPortalTitle span{display:block;color:#12a058;font-size:10px;letter-spacing:1.7px;font-weight:900}.qraResultPortalTitle b{display:block;color:#121714;font-size:18px;line-height:1.1;margin-top:2px}
 .qraResultPortalClose{display:none}
 .qraResultPortalInner{max-width:600px;margin:0 auto}
 .qraResultPortal #res{display:block!important;visibility:visible!important;opacity:1!important;margin:0!important;position:relative!important;z-index:1!important}
@@ -1092,64 +1092,64 @@ body{min-width:0!important}
 
 
 /* === QRA PREMIUM FASE 2 — CALCULADORA RESPONSIVA (VISUAL ONLY) === */
-#sCalc{--pc-bg:#0a0e1a;--pc-card:#111726;--pc-line:#253047;--pc-soft:#8b95a7;--pc-orange:#ff6600;--pc-orange2:#ff812b;}
+#sCalc{--pc-bg:#f5f7f6;--pc-card:#f8f9f8;--pc-line:#eef2ef;--pc-soft:#556d5d;--pc-orange:#0b8a4a;--pc-orange2:#12a058;}
 #sCalc .qraCalcShell{width:min(100%,580px)!important;margin:0 auto!important;padding:clamp(6px,1.2vh,12px) 0 clamp(96px,12vh,122px)!important;zoom:1!important}
 #sCalc .qraCalcIntro,#sCalc #qraCalcStage1{zoom:1!important}
 .qraPremiumCalcStepper{display:flex;align-items:flex-start;width:100%;padding:clamp(6px,1.2vh,12px) clamp(6px,1.8vw,12px) clamp(16px,2.7vh,24px)!important}
-.qraPremiumCalcStepper>i{height:2px;flex:1;background:#273044;margin:18px 5px 0;position:relative;overflow:hidden;border-radius:3px}
-.qraPremiumCalcStepper>i:after{content:"";display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pc-orange),#ff8e3d);transition:width .22s ease}
-.qraPremiumStep{min-width:58px;text-align:center;color:#657083;transition:.2s ease}
-.qraPremiumStep b{width:38px;height:38px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;background:#485164;color:#aeb6c4;font-size:15px;font-weight:800;border:1px solid rgba(255,255,255,.04)}
+.qraPremiumCalcStepper>i{height:2px;flex:1;background:#eef2f0;margin:18px 5px 0;position:relative;overflow:hidden;border-radius:3px}
+.qraPremiumCalcStepper>i:after{content:"";display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pc-orange),#12a058);transition:width .22s ease}
+.qraPremiumStep{min-width:58px;text-align:center;color:#6e8c78;transition:.2s ease}
+.qraPremiumStep b{width:38px;height:38px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;background:#d1dcd4;color:#405246;font-size:15px;font-weight:800;border:1px solid rgba(12,26,18,0.04)}
 .qraPremiumStep span{display:block;font-size:11px;font-weight:700;letter-spacing:.1px}
-.qraPremiumStep1{color:#fff}.qraPremiumStep1 b{background:linear-gradient(145deg,var(--pc-orange),#ff7e25);color:white;box-shadow:0 8px 24px rgba(255,102,0,.24)}
-.qraCalcShell.qraStageTwo .qraPremiumStep1{color:#ff8b45}.qraCalcShell.qraStageTwo .qraPremiumStep1 b{background:#3a261e;color:#ff873d;border-color:#6b3822;box-shadow:none}
-.qraCalcShell.qraStageTwo .qraPremiumStep2{color:#fff}.qraCalcShell.qraStageTwo .qraPremiumStep2 b{background:linear-gradient(145deg,var(--pc-orange),#ff7e25);color:#fff;box-shadow:0 8px 24px rgba(255,102,0,.24)}
+.qraPremiumStep1{color:#121714}.qraPremiumStep1 b{background:linear-gradient(145deg,var(--pc-orange),#12a058);color:white;box-shadow:0 8px 24px rgba(11,138,74,0.24)}
+.qraCalcShell.qraStageTwo .qraPremiumStep1{color:#12a058}.qraCalcShell.qraStageTwo .qraPremiumStep1 b{background:#fdfdfd;color:#12a058;border-color:#0b8a4a;box-shadow:none}
+.qraCalcShell.qraStageTwo .qraPremiumStep2{color:#121714}.qraCalcShell.qraStageTwo .qraPremiumStep2 b{background:linear-gradient(145deg,var(--pc-orange),#12a058);color:#121714;box-shadow:0 8px 24px rgba(11,138,74,0.24)}
 .qraCalcShell.qraStageTwo .qraPremiumCalcStepper>i:first-of-type:after{width:100%}
 #sCalc .qraScreenIntro{padding:0 clamp(7px,2vw,12px) clamp(14px,2vh,20px)!important}
 #sCalc .qraCalcIntro .qraEyebrow{display:none!important}
-#sCalc .qraCalcIntro h2{font-size:clamp(25px,7.2vw,33px)!important;line-height:1.02!important;letter-spacing:-1px!important;margin:0 0 5px!important;color:#f8fafc!important}
-#sCalc .qraCalcIntro #creditosInfo{font-size:clamp(10px,2.8vw,12px)!important;margin:0!important;color:#7f8b9d!important}
+#sCalc .qraCalcIntro h2{font-size:clamp(25px,7.2vw,33px)!important;line-height:1.02!important;letter-spacing:-1px!important;margin:0 0 5px!important;color:#151b17!important}
+#sCalc .qraCalcIntro #creditosInfo{font-size:clamp(10px,2.8vw,12px)!important;margin:0!important;color:#5d7665!important}
 #qraCalcStage1{padding:0 clamp(3px,1.2vw,8px)!important}
 #qraCalcStage1 .qraRouteCard{padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
-#qraCalcStage1 .qraRouteLine{display:grid!important;grid-template-columns:28px minmax(0,1fr)!important;gap:8px!important;align-items:center!important;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.012)),#101625!important;border:1px solid #273148!important;border-radius:17px!important;padding:clamp(9px,1.8vh,13px) clamp(12px,3vw,16px)!important;min-height:clamp(62px,8.4vh,72px)!important;margin:0 0 11px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.02)!important}
-#qraCalcStage1 .qraRouteLine.destination{border-top:1px solid #273148!important;padding-top:clamp(9px,1.8vh,13px)!important}
+#qraCalcStage1 .qraRouteLine{display:grid!important;grid-template-columns:28px minmax(0,1fr)!important;gap:8px!important;align-items:center!important;background:linear-gradient(180deg,rgba(12,26,18,0.025),rgba(12,26,18,0.012)),#f7f9f8!important;border:1px solid #ecf1ee!important;border-radius:17px!important;padding:clamp(9px,1.8vh,13px) clamp(12px,3vw,16px)!important;min-height:clamp(62px,8.4vh,72px)!important;margin:0 0 11px!important;box-shadow:inset 0 1px 0 rgba(12,26,18,0.02)!important}
+#qraCalcStage1 .qraRouteLine.destination{border-top:1px solid #ecf1ee!important;padding-top:clamp(9px,1.8vh,13px)!important}
 #qraCalcStage1 .qraRouteStem{display:none!important}
 #qraCalcStage1 .qraRouteDot{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;background:transparent!important;box-shadow:none!important;border:0!important;position:relative!important}
-#qraCalcStage1 .qraRouteDot:before{content:"⌖";display:grid;place-items:center;width:22px;height:22px;color:#929dae;font-size:22px;font-weight:500}
-#qraCalcStage1 .qraRouteField label,#qraCalcStage1 .qraRouteCard #destBox>label{font-size:10px!important;letter-spacing:.65px!important;color:#8d98aa!important;margin:0 0 2px!important;text-transform:none!important;font-weight:600!important}
-#qraCalcStage1 .qraRouteField input,#qraCalcStage1 .qraRouteCard #destBox input{font-size:clamp(16px,4.6vw,19px)!important;font-weight:600!important;min-height:29px!important;padding:2px 0!important;color:#f7f9fb!important}
-#qraCalcStage1 .qraRouteField input::placeholder,#qraCalcStage1 .qraRouteCard #destBox input::placeholder{color:#707b8e!important;font-weight:500!important}
+#qraCalcStage1 .qraRouteDot:before{content:"⌖";display:grid;place-items:center;width:22px;height:22px;color:#516758;font-size:22px;font-weight:500}
+#qraCalcStage1 .qraRouteField label,#qraCalcStage1 .qraRouteCard #destBox>label{font-size:10px!important;letter-spacing:.65px!important;color:#546a5b!important;margin:0 0 2px!important;text-transform:none!important;font-weight:600!important}
+#qraCalcStage1 .qraRouteField input,#qraCalcStage1 .qraRouteCard #destBox input{font-size:clamp(16px,4.6vw,19px)!important;font-weight:600!important;min-height:29px!important;padding:2px 0!important;color:#161c18!important}
+#qraCalcStage1 .qraRouteField input::placeholder,#qraCalcStage1 .qraRouteCard #destBox input::placeholder{color:#668270!important;font-weight:500!important}
 #qraCalcStage1 .qraOfferCard{padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
 #qraCalcStage1 .qraOfferCard>label{display:none!important}
-#qraCalcStage1 .qraMoneyInput{min-height:clamp(62px,8.4vh,72px)!important;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.012)),#101625!important;border:1px solid #273148!important;border-radius:17px!important;padding:0 clamp(13px,3.5vw,18px)!important;gap:9px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.02)!important}
-#qraCalcStage1 .qraMoneyInput>span{font-size:22px!important;color:#9ca7b8!important;font-weight:700!important}
-#qraCalcStage1 .qraMoneyInput input{font-size:clamp(20px,5.7vw,25px)!important;min-height:56px!important;font-weight:700!important;letter-spacing:-.4px!important;color:#fff!important}
-#qraCalcStage1 .qraMoneyInput input::placeholder{color:#707b8e!important}
-#qraCalcStage1 .qraOfferCard small{display:block!important;font-size:10px!important;color:#707d90!important;margin:6px 4px 0!important}
+#qraCalcStage1 .qraMoneyInput{min-height:clamp(62px,8.4vh,72px)!important;background:linear-gradient(180deg,rgba(12,26,18,0.025),rgba(12,26,18,0.012)),#f7f9f8!important;border:1px solid #ecf1ee!important;border-radius:17px!important;padding:0 clamp(13px,3.5vw,18px)!important;gap:9px!important;box-shadow:inset 0 1px 0 rgba(12,26,18,0.02)!important}
+#qraCalcStage1 .qraMoneyInput>span{font-size:22px!important;color:#4a5e51!important;font-weight:700!important}
+#qraCalcStage1 .qraMoneyInput input{font-size:clamp(20px,5.7vw,25px)!important;min-height:56px!important;font-weight:700!important;letter-spacing:-.4px!important;color:#121714!important}
+#qraCalcStage1 .qraMoneyInput input::placeholder{color:#668270!important}
+#qraCalcStage1 .qraOfferCard small{display:block!important;font-size:10px!important;color:#66826f!important;margin:6px 4px 0!important}
 #qraCalcStage1 .qraVoiceRow{border-top:0!important;margin:11px 0 13px!important;padding:0!important;display:block!important}
-#qraCalcStage1 .qraVoiceBtn{width:100%!important;min-height:clamp(50px,6.8vh,58px)!important;border-radius:18px!important;border:1px solid #5a6679!important;background:rgba(17,23,38,.82)!important;color:#c8d0dc!important;font-size:clamp(13px,3.6vw,15px)!important;font-weight:600!important;box-shadow:none!important}
-#qraCalcStage1 .qraVoiceBtn:active{background:#171f31!important;border-color:#8792a4!important}
+#qraCalcStage1 .qraVoiceBtn{width:100%!important;min-height:clamp(50px,6.8vh,58px)!important;border-radius:18px!important;border:1px solid #bfcfc4!important;background:rgba(248,249,248,0.82)!important;color:#303d34!important;font-size:clamp(13px,3.6vw,15px)!important;font-weight:600!important;box-shadow:none!important}
+#qraCalcStage1 .qraVoiceBtn:active{background:#fafbfb!important;border-color:#586f60!important}
 #qraCalcStage1 .qraVoiceRow p{display:none!important}
 #qraCalcStage1 #voiceBox,#voiceBox{display:none!important}
-#qraCalcStage1 .qraRouteOnlyHint{margin:6px 4px 0!important;text-align:center!important;font-size:10px!important;color:#6f7e90!important;line-height:1.35!important}
+#qraCalcStage1 .qraRouteOnlyHint{margin:6px 4px 0!important;text-align:center!important;font-size:10px!important;color:#66826f!important;line-height:1.35!important}
 
 /* Etapa 2 */
 #qraCalcStage2{padding:0 clamp(3px,1.2vw,8px) 8px!important}
 #qraCalcStage2 .qraStageTop{margin:0 0 12px!important;gap:10px!important;padding:0 1px!important}
-#qraCalcStage2 .qraStageBack{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:14px!important;background:#111827!important;border:1px solid #29344a!important;color:#fff!important;box-shadow:none!important}
+#qraCalcStage2 .qraStageBack{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:14px!important;background:#f8faf8!important;border:1px solid #ebf0ec!important;color:#121714!important;box-shadow:none!important}
 #qraCalcStage2 .qraStageTop .qraEyebrow{display:none!important}
-#qraCalcStage2 .qraStageTop h3{font-size:clamp(22px,6vw,28px)!important;line-height:1.04!important;letter-spacing:-.7px!important;color:#f8fafc!important}
-#qraCalcStage2 .qraStageTop p{font-size:clamp(10px,2.8vw,12px)!important;color:#7f8b9d!important;margin-top:4px!important}
+#qraCalcStage2 .qraStageTop h3{font-size:clamp(22px,6vw,28px)!important;line-height:1.04!important;letter-spacing:-.7px!important;color:#151b17!important}
+#qraCalcStage2 .qraStageTop p{font-size:clamp(10px,2.8vw,12px)!important;color:#5d7665!important;margin-top:4px!important}
 #qraCalcStage2 .qraInlineChoices{padding:0!important;margin:0 0 12px!important;background:transparent!important;border:0!important;box-shadow:none!important}
 #qraCalcStage2 .qraInlineChoices .qraAdvancedBody{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important;padding:0!important}
-#qraCalcStage2 .qraChoiceField{min-height:clamp(62px,8vh,72px)!important;padding:9px 13px 10px!important;border-radius:17px!important;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.012)),#101625!important;border:1px solid #273148!important;box-shadow:none!important}
+#qraCalcStage2 .qraChoiceField{min-height:clamp(62px,8vh,72px)!important;padding:9px 13px 10px!important;border-radius:17px!important;background:linear-gradient(180deg,rgba(12,26,18,0.025),rgba(12,26,18,0.012)),#f7f9f8!important;border:1px solid #ecf1ee!important;box-shadow:none!important}
 #qraCalcStage2 .qraChoiceField.qraFull{grid-column:1/-1!important}
-#qraCalcStage2 .qraChoiceField label{font-size:9px!important;letter-spacing:.75px!important;color:#8290a4!important;margin-bottom:4px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-#qraCalcStage2 .qraChoiceField select,#qraCalcStage2 .qraChoiceField input{font-size:clamp(13px,3.8vw,16px)!important;min-height:26px!important;font-weight:650!important;color:#f8fafc!important;padding-right:25px!important}
-#qraCalcStage2 .qraChoiceField.isSelect::after{font-size:17px!important;right:13px!important;color:#cbd4df!important}
+#qraCalcStage2 .qraChoiceField label{font-size:9px!important;letter-spacing:.75px!important;color:#597261!important;margin-bottom:4px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#qraCalcStage2 .qraChoiceField select,#qraCalcStage2 .qraChoiceField input{font-size:clamp(13px,3.8vw,16px)!important;min-height:26px!important;font-weight:650!important;color:#151b17!important;padding-right:25px!important}
+#qraCalcStage2 .qraChoiceField.isSelect::after{font-size:17px!important;right:13px!important;color:#2e3a32!important}
 #qraCalcStage2 #eixosHint{grid-column:1/-1!important;margin:0!important}
-#qraCalcStage2 #altoBox{grid-column:1/-1!important;background:#111827!important;border:1px solid #28344a!important;border-radius:16px!important}
-#qraCalcStage2 .qraConfirmCalculate{min-height:clamp(52px,7vh,60px)!important;border-radius:18px!important;background:linear-gradient(135deg,var(--pc-orange),var(--pc-orange2))!important;color:#fff!important;font-size:clamp(14px,4vw,16px)!important;box-shadow:0 14px 30px rgba(255,102,0,.23)!important;padding:0 20px!important;margin:0!important}
+#qraCalcStage2 #altoBox{grid-column:1/-1!important;background:#f8faf8!important;border:1px solid #ebf0ed!important;border-radius:16px!important}
+#qraCalcStage2 .qraConfirmCalculate{min-height:clamp(52px,7vh,60px)!important;border-radius:18px!important;background:linear-gradient(135deg,var(--pc-orange),var(--pc-orange2))!important;color:#121714!important;font-size:clamp(14px,4vw,16px)!important;box-shadow:0 14px 30px rgba(11,138,74,0.23)!important;padding:0 20px!important;margin:0!important}
 #qraCalcStage2 .qraConfirmCalculate b{font-size:24px!important}
 
 @media(max-width:365px){
@@ -1186,7 +1186,7 @@ body{min-width:0!important}
 .qraHistoryHeader .qraScreenIntro p{
   max-width:330px;
   font-size:clamp(11px,3vw,13px)!important;
-  color:#8190a3!important;
+  color:#5a7262!important;
 }
 .qraHistoryClearTop{
   flex:0 0 auto;
@@ -1194,9 +1194,9 @@ body{min-width:0!important}
   min-height:38px;
   padding:0 14px;
   border-radius:12px;
-  border:1px solid rgba(255,255,255,.16);
-  color:#dce4ee;
-  background:rgba(255,255,255,.025);
+  border:1px solid rgba(12,26,18,0.16);
+  color:#232d26;
+  background:rgba(12,26,18,0.025);
   font-weight:750;
   font-size:12px;
   letter-spacing:.1px;
@@ -1208,9 +1208,9 @@ body{min-width:0!important}
   margin:0!important;
   padding:clamp(14px,3.6vw,18px)!important;
   border-radius:20px!important;
-  border:1px solid rgba(124,148,174,.14)!important;
-  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018)),#101725!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 14px 32px rgba(0,0,0,.15)!important;
+  border:1px solid rgba(88,112,96,0.14)!important;
+  background:linear-gradient(180deg,rgba(12,26,18,0.045),rgba(12,26,18,0.018)),#f7f9f8!important;
+  box-shadow:inset 0 1px 0 rgba(12,26,18,0.025),0 14px 32px rgba(12,26,18,0.06)!important;
   overflow:hidden;
 }
 .qraHistoryList .hist:before{
@@ -1218,7 +1218,7 @@ body{min-width:0!important}
   position:absolute;
   left:0;top:0;bottom:0;
   width:3px;
-  background:linear-gradient(180deg,#ff7a18,#ff5a00);
+  background:linear-gradient(180deg,#0b8a4a,#0b8a4a);
   opacity:.95;
 }
 .qraHistoryList .hist>b{
@@ -1226,30 +1226,30 @@ body{min-width:0!important}
   padding-right:4px;
   font-size:clamp(15px,4vw,18px)!important;
   line-height:1.22;
-  color:#f7f9fc!important;
+  color:#161b18!important;
   letter-spacing:-.28px;
 }
 .qraHistoryList .hist>p{
   margin:5px 0 11px!important;
   font-size:10.5px!important;
-  color:#7f8da0!important;
+  color:#5c7564!important;
 }
 .qraHistoryList .hist .metric{
   min-height:0!important;
   padding:6px 0!important;
-  border-bottom:1px solid rgba(255,255,255,.055)!important;
+  border-bottom:1px solid rgba(12,26,18,0.055)!important;
   font-size:11.5px!important;
 }
 .qraHistoryList .hist .metric:last-child{border-bottom:0!important;padding-bottom:0!important}
 .qraHistoryList .hist .metric span:first-child{
-  color:#8595a8!important;
+  color:#576f5f!important;
   font-size:10px;
   text-transform:uppercase;
   letter-spacing:.65px;
   font-weight:800;
 }
 .qraHistoryList .hist .metric span:last-child{
-  color:#edf3f8!important;
+  color:#1a211d!important;
   font-size:12px;
   font-weight:850!important;
 }
@@ -1258,12 +1258,12 @@ body{min-width:0!important}
   padding:8px 0!important;
 }
 .qraHistoryList .hist .metric:nth-of-type(2) span:last-child{
-  color:#fff!important;
+  color:#121714!important;
   font-size:clamp(18px,4.8vw,22px)!important;
   letter-spacing:-.4px;
 }
-.qraHistoryList .hist .metric:nth-of-type(3) span:last-child{color:#ff9a55!important}
-.qraHistoryList .hist .metric:nth-of-type(4) span:last-child{color:#9eddb9!important}
+.qraHistoryList .hist .metric:nth-of-type(3) span:last-child{color:#12a058!important}
+.qraHistoryList .hist .metric:nth-of-type(4) span:last-child{color:#087a41!important}
 .qraHistoryList>p.mut{
   margin:28px 0 0!important;
   min-height:190px;
@@ -1271,10 +1271,10 @@ body{min-width:0!important}
   place-items:center;
   text-align:center;
   padding:28px;
-  border:1px dashed rgba(255,255,255,.12);
+  border:1px dashed rgba(12,26,18,0.12);
   border-radius:22px;
-  background:rgba(255,255,255,.018);
-  color:#7f8da0!important;
+  background:rgba(12,26,18,0.018);
+  color:#5c7564!important;
   font-size:13px!important;
 }
 @media(max-width:390px){
@@ -1292,114 +1292,114 @@ body{min-width:0!important}
 
 /* === QRA FRETE PREMIUM — ACABAMENTO FINAL DO PRODUTO (VISUAL ONLY) === */
 :root{
-  --qra-final-bg:#080d16;
-  --qra-final-surface:#101725;
-  --qra-final-surface-2:#131c2d;
-  --qra-final-line:rgba(132,154,181,.14);
-  --qra-final-orange:#ff6600;
-  --qra-final-orange-soft:#ff8a3d;
-  --qra-final-text:#f7f9fc;
-  --qra-final-muted:#8795a8;
+  --qra-final-bg:#f4f6f5;
+  --qra-final-surface:#f7f9f8;
+  --qra-final-surface-2:#f9fbfa;
+  --qra-final-line:rgba(83,106,91,0.14);
+  --qra-final-orange:#0b8a4a;
+  --qra-final-orange-soft:#12a058;
+  --qra-final-text:#161b18;
+  --qra-final-muted:#566e5e;
 }
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#050811}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#f2f6f3}
 body{
-  background:radial-gradient(circle at 50% -10%,rgba(255,102,0,.075),transparent 34%),#050811!important;
+  background:radial-gradient(circle at 50% -10%,rgba(11,138,74,0.075),transparent 34%),#f2f6f3!important;
   color:var(--qra-final-text)!important;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
 .app{
-  background:linear-gradient(180deg,#0b111c 0%,#080d16 58%,#070b12 100%)!important;
-  border-left:1px solid rgba(255,255,255,.025);
-  border-right:1px solid rgba(255,255,255,.025);
+  background:linear-gradient(180deg,#f5f8f6 0%,#f4f6f5 58%,#f3f6f4 100%)!important;
+  border-left:1px solid rgba(12,26,18,0.025);
+  border-right:1px solid rgba(12,26,18,0.025);
 }
 header{
   padding:calc(10px + env(safe-area-inset-top)) clamp(13px,3.8vw,18px) 10px!important;
   min-height:68px;
-  background:rgba(8,13,22,.88)!important;
-  border-bottom:1px solid rgba(132,154,181,.09)!important;
-  box-shadow:0 10px 30px rgba(0,0,0,.16)!important;
+  background:rgba(244,246,245,0.88)!important;
+  border-bottom:1px solid rgba(83,106,91,0.09)!important;
+  box-shadow:0 10px 30px rgba(12,26,18,0.064)!important;
 }
 header .head{gap:10px!important;min-width:0}
-header .mark{width:42px!important;height:42px!important;min-width:42px;border-radius:13px!important;overflow:hidden;box-shadow:0 8px 22px rgba(255,102,0,.15)!important}
+header .mark{width:42px!important;height:42px!important;min-width:42px;border-radius:13px!important;overflow:hidden;box-shadow:0 8px 22px rgba(11,138,74,0.15)!important}
 header .mark img{width:100%;height:100%;object-fit:cover;display:block}
 header .head h1{font-size:17px!important;letter-spacing:-.25px!important;line-height:1!important}
-header .head p{margin-top:4px!important;font-size:10px!important;color:#7d8b9d!important;max-width:min(56vw,300px)!important}
-.logoutBtn{width:auto!important;min-width:62px!important;min-height:38px!important;padding:0 13px!important;border-radius:12px!important;font-size:11px!important;font-weight:800!important;color:#b9c4d1!important;background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.08)!important}
+header .head p{margin-top:4px!important;font-size:10px!important;color:#5d7766!important;max-width:min(56vw,300px)!important}
+.logoutBtn{width:auto!important;min-width:62px!important;min-height:38px!important;padding:0 13px!important;border-radius:12px!important;font-size:11px!important;font-weight:800!important;color:#38483d!important;background:rgba(12,26,18,0.035)!important;border:1px solid rgba(12,26,18,0.08)!important}
 main{padding:clamp(10px,2.8vw,14px) clamp(10px,2.8vw,14px) 8px!important}
 .screen{animation:qraFinalFade .18s ease-out}
 @keyframes qraFinalFade{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:none}}
 .card{
   border-color:var(--qra-final-line)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 14px 34px rgba(0,0,0,.15)!important;
+  box-shadow:inset 0 1px 0 rgba(12,26,18,0.025),0 14px 34px rgba(12,26,18,0.06)!important;
 }
 input,select,textarea{
-  border-color:rgba(132,154,181,.16)!important;
-  background:#0b111c!important;
-  color:#f7f9fc!important;
+  border-color:rgba(83,106,91,0.16)!important;
+  background:#f5f8f6!important;
+  color:#161b18!important;
   transition:border-color .16s ease,box-shadow .16s ease,background .16s ease;
 }
-input::placeholder,textarea::placeholder{color:#667487!important}
+input::placeholder,textarea::placeholder{color:#6c8a76!important}
 input:focus,select:focus,textarea:focus{
-  border-color:rgba(255,102,0,.65)!important;
-  background:#0d1420!important;
-  box-shadow:0 0 0 3px rgba(255,102,0,.10)!important;
+  border-color:rgba(11,138,74,0.65)!important;
+  background:#f6f8f7!important;
+  box-shadow:0 0 0 3px rgba(11,138,74,0.1)!important;
 }
 button,.btn,.tab{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible,.btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-  outline:2px solid rgba(255,125,49,.82)!important;
+  outline:2px solid rgba(18,160,88,0.82)!important;
   outline-offset:2px!important;
 }
 .btn{transition:transform .12s ease,filter .12s ease,box-shadow .12s ease!important}
 .btn:active{transform:translateY(1px) scale(.995)}
 .btn:not(.sec):not(.ghost):not(.bad){
-  background:linear-gradient(135deg,#ff5f00,#ff8128)!important;
-  color:#fff!important;
-  box-shadow:0 12px 30px rgba(255,102,0,.21)!important;
+  background:linear-gradient(135deg,#0b8a4a,#12a058)!important;
+  color:#121714!important;
+  box-shadow:0 12px 30px rgba(11,138,74,0.21)!important;
 }
-.btn.sec{background:#121a28!important;border-color:rgba(132,154,181,.16)!important;color:#dce4ee!important}
+.btn.sec{background:#f8faf9!important;border-color:rgba(83,106,91,0.16)!important;color:#232d26!important}
 
 /* Navegação inferior — discreta, previsível e confortável para uso com uma mão */
 .tabs{
   grid-template-columns:repeat(3,1fr)!important;
   min-height:70px!important;
   padding:7px 10px calc(7px + env(safe-area-inset-bottom))!important;
-  background:rgba(8,13,22,.94)!important;
-  border-top:1px solid rgba(132,154,181,.11)!important;
-  box-shadow:0 -14px 32px rgba(0,0,0,.20)!important;
+  background:rgba(244,246,245,0.94)!important;
+  border-top:1px solid rgba(83,106,91,0.11)!important;
+  box-shadow:0 -14px 32px rgba(12,26,18,0.08)!important;
 }
 .tab{
   display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
   gap:2px!important;min-height:52px!important;padding:3px 4px!important;border-radius:14px!important;
-  color:#77869a!important;background:transparent!important;font-size:10px!important;font-weight:750!important;
+  color:#607a69!important;background:transparent!important;font-size:10px!important;font-weight:750!important;
 }
 .tabIco{
   width:31px!important;height:31px!important;border-radius:50%!important;display:grid!important;place-items:center!important;
   font-size:16px!important;line-height:1!important;transition:background .16s ease,color .16s ease,transform .16s ease!important;
 }
-.tab.on{color:#ff8740!important;background:transparent!important}
-.tab.on .tabIco{background:rgba(255,102,0,.14)!important;color:#ff7b2a!important;box-shadow:inset 0 0 0 1px rgba(255,102,0,.08)!important;transform:translateY(-1px)}
+.tab.on{color:#12a058!important;background:transparent!important}
+.tab.on .tabIco{background:rgba(11,138,74,0.14)!important;color:#12a058!important;box-shadow:inset 0 0 0 1px rgba(11,138,74,0.08)!important;transform:translateY(-1px)}
 .homeIndicator{display:none!important}
 
 /* Títulos e microtipografia unificados */
-.qraScreenIntro h2,.qraHistoryHeader .qraScreenIntro h2{color:#f8fafc!important;text-wrap:balance}
-.qraScreenIntro p,.qraStageTop p{color:#8290a3!important}
-.qraEyebrow{color:#ff8739!important}
-label{color:#8d9bae!important}
+.qraScreenIntro h2,.qraHistoryHeader .qraScreenIntro h2{color:#151b17!important;text-wrap:balance}
+.qraScreenIntro p,.qraStageTop p{color:#5a7262!important}
+.qraEyebrow{color:#12a058!important}
+label{color:#52695a!important}
 
 /* Resultado / custo real: mesma linguagem dos cards principais */
-.qraResultPortal{background:radial-gradient(circle at 50% -10%,rgba(255,102,0,.07),transparent 30%),#080d16!important}
-.qraResultPortalTop{background:linear-gradient(180deg,rgba(8,13,22,.98) 72%,rgba(8,13,22,0))!important;padding-top:8px!important}
-.qraResultPortalTitle span{color:#ff8438!important}
+.qraResultPortal{background:radial-gradient(circle at 50% -10%,rgba(11,138,74,0.07),transparent 30%),#f4f6f5!important}
+.qraResultPortalTop{background:linear-gradient(180deg,rgba(244,246,245,0.98) 72%,rgba(244,246,245,0.0))!important;padding-top:8px!important}
+.qraResultPortalTitle span{color:#12a058!important}
 .qraResultPortalTitle b{font-size:19px!important;letter-spacing:-.3px!important}
 .qraResultPrimaryActions{gap:9px!important}
 .qraResultPrimaryActions .btn{min-height:48px!important;border-radius:16px!important}
-#custoBox{border-radius:22px!important;background:#0e1623!important;border:1px solid rgba(132,154,181,.14)!important}
-.qraCostTopbar{background:rgba(8,13,22,.95)!important;border-bottom-color:rgba(132,154,181,.10)!important}
+#custoBox{border-radius:22px!important;background:#f7f9f7!important;border:1px solid rgba(83,106,91,0.14)!important}
+.qraCostTopbar{background:rgba(244,246,245,0.95)!important;border-bottom-color:rgba(83,106,91,0.1)!important}
 
 /* Histórico / perfil — pequenos alinhamentos finais */
 .qraHistoryClearTop{transition:background .15s ease,border-color .15s ease,transform .12s ease}
-.qraHistoryClearTop:hover{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.22)}
+.qraHistoryClearTop:hover{background:rgba(12,26,18,0.045);border-color:rgba(12,26,18,0.22)}
 .qraSimpleProfileCard,.qraSimpleProfileInfo{border-radius:21px!important}
 .qraSimpleProfileCard .btn{min-height:48px!important;border-radius:16px!important}
 .qraConsentDetails{overflow:hidden}
@@ -1428,8 +1428,8 @@ label{color:#8d9bae!important}
 }
 
 
-.qraAccessCard{border:1px solid rgba(255,106,0,.22)!important;background:linear-gradient(180deg,rgba(255,106,0,.055),rgba(255,255,255,.018))!important}.qraAccessCard .btn{margin-top:10px}.qraDangerZone{margin-top:12px!important;border:1px solid rgba(255,99,99,.18)!important}.qraDangerZone h3{color:#ffc2c2!important}.qraDangerZone .btn.bad{margin-top:8px}.qraPlanPrice{font-weight:900;color:#fff}
-.qraLegalLinks{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px 0 2px;font-size:11px;color:#718096}.qraLegalLinks a{color:#98a8b9;text-decoration:none}.qraLegalLinks a:hover{text-decoration:underline;color:#ff8a3d}
+.qraAccessCard{border:1px solid rgba(11,138,74,0.22)!important;background:linear-gradient(180deg,rgba(11,138,74,0.055),rgba(12,26,18,0.018))!important}.qraAccessCard .btn{margin-top:10px}.qraDangerZone{margin-top:12px!important;border:1px solid rgba(180,35,24,0.18)!important}.qraDangerZone h3{color:#b42318!important}.qraDangerZone .btn.bad{margin-top:8px}.qraPlanPrice{font-weight:900;color:#121714}
+.qraLegalLinks{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px 0 2px;font-size:11px;color:#637f6d}.qraLegalLinks a{color:#4b6052;text-decoration:none}.qraLegalLinks a:hover{text-decoration:underline;color:#12a058}
 
 /* Etapa 2: remove somente o logo do cabeçalho para ganhar respiro vertical/visual.
    Título QRA FRETE e botão Sair permanecem. Login e demais telas não são afetados. */
@@ -1439,9 +1439,9 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
 <style>.qraPlanos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 /* Fase 1: vários destinos (até 10) */
 .qraDestRow{position:relative;margin-bottom:8px}
-.qraDestRow .qraDestRem{position:absolute;right:4px;top:18px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:#111a24;color:#cfd8e2;font-size:17px;line-height:1}
-.qraDestAdd{width:100%;margin-top:4px;min-height:42px;border-radius:13px;border:1px dashed rgba(255,138,61,.45);background:rgba(255,106,0,.06);color:#ff9a53;font-weight:800;font-size:13px}
-.qraDestAdd small{font-weight:600;color:#a8743f}
+.qraDestRow .qraDestRem{position:absolute;right:4px;top:18px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(12,26,18,0.12);background:#f7f9f8;color:#2b372f;font-size:17px;line-height:1}
+.qraDestAdd{width:100%;margin-top:4px;min-height:42px;border-radius:13px;border:1px dashed rgba(11,138,74,0.45);background:rgba(11,138,74,0.06);color:#12a058;font-weight:800;font-size:13px}
+.qraDestAdd small{font-weight:600;color:#0b8a4a}
 </style>
 
 <style id="qra-stage2-final-fit-safe">
@@ -1474,9 +1474,9 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
 <div class="app">
 <div id="authOverlay" class="authOverlay">
   <div class="authBox">
-    <img class="authLogo" src="icons/icon-192.png" alt="Logo QRA FRETE">
-    <div class="authTitle">QRA FRETE</div><div class="authBadge">A calculadora do frete ANTT para motorista</div>
-    <p class="authSub">Antes de pegar a carga, confira o frete.</p>
+    <img class="authLogo" src="/ragagi-logo-verde.png" alt="RAGAGI PRO">
+    <div class="authTitle">RAGAGI PRO</div><div class="authBadge">Frota própria × terceiro no seu celular</div>
+    <p class="authSub">O cálculo do Simulador PRO para o comercial da transportadora.</p>
 
     <div class="authTabs">
       <button id="tabLogin" class="on" onclick="authTab('login')">Entrar</button>
@@ -1493,9 +1493,11 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
     </div>
 
     <div id="paneCreate" class="authPane">
-      <div class="qraCreateStepHead"><span>CADASTRO RÁPIDO</span><b>Crie sua conta</b><small>Nome, telefone e um PIN de 6 números.</small></div>
-      <label>Nome ou QRA</label>
+      <div class="qraCreateStepHead"><span>CADASTRO RÁPIDO</span><b>Crie sua conta</b><small>Nome, empresa, telefone e um PIN de 6 números.</small></div>
+      <label>Seu nome</label>
       <input id="createQra" placeholder="Ex.: Luiz Paulo">
+      <label>Empresa</label>
+      <input id="createEmpresa" placeholder="Nome da transportadora">
       <label>Telefone / WhatsApp</label>
       <input id="createTel" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000">
       <label>PIN de 6 números</label>
@@ -1514,32 +1516,29 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
     <div class="qraLegalLinks"><a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a><span>•</span><a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a><span>•</span><a href="exclusao.html" target="_blank" rel="noopener">Excluir conta</a></div>
   </div>
 </div>
-<header><div class="head"><div class="mark logoMark"><img src="icons/icon-192.png" alt="Logo QRA FRETE"></div><div><h1>QRA FRETE</h1><p>KM automático • ANTT • cascalho no bolso</p></div></div><button class="btn sec logoutBtn" onclick="logoutQRA()">Sair</button></header>
+<header><div class="head"><div class="mark logoMark"><img src="/ragagi-logo-verde.png" alt="RAGAGI PRO"></div><div><h1>RAGAGI PRO</h1><p>Frota própria × terceiro no seu celular</p></div></div><button class="btn sec logoutBtn" onclick="logoutQRA()">Sair</button></header>
 <main>
 <section id="sCad" class="screen on">
   <div class="qraProfileShell qraSimpleProfileShell">
     <div class="qraScreenIntro">
       <span class="qraEyebrow">MINHA CONTA</span>
       <h2>Perfil</h2>
-      <p>Seu acesso ao QRA FRETE. Nada de cadastro de caminhão para começar a calcular.</p>
+      <p>Seu acesso ao RAGAGI PRO.</p>
     </div>
 
     <div class="card qraSimpleProfileCard">
-      <label>NOME OU QRA</label>
+      <label>SEU NOME</label>
       <input id="qra" placeholder="Ex.: Luiz Paulo">
+      <label>EMPRESA</label>
+      <input id="empresa" placeholder="Nome da transportadora">
       <label>TELEFONE / WHATSAPP</label>
       <input id="tel" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000">
       <p id="telMsg" class="mut qraFieldHint">Seu telefone identifica sua conta.</p>
       <button class="btn" style="margin-top:12px" onclick="savePerfilBasico()">SALVAR PERFIL</button>
     </div>
 
-    <div class="card flat qraSimpleProfileInfo">
-      <h3>Custo Real</h3>
-      <p class="mut">Valor do caminhão, valor médio do pneu, diesel e consumo são informados somente quando você quiser usar o Custo Real. O QRA guarda esses valores para os próximos cálculos.</p>
-    </div>
-
     <div class="card flat qraSimpleProfileInfo qraAccessCard">
-      <h3>Plano QRA FRETE</h3>
+      <h3>Plano RAGAGI PRO</h3>
       <p id="qraAccessStatus" class="mut">Verificando seu acesso...</p>
       <div class="qraPlanos"><button type="button" id="qraBuyAnnualBtn" class="btn" onclick="comprarAcessoAnual('anual')">ANUAL</button><button type="button" id="qraBuyMonthlyBtn" class="btn sec" onclick="comprarAcessoAnual('mensal')">MENSAL</button></div>
     </div>
@@ -1549,7 +1548,7 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
 
     <div class="card flat qraDangerZone">
       <h3>Excluir conta</h3>
-      <p class="mut">Exclui permanentemente seu cadastro, histórico e dados associados ao QRA FRETE.</p>
+      <p class="mut">Exclui permanentemente seu cadastro, histórico e dados associados ao RAGAGI PRO.</p>
       <button type="button" class="btn bad" onclick="excluirMinhaConta()">EXCLUIR MINHA CONTA</button>
     </div>
 
@@ -1579,8 +1578,8 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
       <div class="qraPremiumStep qraPremiumStep3"><b>3</b><span>Resultado</span></div>
     </div>
     <div class="qraScreenIntro qraCalcIntro">
-      <span class="qraEyebrow">QRA FRETE</span>
-      <h2>Calcule seu FRETE</h2>
+      <span class="qraEyebrow">RAGAGI PRO</span>
+      <h2>Calcule o frete</h2>
       <p id="creditosInfo" class="mut">Verificando acesso...</p>
     </div>
 
@@ -1603,7 +1602,7 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
 
       <input id="valor" type="hidden" value="">
       <button type="button" id="qraRotaContinuar" class="btn qraCalculateBtn hide" style="margin-top:12px" onclick="qraCalcGoStage(2)"><span>CONTINUAR</span><b>→</b></button>
-      <p class="mut qraRouteOnlyHint">Informe a origem e o destino. Tem mais entregas? Toque em "+ Adicionar destino" (até 10). O QRA calcula o KM e o pedágio da rota.</p>
+      <p class="mut qraRouteOnlyHint">Informe a origem e o destino. Tem mais entregas? Toque em "+ Adicionar destino" (até 10). O app calcula o KM e o pedágio da rota.</p>
     </div>
 
     <div id="qraCalcStage2" class="qraCalcStage">
@@ -1670,7 +1669,7 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
   <div class="qraResultPortalInner">
     <div class="qraResultPortalTop">
       <div class="qraResultPortalTitle">
-        <span>QRA FRETE</span>
+        <span>RAGAGI PRO</span>
         <b id="qraResultPortalHeading">Resultado do frete</b>
       </div>
     </div>
@@ -1692,7 +1691,7 @@ const IMP=[['car1','Carreta 1 eixo',1],['car2','Carreta 2 eixos',2],['car3','Car
 const CARGAS=['Carga Geral','Carga Granel Pressurizada','Conteinerizada','Frigorificada ou Aquecida','Granel Líquido','Granel Sólido','Neogranel','Perigosa — Carga Geral','Perigosa — Conteinerizada','Perigosa — Frigorificada ou Aquecida','Perigosa — Granel Líquido','Perigosa — Granel Sólido'];const ANTT_OFICIAL_VIGENTE=[{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Granel Sólido","eixos":2,"ccd":4.1056,"cc":460.59,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Granel Sólido","eixos":3,"ccd":5.2555,"cc":552.24,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Granel Sólido","eixos":4,"ccd":5.9476,"cc":597.0,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Granel Sólido","eixos":5,"ccd":6.8548,"cc":664.83,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Granel Sólido","eixos":6,"ccd":7.5641,"cc":680.01,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Granel Sólido","eixos":7,"ccd":8.2316,"cc":820.34,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Granel Sólido","eixos":9,"ccd":9.4318,"cc":908.91,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Granel Líquido","eixos":2,"ccd":4.1796,"cc":471.98,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Granel Líquido","eixos":3,"ccd":5.3511,"cc":569.57,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Granel Líquido","eixos":4,"ccd":6.0119,"cc":621.52,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Granel Líquido","eixos":5,"ccd":7.0226,"cc":693.08,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Granel Líquido","eixos":6,"ccd":7.7372,"cc":709.72,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Granel Líquido","eixos":7,"ccd":8.37,"cc":840.5,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Granel Líquido","eixos":9,"ccd":9.5909,"cc":934.76,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Frigorificada ou Aquecida","eixos":2,"ccd":4.8234,"cc":520.07,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Frigorificada ou Aquecida","eixos":3,"ccd":6.1659,"cc":623.27,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Frigorificada ou Aquecida","eixos":4,"ccd":7.0345,"cc":686.63,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Frigorificada ou Aquecida","eixos":5,"ccd":8.0623,"cc":757.98,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Frigorificada ou Aquecida","eixos":6,"ccd":8.8911,"cc":772.35,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Frigorificada ou Aquecida","eixos":7,"ccd":9.8134,"cc":982.76,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Frigorificada ou Aquecida","eixos":9,"ccd":11.1479,"cc":1067.06,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Conteinerizada","eixos":3,"ccd":5.2282,"cc":544.75,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Conteinerizada","eixos":4,"ccd":5.8755,"cc":577.15,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Conteinerizada","eixos":5,"ccd":6.791,"cc":647.29,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Conteinerizada","eixos":6,"ccd":7.4986,"cc":662.01,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Conteinerizada","eixos":7,"ccd":8.2292,"cc":819.69,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Conteinerizada","eixos":9,"ccd":9.3486,"cc":886.05,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Carga Geral","eixos":2,"ccd":4.0738,"cc":451.84,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Carga Geral","eixos":3,"ccd":5.2177,"cc":541.86,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Carga Geral","eixos":4,"ccd":5.918,"cc":588.86,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Carga Geral","eixos":5,"ccd":6.8284,"cc":657.56,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Carga Geral","eixos":6,"ccd":7.5347,"cc":671.93,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Carga Geral","eixos":7,"ccd":8.2727,"cc":831.66,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Carga Geral","eixos":9,"ccd":9.4114,"cc":903.32,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Neogranel","eixos":2,"ccd":3.6743,"cc":451.84,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Neogranel","eixos":3,"ccd":5.2162,"cc":541.44,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Neogranel","eixos":4,"ccd":5.9433,"cc":596.35,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Neogranel","eixos":5,"ccd":6.8284,"cc":657.56,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Neogranel","eixos":6,"ccd":7.5347,"cc":671.93,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Neogranel","eixos":7,"ccd":8.2727,"cc":831.66,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Neogranel","eixos":9,"ccd":9.4114,"cc":903.32,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Granel Sólido","eixos":2,"ccd":4.8756,"cc":608.79,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Granel Sólido","eixos":3,"ccd":6.0354,"cc":703.16,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Granel Sólido","eixos":4,"ccd":6.7644,"cc":753.03,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Granel Sólido","eixos":5,"ccd":7.6715,"cc":820.86,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Granel Sólido","eixos":6,"ccd":8.3808,"cc":836.04,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Granel Sólido","eixos":7,"ccd":9.0666,"cc":981.39,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Granel Sólido","eixos":9,"ccd":10.2747,"cc":1072.15,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Granel Líquido","eixos":2,"ccd":4.9621,"cc":632.58,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Granel Líquido","eixos":3,"ccd":6.1436,"cc":732.9,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Granel Líquido","eixos":4,"ccd":6.8986,"cc":789.96,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Granel Líquido","eixos":5,"ccd":7.8193,"cc":861.51,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Granel Líquido","eixos":6,"ccd":8.5339,"cc":878.16,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Granel Líquido","eixos":7,"ccd":9.1849,"cc":1013.95,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Granel Líquido","eixos":9,"ccd":10.4138,"cc":1110.41,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":2,"ccd":5.4315,"cc":630.88,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":3,"ccd":6.7869,"cc":737.63,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":4,"ccd":7.6718,"cc":807.63,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":5,"ccd":8.6996,"cc":878.98,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":6,"ccd":9.5284,"cc":893.35,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":7,"ccd":10.4745,"cc":1110.28,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":9,"ccd":11.8192,"cc":1197.43,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Conteinerizada","eixos":3,"ccd":5.6126,"cc":645.45,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Conteinerizada","eixos":4,"ccd":6.2966,"cc":682.95,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Conteinerizada","eixos":5,"ccd":7.2121,"cc":753.1,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Conteinerizada","eixos":6,"ccd":7.9198,"cc":767.81,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Conteinerizada","eixos":7,"ccd":8.6686,"cc":930.51,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Conteinerizada","eixos":9,"ccd":9.796,"cc":999.06,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Carga Geral","eixos":2,"ccd":4.4482,"cc":549.81,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Carga Geral","eixos":3,"ccd":5.6021,"cc":642.55,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Carga Geral","eixos":4,"ccd":6.3392,"cc":694.66,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Carga Geral","eixos":5,"ccd":7.2495,"cc":763.36,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Carga Geral","eixos":6,"ccd":7.9558,"cc":777.73,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Carga Geral","eixos":7,"ccd":8.7213,"cc":942.48,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Perigosa — Carga Geral","eixos":9,"ccd":9.8588,"cc":1016.33,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Carga Granel Pressurizada","eixos":5,"ccd":7.1929,"cc":757.81,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Carga Granel Pressurizada","eixos":6,"ccd":7.9452,"cc":784.82,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"A","tipo_carga":"Carga Granel Pressurizada","eixos":9,"ccd":9.9531,"cc":1052.26,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Granel Sólido","eixos":4,"ccd":5.3538,"cc":533.4,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Granel Sólido","eixos":5,"ccd":6.09,"cc":594.62,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Granel Sólido","eixos":6,"ccd":6.7863,"cc":608.99,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Granel Sólido","eixos":7,"ccd":7.2181,"cc":720.31,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Granel Sólido","eixos":9,"ccd":8.0379,"cc":773.22,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Granel Líquido","eixos":4,"ccd":5.4189,"cc":533.4,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Granel Líquido","eixos":5,"ccd":6.1551,"cc":594.62,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Granel Líquido","eixos":6,"ccd":6.8514,"cc":608.99,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Granel Líquido","eixos":7,"ccd":7.2832,"cc":720.31,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Granel Líquido","eixos":9,"ccd":8.013,"cc":773.22,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Frigorificada ou Aquecida","eixos":4,"ccd":6.2988,"cc":584.04,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Frigorificada ou Aquecida","eixos":5,"ccd":7.1428,"cc":645.26,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Frigorificada ou Aquecida","eixos":6,"ccd":7.9617,"cc":659.62,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Frigorificada ou Aquecida","eixos":7,"ccd":8.4117,"cc":775.96,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Frigorificada ou Aquecida","eixos":9,"ccd":9.3892,"cc":831.06,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Conteinerizada","eixos":4,"ccd":5.3538,"cc":533.4,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Conteinerizada","eixos":5,"ccd":6.09,"cc":594.62,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Conteinerizada","eixos":6,"ccd":6.7863,"cc":608.99,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Conteinerizada","eixos":7,"ccd":7.2181,"cc":720.31,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Conteinerizada","eixos":9,"ccd":8.0379,"cc":773.22,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Carga Geral","eixos":4,"ccd":5.3538,"cc":533.4,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Carga Geral","eixos":5,"ccd":6.09,"cc":594.62,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Carga Geral","eixos":6,"ccd":6.7863,"cc":608.99,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Carga Geral","eixos":7,"ccd":7.2181,"cc":720.31,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Carga Geral","eixos":9,"ccd":8.0379,"cc":773.22,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Neogranel","eixos":4,"ccd":5.3538,"cc":533.4,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Neogranel","eixos":5,"ccd":6.09,"cc":594.62,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Neogranel","eixos":6,"ccd":6.7863,"cc":608.99,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Neogranel","eixos":7,"ccd":7.2181,"cc":720.31,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Neogranel","eixos":9,"ccd":8.0379,"cc":773.22,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Granel Sólido","eixos":4,"ccd":6.1705,"cc":689.44,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Granel Sólido","eixos":5,"ccd":6.9067,"cc":750.65,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Granel Sólido","eixos":6,"ccd":7.603,"cc":765.02,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Granel Sólido","eixos":7,"ccd":8.053,"cc":881.36,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Granel Sólido","eixos":9,"ccd":8.8808,"cc":936.46,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Granel Líquido","eixos":4,"ccd":6.2156,"cc":701.84,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Granel Líquido","eixos":5,"ccd":6.9518,"cc":763.06,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Granel Líquido","eixos":6,"ccd":7.6481,"cc":777.43,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Granel Líquido","eixos":7,"ccd":8.0981,"cc":893.76,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Granel Líquido","eixos":9,"ccd":8.9259,"cc":948.87,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":4,"ccd":6.9361,"cc":705.04,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":5,"ccd":7.7801,"cc":766.25,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":6,"ccd":8.599,"cc":780.62,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":7,"ccd":9.0727,"cc":903.48,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":9,"ccd":10.0606,"cc":961.43,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Conteinerizada","eixos":4,"ccd":5.7749,"cc":639.21,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Conteinerizada","eixos":5,"ccd":6.5111,"cc":700.42,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Conteinerizada","eixos":6,"ccd":7.2074,"cc":714.79,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Conteinerizada","eixos":7,"ccd":7.6574,"cc":831.13,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Conteinerizada","eixos":9,"ccd":8.4853,"cc":886.23,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Carga Geral","eixos":4,"ccd":5.7749,"cc":639.21,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Carga Geral","eixos":5,"ccd":6.5111,"cc":700.42,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Carga Geral","eixos":6,"ccd":7.2074,"cc":714.79,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Carga Geral","eixos":7,"ccd":7.6574,"cc":831.13,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Perigosa — Carga Geral","eixos":9,"ccd":8.4853,"cc":886.23,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Carga Granel Pressurizada","eixos":5,"ccd":6.09,"cc":594.62,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Carga Granel Pressurizada","eixos":6,"ccd":6.7863,"cc":608.99,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"B","tipo_carga":"Carga Granel Pressurizada","eixos":9,"ccd":8.0379,"cc":773.22,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Granel Sólido","eixos":2,"ccd":3.4876,"cc":174.38,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Granel Sólido","eixos":3,"ccd":4.4476,"cc":198.05,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Granel Sólido","eixos":4,"ccd":5.0799,"cc":215.03,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Granel Sólido","eixos":5,"ccd":5.829,"cc":229.64,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Granel Sólido","eixos":6,"ccd":6.5029,"cc":232.91,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Granel Sólido","eixos":7,"ccd":6.8871,"cc":270.36,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Granel Sólido","eixos":9,"ccd":7.8999,"cc":292.59,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Granel Líquido","eixos":2,"ccd":3.535,"cc":176.84,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Granel Líquido","eixos":3,"ccd":4.5028,"cc":201.78,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Granel Líquido","eixos":4,"ccd":5.1771,"cc":220.31,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Granel Líquido","eixos":5,"ccd":5.931,"cc":235.73,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Granel Líquido","eixos":6,"ccd":6.6068,"cc":239.32,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Granel Líquido","eixos":7,"ccd":6.9785,"cc":274.7,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Granel Líquido","eixos":9,"ccd":7.9988,"cc":298.16,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Frigorificada ou Aquecida","eixos":2,"ccd":4.1786,"cc":205.65,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Frigorificada ou Aquecida","eixos":3,"ccd":5.3115,"cc":232.97,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Frigorificada ou Aquecida","eixos":4,"ccd":6.0901,"cc":256.16,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Frigorificada ou Aquecida","eixos":5,"ccd":6.9516,"cc":271.54,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Frigorificada ou Aquecida","eixos":6,"ccd":7.747,"cc":274.63,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Frigorificada ou Aquecida","eixos":7,"ccd":8.2358,"cc":329.34,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Frigorificada ou Aquecida","eixos":9,"ccd":9.3985,"cc":351.6,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Conteinerizada","eixos":3,"ccd":4.4378,"cc":196.43,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Conteinerizada","eixos":4,"ccd":5.054,"cc":210.75,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Conteinerizada","eixos":5,"ccd":5.8061,"cc":225.87,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Conteinerizada","eixos":6,"ccd":6.4794,"cc":229.04,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Conteinerizada","eixos":7,"ccd":6.8862,"cc":270.22,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Conteinerizada","eixos":9,"ccd":7.8701,"cc":287.67,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Carga Geral","eixos":2,"ccd":3.4762,"cc":172.5,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Carga Geral","eixos":3,"ccd":4.4341,"cc":195.81,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Carga Geral","eixos":4,"ccd":5.0693,"cc":213.27,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Carga Geral","eixos":5,"ccd":5.8195,"cc":228.08,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Carga Geral","eixos":6,"ccd":6.4924,"cc":231.17,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Carga Geral","eixos":7,"ccd":6.9018,"cc":272.8,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Carga Geral","eixos":9,"ccd":7.8926,"cc":291.39,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Neogranel","eixos":2,"ccd":3.0767,"cc":172.5,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Neogranel","eixos":3,"ccd":4.4335,"cc":195.72,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Neogranel","eixos":4,"ccd":5.0791,"cc":214.89,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Neogranel","eixos":5,"ccd":5.8195,"cc":228.08,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Neogranel","eixos":6,"ccd":6.4924,"cc":231.17,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Neogranel","eixos":7,"ccd":6.9018,"cc":272.8,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Neogranel","eixos":9,"ccd":7.8926,"cc":291.39,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Granel Sólido","eixos":2,"ccd":4.0241,"cc":224.77,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Granel Sólido","eixos":3,"ccd":4.9948,"cc":250.19,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Granel Sólido","eixos":4,"ccd":5.6653,"cc":270.47,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Granel Sólido","eixos":5,"ccd":6.4144,"cc":285.09,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Granel Sólido","eixos":6,"ccd":7.0883,"cc":288.36,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Granel Sólido","eixos":7,"ccd":7.4921,"cc":329.05,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Granel Sólido","eixos":9,"ccd":8.5135,"cc":352.7,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Granel Líquido","eixos":2,"ccd":4.0551,"cc":229.89,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Granel Líquido","eixos":3,"ccd":5.0336,"cc":256.6,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Granel Líquido","eixos":4,"ccd":5.7135,"cc":278.43,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Granel Líquido","eixos":5,"ccd":6.4674,"cc":293.85,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Granel Líquido","eixos":6,"ccd":7.1433,"cc":297.43,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Granel Líquido","eixos":7,"ccd":7.5436,"cc":336.06,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Granel Líquido","eixos":9,"ccd":8.5635,"cc":360.94,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":2,"ccd":4.6738,"cc":253.51,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":3,"ccd":5.8205,"cc":283.12,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":4,"ccd":6.6174,"cc":310.6,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":5,"ccd":7.4789,"cc":325.98,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":6,"ccd":8.2743,"cc":329.07,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":7,"ccd":8.7886,"cc":388.0,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":9,"ccd":9.9625,"cc":412.1,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Conteinerizada","eixos":3,"ccd":4.7065,"cc":237.75,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Conteinerizada","eixos":4,"ccd":5.3608,"cc":255.37,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Conteinerizada","eixos":5,"ccd":6.1129,"cc":270.49,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Conteinerizada","eixos":6,"ccd":6.7862,"cc":273.66,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Conteinerizada","eixos":7,"ccd":7.2127,"cc":318.08,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Conteinerizada","eixos":9,"ccd":8.2051,"cc":336.95,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Carga Geral","eixos":2,"ccd":3.7341,"cc":212.06,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Carga Geral","eixos":3,"ccd":4.7027,"cc":237.13,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Carga Geral","eixos":4,"ccd":5.3761,"cc":257.89,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Carga Geral","eixos":5,"ccd":6.1263,"cc":272.7,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Carga Geral","eixos":6,"ccd":6.7992,"cc":275.79,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Carga Geral","eixos":7,"ccd":7.2283,"cc":320.66,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Perigosa — Carga Geral","eixos":9,"ccd":8.2277,"cc":340.67,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Carga Granel Pressurizada","eixos":5,"ccd":5.9504,"cc":249.68,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Carga Granel Pressurizada","eixos":6,"ccd":6.6398,"cc":255.5,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"C","tipo_carga":"Carga Granel Pressurizada","eixos":9,"ccd":8.0871,"cc":323.48,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Granel Sólido","eixos":4,"ccd":4.6343,"cc":201.32,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Granel Sólido","eixos":5,"ccd":5.2278,"cc":214.52,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Granel Sólido","eixos":6,"ccd":5.8907,"cc":217.61,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Granel Sólido","eixos":7,"ccd":6.1067,"cc":248.8,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Granel Sólido","eixos":9,"ccd":6.8223,"cc":263.35,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Granel Líquido","eixos":4,"ccd":4.6994,"cc":201.32,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Granel Líquido","eixos":5,"ccd":5.2929,"cc":214.52,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Granel Líquido","eixos":6,"ccd":5.9558,"cc":217.61,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Granel Líquido","eixos":7,"ccd":6.1718,"cc":248.8,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Granel Líquido","eixos":9,"ccd":6.8874,"cc":263.35,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Frigorificada ou Aquecida","eixos":4,"ccd":5.5936,"cc":234.06,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Frigorificada ou Aquecida","eixos":5,"ccd":6.2949,"cc":247.25,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Frigorificada ou Aquecida","eixos":6,"ccd":7.0803,"cc":250.34,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Frigorificada ou Aquecida","eixos":7,"ccd":7.316,"cc":284.78,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Frigorificada ou Aquecida","eixos":9,"ccd":8.1899,"cc":300.75,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Conteinerizada","eixos":4,"ccd":4.6343,"cc":201.32,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Conteinerizada","eixos":5,"ccd":5.2278,"cc":214.52,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Conteinerizada","eixos":6,"ccd":5.8907,"cc":217.61,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Conteinerizada","eixos":7,"ccd":6.1067,"cc":248.8,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Conteinerizada","eixos":9,"ccd":6.8223,"cc":263.35,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Carga Geral","eixos":4,"ccd":4.6343,"cc":201.32,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Carga Geral","eixos":5,"ccd":5.2278,"cc":214.52,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Carga Geral","eixos":6,"ccd":5.8907,"cc":217.61,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Carga Geral","eixos":7,"ccd":6.1067,"cc":248.8,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Carga Geral","eixos":9,"ccd":6.8223,"cc":263.35,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Neogranel","eixos":4,"ccd":4.6343,"cc":201.32,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Neogranel","eixos":5,"ccd":5.2278,"cc":214.52,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Neogranel","eixos":6,"ccd":5.8907,"cc":217.61,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Neogranel","eixos":7,"ccd":6.1067,"cc":248.8,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Neogranel","eixos":9,"ccd":6.8223,"cc":263.35,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Granel Sólido","eixos":4,"ccd":5.2197,"cc":256.77,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Granel Sólido","eixos":5,"ccd":5.8131,"cc":269.96,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Granel Sólido","eixos":6,"ccd":6.476,"cc":273.05,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Granel Sólido","eixos":7,"ccd":6.7117,"cc":307.49,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Granel Sólido","eixos":9,"ccd":7.4359,"cc":323.46,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Granel Líquido","eixos":4,"ccd":5.2359,"cc":259.44,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Granel Líquido","eixos":5,"ccd":5.8293,"cc":272.63,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Granel Líquido","eixos":6,"ccd":6.4922,"cc":275.73,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Granel Líquido","eixos":7,"ccd":6.7279,"cc":310.16,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Granel Líquido","eixos":9,"ccd":7.4521,"cc":326.13,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":4,"ccd":6.1208,"cc":288.5,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":5,"ccd":6.8222,"cc":301.69,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":6,"ccd":7.6076,"cc":304.78,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":7,"ccd":7.8688,"cc":343.44,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Frigorificada ou Aquecida","eixos":9,"ccd":8.7539,"cc":361.25,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Conteinerizada","eixos":4,"ccd":4.9411,"cc":245.95,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Conteinerizada","eixos":5,"ccd":5.5346,"cc":259.14,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Conteinerizada","eixos":6,"ccd":6.1975,"cc":262.23,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Conteinerizada","eixos":7,"ccd":6.4332,"cc":296.67,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Conteinerizada","eixos":9,"ccd":7.1574,"cc":312.64,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Carga Geral","eixos":4,"ccd":4.9411,"cc":245.95,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Carga Geral","eixos":5,"ccd":5.5346,"cc":259.14,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Carga Geral","eixos":6,"ccd":6.1975,"cc":262.23,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Carga Geral","eixos":7,"ccd":6.4332,"cc":296.67,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Perigosa — Carga Geral","eixos":9,"ccd":7.1574,"cc":312.64,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Carga Granel Pressurizada","eixos":5,"ccd":5.2278,"cc":214.52,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Carga Granel Pressurizada","eixos":6,"ccd":5.8907,"cc":217.61,"ativo":true},{"versao":"PORTARIA_SUROC_22_2026","tabela":"D","tipo_carga":"Carga Granel Pressurizada","eixos":9,"ccd":6.8223,"cc":263.35,"ativo":true}];
 const DEMO=[['5200050','Abadia de Goiás','GO'],['3100104','Abadia dos Dourados','MG'],['5200100','Abadiânia','GO'],['3100203','Abaeté','MG'],['3505708','Barueri','SP'],['3509502','Campinas','SP'],['2908609','Conde','BA'],['2504603','Conde','PB'],['5208707','Goiânia','GO'],['3518800','Guarulhos','SP'],['3519071','Hortolândia','SP'],['2919556','Luís Eduardo Magalhães','BA'],['5213103','Mineiros','GO'],['3530607','Mogi das Cruzes','SP'],['3530706','Mogi Guaçu','SP'],['3530805','Mogi Mirim','SP'],['3304557','Rio de Janeiro','RJ'],['3543402','Ribeirão Preto','SP'],['5107602','Rondonópolis','MT'],['3548500','Santos','SP'],['3548708','São Bernardo do Campo','SP'],['3549904','São José dos Campos','SP'],['2111300','São Luís','MA'],['3550308','São Paulo','SP'],['3170206','Uberlândia','MG']].map(x=>({ibge:x[0],nome:x[1],uf:x[2]}));
 let sel={base:null,orig:null,dests:[null]};
-function $(id){return document.getElementById(id)};function jget(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};function jset(k,v){localStorage.setItem(k,JSON.stringify(v))};function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\w\s]/g,' ').replace(/\s+/g,' ').trim()};function fmt(c){return c?`${c.nome}/${c.uf}`:''};function br(v){return Number(String(v||0).replace(/\./g,'').replace(',','.').replace(/[^\d.-]/g,''))||0};function money(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};function km(v){return Number(v||0).toLocaleString('pt-BR',{maximumFractionDigits:1})+' km'};function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))};
+function $(id){return document.getElementById(id)};function jget(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};function jset(k,v){localStorage.setItem(k,JSON.stringify(v))};function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\w\s]/g,' ').replace(/\s+/g,' ').trim()};function fmt(c){return c?`${c.nome}/${c.uf}`:''};function br(v){return Number(String(v||0).replace(/\./g,'').replace(',','.').replace(/[^\d.-]/g,''))||0};function money(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};function km(v){return Number(v||0).toLocaleString('pt-BR',{maximumFractionDigits:1})+' km'};function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#003399;'}[m]))};
 function sortCities(a){return [...a].sort((x,y)=>norm(x.nome).localeCompare(norm(y.nome),'pt-BR')||x.uf.localeCompare(y.uf))};function cities(){return jget(LS.cidades,DEMO)};
 function ensureANTTOficial(){let a=jget(LS.antt,[]);let oficial=a.filter(r=>String(r.versao)==='PORTARIA_SUROC_22_2026').length;if(!a.length||a.every(r=>String(r.versao||'').includes('DEMO'))||oficial<272){jset(LS.antt,ANTT_OFICIAL_VIGENTE)}}function cargasDisponiveis(){let a=jget(LS.antt,[]);let set=[...new Set(a.filter(r=>String(r.ativo).toLowerCase()!=='false').map(r=>r.tipo_carga).filter(Boolean))];if(!set.length)set=CARGAS;let out=[];for(let c of CARGAS){if(set.some(x=>norm(x)===norm(c)))out.push(c)}for(let c of set){if(!out.some(x=>norm(x)===norm(c)))out.push(c)}return out}function renderCargas(){let el=$('carga');if(!el)return;let old=el.value;let arr=cargasDisponiveis();el.innerHTML=arr.map(c=>`<option>${esc(c)}</option>`).join('');if(old&&arr.some(c=>norm(c)===norm(old)))el.value=arr.find(c=>norm(c)===norm(old));updateEixosHint();}
 function pinValido(v){return /^\d{6}$/.test(String(v||''))}
@@ -1720,18 +1719,20 @@ async function aplicarPerfilDaConta(user,qraFallback){
   }
   if(!tel)tel=p.tel||'';
   p.qra=p.qra||(user.user_metadata&&user.user_metadata.qra)||qraFallback||'';
+  p.empresa=p.empresa||(user.user_metadata&&user.user_metadata.empresa)||'';
   p.tel=telMask(tel);
   // Busca o cadastro completo salvo no Supabase (funciona mesmo em aparelho novo).
   try{
     const {data:remoto}=await sb.from('perfis').select('*').eq('id',user.id).maybeSingle();
     if(remoto&&remoto.bloqueado){
       await sb.auth.signOut();
-      alert('Sua conta foi bloqueada. Entre em contato com o suporte do QRA FRETE para mais informações.');
+      alert('Sua conta foi bloqueada. Entre em contato com o suporte do RAGAGI PRO para mais informações.');
       location.reload();
       return;
     }
     if(remoto){
       p.qra=p.qra||remoto.qra||'';
+      p.empresa=p.empresa||remoto.empresa||'';
       p.cpf=p.cpf||remoto.cpf||'';
       p.cep=p.cep||remoto.cep||'';
       p.base=p.base||remoto.cidade_base||null;
@@ -1759,7 +1760,7 @@ async function aplicarPerfilDaConta(user,qraFallback){
   loadPerfil();
   isAdmin=(user.app_metadata&&user.app_metadata.user_role)==='admin';
   try{
-    await sb.from('perfis').upsert({id:user.id,qra:p.qra,telefone:tel},{onConflict:'id'});
+    await sb.from('perfis').upsert({id:user.id,qra:p.qra,telefone:tel,...(p.empresa?{empresa:p.empresa}:{})},{onConflict:'id'});
   }catch(e){console.warn('Não foi possível sincronizar perfil no Supabase:',e)}
   try{await atualizarContadorCreditos()}catch(e){console.warn('Não foi possível carregar créditos:',e)}
 }
@@ -1768,10 +1769,12 @@ async function criarContaQRA(){
   let qra=$('createQra').value.trim();
   let tel=telDigits($('createTel').value);
   let s=$('createSenha').value.trim();
-  if(!qra){alert('Informe seu nome ou QRA.');$('createQra').focus();return}
+  let empresa=String($('createEmpresa')?.value||'').trim();
+  if(!qra){alert('Informe seu nome.');$('createQra').focus();return}
+  if(!empresa){alert('Informe o nome da empresa.');$('createEmpresa').focus();return}
   if(!telValido(tel)){alert('Informe um telefone com DDD no formato (11) 99999-9999.');$('createTel').focus();return}
   if(!pinValido(s)){alert('O PIN precisa ter 6 números.');$('createSenha').focus();return}
-  const {data,error}=await sb.auth.signUp({email:telToEmail(tel),password:s,options:{data:{qra,tel}}});
+  const {data,error}=await sb.auth.signUp({email:telToEmail(tel),password:s,options:{data:{qra,tel,empresa}}});
   if(error){
     if(String(error.message||'').toLowerCase().includes('already')||String(error.message||'').toLowerCase().includes('registered')){alert('Já existe conta com este telefone. Use Entrar.');authTab('login');$('loginTel').value=telMask(tel);}
     else alert('Não foi possível criar a conta: '+error.message);
@@ -1844,7 +1847,7 @@ async function qraSessaoAtiva(){
 }
 async function authHeaders(){
   const session=await qraSessaoAtiva();
-  if(!session)throw new Error('Sua sessão do QRA precisa ser renovada. Entre novamente uma única vez.');
+  if(!session)throw new Error('Sua sessão precisa ser renovada. Entre novamente uma única vez.');
   return {'Authorization':'Bearer '+session.access_token};
 }
 function auto(inp,box,cb){let i=$(inp),b=$(box);i.oninput=()=>{let r=searchCity(i.value);if(!i.value){b.classList.remove('on');return}b.innerHTML=r.length?r.map(c=>`<div class="sug" data-id="${c.ibge}"><b>${esc(c.nome)}<span>/${c.uf}</span></b><small>Código IBGE: ${c.ibge}</small></div>`).join(''):'<div class="sug"><b>Nenhuma cidade encontrada</b><small>Tente sem acento ou digite mais letras.</small></div>';b.classList.add('on');b.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>{let c=cities().find(x=>String(x.ibge)===String(el.dataset.id));cb(c);b.classList.remove('on')})};document.addEventListener('click',e=>{if(!b.contains(e.target)&&e.target!==i)b.classList.remove('on')})}
@@ -2176,15 +2179,16 @@ async function savePerfilBasico(){
   let p=jget(LS.perfil,{});
   let qra=String($('qra')?.value||'').trim();
   let tel=telDigits($('tel')?.value||'');
-  if(!qra){alert('Informe seu nome ou QRA.');$('qra')?.focus();return}
+  let empresa=String($('empresa')?.value||'').trim();
+  if(!qra){alert('Informe seu nome.');$('qra')?.focus();return}
   if(!telValido(tel)){alert('Informe um telefone com DDD.');$('tel')?.focus();return}
-  p={...p,qra,tel:telMask(tel)};
+  p={...p,qra,empresa,tel:telMask(tel)};
   jset(LS.perfil,p);
   try{
     const {data:sessionData}=await sb.auth.getSession();
     const uid=sessionData?.session?.user?.id;
     if(uid){
-      const {error}=await sb.from('perfis').upsert({id:uid,qra,telefone:tel},{onConflict:'id'});
+      const {error}=await sb.from('perfis').upsert({id:uid,qra,telefone:tel,empresa},{onConflict:'id'});
       if(error)throw error;
     }
   }catch(e){console.warn('Não foi possível sincronizar perfil básico:',e)}
@@ -2272,6 +2276,7 @@ async function sincronizarPerfilCompleto(p){
 function loadPerfil(){
   let p=jget(LS.perfil,{});
   if($('qra'))$('qra').value=p.qra||'';
+  if($('empresa'))$('empresa').value=p.empresa||'';
   if($('tel')){$('tel').value=p.tel||'';try{telInput()}catch(e){}}
   sel.base=p.base||null;if($('baseIn'))$('baseIn').value=fmt(sel.base);
   if($('consBanco'))$('consBanco').checked=!!p.consBanco;try{atualizarStatusBanco()}catch(e){}
@@ -2328,7 +2333,7 @@ function novoCalculo(){
 async function calcular(){
   try{
     const sessaoQRA=await qraSessaoAtiva();
-    if(!sessaoQRA)throw Error('Sua sessão do QRA precisa ser renovada. Entre novamente uma única vez.');
+    if(!sessaoQRA)throw Error('Sua sessão precisa ser renovada. Entre novamente uma única vez.');
     if(!sel.orig)throw Error('Selecione a origem.');
     if(!qraDestinosValidos().length)throw Error('Selecione o destino.');
     if(!altoOK())throw Error('Confirme os requisitos de alto desempenho ou marque operação normal.');
@@ -2345,7 +2350,7 @@ async function calcular(){
     if(!podeCalcular){
       window.qraAbrirResultadoPortal();
       $('res').classList.remove('hide');
-      $('res').innerHTML='<h2>Seu período de teste terminou</h2><div class="notice"><b>Você já utilizou os 3 cálculos gratuitos.</b><br>Assine o QRA FRETE e calcule à vontade, sem limite de cálculos.</div><button type="button" class="btn" style="margin-top:12px" onclick="comprarAcessoAnual(\'anual\')">ASSINAR ANUAL'+qraPrecoLoja(true,"anual")+'</button><button type="button" class="btn sec" style="margin-top:8px" onclick="comprarAcessoAnual(\'mensal\')">ASSINAR MENSAL'+qraPrecoLoja(true,"mensal")+'</button>';
+      $('res').innerHTML='<h2>Seu período de teste terminou</h2><div class="notice"><b>Você já utilizou os 3 cálculos gratuitos.</b><br>Assine o RAGAGI PRO e calcule à vontade, sem limite de cálculos.</div><button type="button" class="btn" style="margin-top:12px" onclick="comprarAcessoAnual(\'anual\')">ASSINAR ANUAL'+qraPrecoLoja(true,"anual")+'</button><button type="button" class="btn sec" style="margin-top:8px" onclick="comprarAcessoAnual(\'mensal\')">ASSINAR MENSAL'+qraPrecoLoja(true,"mensal")+'</button>';
       atualizarContadorCreditos();
       return;
     }
@@ -2391,7 +2396,7 @@ async function calcular(){
 
     // Renderiza o resultado principal IMEDIATAMENTE após rota + ANTT.
     // Banco/ofertas são acessórios e carregam depois, sem segurar a tela.
-    res.innerHTML=`<h2>Frete mínimo</h2><p class="mut">${esc(desc)}</p><div class="big">${km(kmR)}</div><span class="pill"><b>KM:</b>&nbsp;${kmFonte==='geoapify'?'estimado':'rota de caminhão'}</span><span class="pill"><b>Eixos:</b>&nbsp;${e}</span><span class="pill"><b>Carga:</b>&nbsp;${esc(carga)}</span><h3>ANTT</h3>${anttHTML}${status}<div class="qraOfferAfterAntt"><label for="valorResultado">VALOR OFERTADO / NEGOCIADO</label><div class="qraOfferAfterAnttInput"><span>R$</span><input id="valorResultado" inputmode="decimal" placeholder="Ex.: 750,00" oninput="atualizarOfertaResultado(false)" onchange="atualizarOfertaResultado(true)"></div><p id="ofertaResultadoStatus" class="qraOfferAfterAnttStatus">Informe o valor que você negociou para calcular o Cascalho no Bolso.</p></div><div class="qraResultPrimaryActions"><button type="button" class="btn sec qraCustoBtn" onclick="abrirCustoRealComOferta()">💰 VER MEU CUSTO REAL</button><button type="button" class="btn sec qraProBtn" onclick="qraPro.abrir()">📊 CÁLCULO PRO · FROTA × TERCEIRO</button><button type="button" class="btn sec" onclick="novoCalculo()">↻ NOVO FRETE</button></div><div id="custoBox" class="card flat hide" style="margin-top:12px"><h3>Meu custo real</h3><label>Valor aproximado atual do seu caminhão (R$)</label><input id="valorVeiculo" inputmode="decimal" placeholder="Ex.: 450000,00" onchange="salvarPreferenciasCustoReal()"><p class="mut" id="fipeStatus" style="font-size:11px;margin-top:5px">Informe uma vez. O QRA salva esse valor para os próximos cálculos.</p><div class="row"><div><label>Quantidade de pneus</label><input id="qtdPneus" inputmode="numeric" placeholder="Automático pelos eixos"><p class="mut" id="pneusStatus" style="font-size:10px;margin-top:4px"></p></div><div><label>Valor médio do pneu (R$)</label><input id="valorPneu" inputmode="decimal" placeholder="Ex.: 2200,00" onchange="salvarPreferenciasCustoReal()"></div></div><div class="row"><div><label>Diesel R$/L</label><input id="diesel" inputmode="decimal" placeholder="Ex.: 6,10" onchange="salvarPreferenciasCustoReal()"></div><div><label>Consumo médio km/L</label><input id="consumo" inputmode="decimal" placeholder="Ex.: 2,30" onchange="salvarPreferenciasCustoReal()"></div></div><button type="button" class="btn" style="margin-top:12px" onclick="calcularCustoReal()">CALCULAR MEU CUSTO →</button><div id="custoResultado"></div></div><div id="qraOptionalResultContent"></div>`;
+    res.innerHTML=`<h2>Frete mínimo</h2><p class="mut">${esc(desc)}</p><div class="big">${km(kmR)}</div><span class="pill"><b>KM:</b>&nbsp;${kmFonte==='geoapify'?'estimado':'rota de caminhão'}</span><span class="pill"><b>Eixos:</b>&nbsp;${e}</span><span class="pill"><b>Carga:</b>&nbsp;${esc(carga)}</span><h3>ANTT</h3>${anttHTML}${status}<div class="qraOfferAfterAntt"><label for="valorResultado">VALOR DO FRETE (COBRADO DO CLIENTE)</label><div class="qraOfferAfterAnttInput"><span>R$</span><input id="valorResultado" inputmode="decimal" placeholder="Ex.: 750,00" oninput="atualizarOfertaResultado(false)" onchange="atualizarOfertaResultado(true)"></div><p id="ofertaResultadoStatus" class="qraOfferAfterAnttStatus">Informe o valor do frete para comparar frota própria × terceiro.</p></div><div class="qraResultPrimaryActions"><button type="button" class="btn sec qraCustoBtn" onclick="abrirCustoRealComOferta()">💰 VER MEU CUSTO REAL</button><button type="button" class="btn qraProBtn" onclick="qraPro.abrir()">📊 FROTA PRÓPRIA × TERCEIRO →</button><button type="button" class="btn sec" onclick="novoCalculo()">↻ NOVO FRETE</button></div><div id="custoBox" class="card flat hide" style="margin-top:12px"><h3>Meu custo real</h3><label>Valor aproximado atual do seu caminhão (R$)</label><input id="valorVeiculo" inputmode="decimal" placeholder="Ex.: 450000,00" onchange="salvarPreferenciasCustoReal()"><p class="mut" id="fipeStatus" style="font-size:11px;margin-top:5px">Informe uma vez. O app salva esse valor para os próximos cálculos.</p><div class="row"><div><label>Quantidade de pneus</label><input id="qtdPneus" inputmode="numeric" placeholder="Automático pelos eixos"><p class="mut" id="pneusStatus" style="font-size:10px;margin-top:4px"></p></div><div><label>Valor médio do pneu (R$)</label><input id="valorPneu" inputmode="decimal" placeholder="Ex.: 2200,00" onchange="salvarPreferenciasCustoReal()"></div></div><div class="row"><div><label>Diesel R$/L</label><input id="diesel" inputmode="decimal" placeholder="Ex.: 6,10" onchange="salvarPreferenciasCustoReal()"></div><div><label>Consumo médio km/L</label><input id="consumo" inputmode="decimal" placeholder="Ex.: 2,30" onchange="salvarPreferenciasCustoReal()"></div></div><button type="button" class="btn" style="margin-top:12px" onclick="calcularCustoReal()">CALCULAR MEU CUSTO →</button><div id="custoResultado"></div></div><div id="qraOptionalResultContent"></div>`;
     res.classList.remove('hide');
     res.style.display='block';res.style.visibility='visible';res.style.opacity='1';
 
@@ -2406,7 +2411,7 @@ async function calcular(){
     const runId=(window.qraCalcRunId||0)+1;window.qraCalcRunId=runId;
     (async()=>{
       let ofertasHTML='';
-      try{ofertasHTML=await buscarOfertasGeraisHTML()}catch(err){console.warn('Não foi possível buscar promoções gerais:',err)}
+      /* RAGAGI PRO: sem ofertas/banners para motorista */
       if(window.qraCalcRunId!==runId)return;
       const host=document.getElementById('qraOptionalResultContent');
       if(host)host.innerHTML=ofertasHTML;
@@ -2471,9 +2476,9 @@ function atualizarOfertaResultado(persistir=false){
     st.className='qraOfferAfterAnttStatus';
     if(valor>0&&l.antt?.ok){
       const diff=valor-Number(l.antt.total||0);
-      if(diff>=0){st.classList.add('ok');st.textContent=`Oferta ${money(diff)} acima do frete mínimo ANTT.`}
-      else{st.classList.add('bad');st.textContent=`Oferta ${money(Math.abs(diff))} abaixo do frete mínimo ANTT.`}
-    }else st.textContent='Informe o valor que você negociou para calcular o Cascalho no Bolso.';
+      if(diff>=0){st.classList.add('ok');st.textContent=`Valor ${money(diff)} acima do frete mínimo ANTT.`}
+      else{st.classList.add('bad');st.textContent=`Valor ${money(Math.abs(diff))} abaixo do frete mínimo ANTT.`}
+    }else st.textContent='Informe o valor do frete para comparar frota própria × terceiro.';
   }
   const h=jget(LS.hist,[]);
   if(h.length&&h[0].desc===l.desc&&Math.abs(Number(h[0].km||0)-Number(l.km||0))<.1){
@@ -2484,7 +2489,7 @@ function atualizarOfertaResultado(persistir=false){
 }
 function abrirCustoRealComOferta(){
   const valor=atualizarOfertaResultado(true);
-  if(!(valor>0)){alert('Informe primeiro o valor ofertado ou negociado para calcular o Cascalho no Bolso.');$('valorResultado')?.focus();return}
+  if(!(valor>0)){alert('Informe primeiro o valor ofertado ou negociado para calcular a margem da viagem.');$('valorResultado')?.focus();return}
   abrirCustoReal();
 }
 const PNEUS_POR_EIXOS={2:6,3:10,4:12,5:18,6:22,7:26,9:34};
@@ -2504,7 +2509,7 @@ function preencherCustoReal(){
   if(valorSalvo&&!p.valorVeiculo){p.valorVeiculo=valorSalvo;jset(LS.perfil,p)}
   if($('valorVeiculo'))$('valorVeiculo').value=valorInputBR(valorSalvo,2);
   if($('fipeStatus')){
-    $('fipeStatus').textContent=valorSalvo?'Valor salvo. Altere somente quando quiser atualizar o valor do caminhão.':'Informe uma vez. O QRA salva esse valor para os próximos cálculos.';
+    $('fipeStatus').textContent=valorSalvo?'Valor salvo. Altere somente quando quiser atualizar o valor do caminhão.':'Informe uma vez. O app salva esse valor para os próximos cálculos.';
   }
   let e=Number(l.eixos||$('eixosCalc')?.value||p.totalEixos||0),q=PNEUS_POR_EIXOS[e]||0;
   if($('qtdPneus')){
@@ -2531,17 +2536,17 @@ async function buscarFipe(){
 function calcularCustoReal(){
   let l=window.qraLast;if(!l)return alert('Calcule o frete mínimo primeiro.');
   salvarPreferenciasCustoReal();
-  let valor=Number(l.valor||0);if(!(valor>0))return alert('Informe o valor ofertado ou negociado antes de calcular o Cascalho no Bolso.');
+  let valor=Number(l.valor||0);if(!(valor>0))return alert('Informe o valor ofertado ou negociado antes de calcular a margem da viagem.');
   let diesel=br($('diesel').value),cons=br($('consumo').value),valorVeic=br($('valorVeiculo').value),qtdPneus=br($('qtdPneus').value),valorPneu=br($('valorPneu').value);
   let cDiesel=cons>0?(l.km/cons)*diesel:0,dias=Math.max(1,Math.ceil(l.km/500)),capitalMensal=valorVeic*0.012,capitalViagem=(capitalMensal/30)*dias,salarioMensal=3200*2,salarioViagem=(salarioMensal/30)*dias,custoPneu=qtdPneus>0?(valorPneu*qtdPneus/100000)*l.km:0,custo=cDiesel+capitalViagem+salarioViagem+custoPneu,cas=valor-custo;
-  let cls=cas>0?'oktxt':'badtxt',st=cas>0?'<div class="status ok">Com o valor ofertado, sobra cascalho no bolso.</div>':'<div class="status bad">Com o valor ofertado, o custo estimado supera o frete.</div>';
-  $('custoResultado').innerHTML=`<h3>Resultado financeiro</h3><div class="metric"><span>Valor ofertado / negociado</span><span>${money(valor)}</span></div><div class="metric"><span>Dias estimados de viagem</span><span>${dias}</span></div><div class="metric"><span>Custo diesel</span><span>${money(cDiesel)}</span></div><div class="metric"><span>Custo de capital (veículo)</span><span>${money(capitalViagem)}</span></div><div class="metric"><span>Salário + encargos</span><span>${money(salarioViagem)}</span></div><div class="metric"><span>Desgaste de pneu</span><span>${money(custoPneu)}</span></div><div class="metric"><span>Custo total estimado</span><span>${money(custo)}</span></div><div class="metric"><span>Cascalho no bolso</span><span class="${cls}">${money(cas)}</span></div>${st}<div class="qraResultPrimaryActions" style="margin-top:16px"><button type="button" class="btn sec" onclick="fecharCustoReal()">← Voltar pro resultado</button><button type="button" class="btn sec" onclick="fecharCustoRealENovo()">↻ NOVO FRETE</button></div>`;
+  let cls=cas>0?'oktxt':'badtxt',st=cas>0?'<div class="status ok">Com o valor ofertado, a viagem dá margem positiva.</div>':'<div class="status bad">Com o valor ofertado, o custo estimado supera o frete.</div>';
+  $('custoResultado').innerHTML=`<h3>Resultado financeiro</h3><div class="metric"><span>Valor ofertado / negociado</span><span>${money(valor)}</span></div><div class="metric"><span>Dias estimados de viagem</span><span>${dias}</span></div><div class="metric"><span>Custo diesel</span><span>${money(cDiesel)}</span></div><div class="metric"><span>Custo de capital (veículo)</span><span>${money(capitalViagem)}</span></div><div class="metric"><span>Salário + encargos</span><span>${money(salarioViagem)}</span></div><div class="metric"><span>Desgaste de pneu</span><span>${money(custoPneu)}</span></div><div class="metric"><span>Custo total estimado</span><span>${money(custo)}</span></div><div class="metric"><span>Margem da viagem</span><span class="${cls}">${money(cas)}</span></div>${st}<div class="qraResultPrimaryActions" style="margin-top:16px"><button type="button" class="btn sec" onclick="fecharCustoReal()">← Voltar pro resultado</button><button type="button" class="btn sec" onclick="fecharCustoRealENovo()">↻ NOVO FRETE</button></div>`;
   let h=jget(LS.hist,[]);if(h.length&&h[0].desc===l.desc&&Math.abs(h[0].km-l.km)<.1){h[0].custo=custo;h[0].cas=cas;jset(LS.hist,h)}
   setTimeout(()=>$('custoResultado').scrollIntoView({behavior:'smooth',block:'start'}),40);
 }
 function fecharCustoReal(){const b=$('custoBox');if(b){b.classList.add('hide');document.body.classList.remove('qraCostOpen')}}
 function fecharCustoRealENovo(){fecharCustoReal();if(typeof novoCalculo==='function')novoCalculo()}
-function renderHist(){let h=jget(LS.hist,[]);$('histList').innerHTML=h.length?h.map(x=>`<div class="hist"><b>${esc(x.desc)}</b><p class="mut">${new Date(x.dt).toLocaleString('pt-BR')}</p><div class="metric"><span>KM</span><span>${km(x.km)}</span></div>${Number(x.valor||0)>0?`<div class="metric"><span>Frete informado</span><span>${money(x.valor)}</span></div>`:''}<div class="metric"><span>Frete mínimo ANTT</span><span>${x.antt?money(x.antt):'não calculada'}</span></div><div class="metric"><span>Cascalho</span><span>${x.cas===null||x.cas===undefined?'não calculado':money(x.cas)}</span></div></div>`).join(''):'<p class="mut">Nenhuma simulação ainda.</p>'}function clearHist(){if(confirm('Limpar histórico?')){jset(LS.hist,[]);renderHist()}}
+function renderHist(){let h=jget(LS.hist,[]);$('histList').innerHTML=h.length?h.map(x=>`<div class="hist"><b>${esc(x.desc)}</b><p class="mut">${new Date(x.dt).toLocaleString('pt-BR')}</p><div class="metric"><span>KM</span><span>${km(x.km)}</span></div>${Number(x.valor||0)>0?`<div class="metric"><span>Frete informado</span><span>${money(x.valor)}</span></div>`:''}<div class="metric"><span>Frete mínimo ANTT</span><span>${x.antt?money(x.antt):'não calculada'}</span></div></div>`).join(''):'<p class="mut">Nenhuma simulação ainda.</p>'}function clearHist(){if(confirm('Limpar histórico?')){jset(LS.hist,[]);renderHist()}}
 
 
 
@@ -2603,7 +2608,7 @@ async function buscarOfertasGeraisHTML(){
           <p class="creditSub">${esc(o.empresa||'Oferta parceira')}${o.subtitulo?(' • '+esc(o.subtitulo)):''}</p>
         </div>
       </div>
-      ${o.texto?`<p style="margin:13px 0 8px;color:#fff;line-height:1.45">${esc(o.texto)}</p>`:''}
+      ${o.texto?`<p style="margin:13px 0 8px;color:#121714;line-height:1.45">${esc(o.texto)}</p>`:''}
       <span class="ofertaTag">Oferta parceira QRA FRETE</span>
       <button class="btn" style="margin-top:10px" onclick="cliqueOferta(${o.id})">${esc(o.texto_botao||'Clique aqui e saiba mais')}</button>
     </div>`).join('');
@@ -2707,7 +2712,7 @@ async function comprarAcessoAnual(plano='anual'){
       const service=await window.getDigitalGoodsService('https://play.google.com/billing');
       const details=await service.getDetails([sku]);
       if(!details||!details.length)throw Error('Este plano ainda não está disponível na Google Play.');
-      const request=new PaymentRequest([{supportedMethods:'https://play.google.com/billing',data:{sku}}],{total:{label:plano==='mensal'?'QRA FRETE — mensal':'QRA FRETE — anual',amount:{currency:'BRL',value:'0'}}});
+      const request=new PaymentRequest([{supportedMethods:'https://play.google.com/billing',data:{sku}}],{total:{label:plano==='mensal'?'RAGAGI PRO — mensal':'RAGAGI PRO — anual',amount:{currency:'BRL',value:'0'}}});
       const response=await request.show();
       const purchaseToken=response?.details?.purchaseToken||response?.details?.token;
       if(!purchaseToken)throw Error('A Google Play não retornou o token da compra.');
@@ -2716,13 +2721,13 @@ async function comprarAcessoAnual(plano='anual'){
       if(!r.ok||!d.ok){try{await response.complete('fail')}catch(_){ }throw Error(d.error||'Não foi possível validar a compra.');}
       try{await response.complete('success')}catch(_){ }
       await atualizarContadorCreditos();
-      alert(`Pronto! Sua assinatura QRA FRETE está ativa até ${new Date(d.acesso_ate).toLocaleDateString('pt-BR')} e renova sozinha pela Google Play.`);
+      alert(`Pronto! Sua assinatura RAGAGI PRO está ativa até ${new Date(d.acesso_ate).toLocaleDateString('pt-BR')} e renova sozinha pela Google Play.`);
       return;
     }
 
     // Sem Asaas no app: a compra é sempre pela loja (Google Play; App Store na versão iPhone).
     if(typeof window.qraComprarNaApple==='function'){await window.qraComprarNaApple();return;}
-    alert('A assinatura é feita pelo app QRA FRETE da Google Play ou da App Store. Instale o app na loja do seu celular e entre com o mesmo telefone e PIN.');
+    alert('A assinatura é feita pelo app RAGAGI PRO da Google Play ou da App Store. Instale o app na loja do seu celular e entre com o mesmo telefone e PIN.');
   }catch(e){
     if(e&&e.name==='AbortError')return;
     console.error(e);alert(e.message||'Não foi possível concluir a compra.');
@@ -2732,7 +2737,7 @@ async function comprarAcessoAnual(plano='anual'){
 // Retorno de pagamento Asaas removido (dez/2026): compras só pelas lojas.
 
 async function excluirMinhaConta(){
-  if(!confirm('Excluir sua conta QRA FRETE permanentemente? Seu cadastro, histórico e dados associados serão apagados.'))return;
+  if(!confirm('Excluir sua conta RAGAGI PRO permanentemente? Seu cadastro, histórico e dados associados serão apagados.'))return;
   const prova=prompt('Para confirmar, digite EXCLUIR:');
   if(String(prova||'').trim().toUpperCase()!=='EXCLUIR')return;
   try{
@@ -2763,7 +2768,7 @@ function creditBannerHTML(){
         <p class="creditSub">${banco} • ${subtitulo}</p>
       </div>
     </div>
-    <p style="margin:13px 0 8px;color:#fff;line-height:1.45"><b>${tipo}</b><br>${nome}, ${texto}.</p>
+    <p style="margin:13px 0 8px;color:#121714;line-height:1.45"><b>${tipo}</b><br>${nome}, ${texto}.</p>
     <span class="creditTag">Crédito sujeito à análise final</span>
     <span class="creditTag">Banco parceiro</span>${cfg.demoMode==='sim'?'<span class="creditTag">Modo apresentação</span>':''}
     <button class="btn" style="margin-top:10px" onclick="enviarLeadBanco()">Quero saber mais</button>
@@ -2831,7 +2836,7 @@ async function fetchIBGECidades(){let r=await fetch('https://servicodados.ibge.g
 document.addEventListener('DOMContentLoaded', function(){
   try{
     var headP = document.querySelector('header .head p');
-    if(headP) headP.textContent = 'A calculadora do frete ANTT para motorista';
+    if(headP) headP.textContent = 'Frota própria × terceiro no seu celular';
   }catch(e){}
 });
 // Mantém a tela principal visível quando a sessão continua válida após retorno/reload do app.
@@ -2944,7 +2949,7 @@ if('serviceWorker' in navigator){
     }
     const costBox=document.getElementById('custoBox');
     if(costBox&&!costBox.querySelector('.qraCostTopbar')){
-      const bar=document.createElement('div');bar.className='qraCostTopbar';bar.innerHTML='<b>💰 Cascalho no bolso</b><button type="button" class="qraCostClose" aria-label="Fechar">×</button>';
+      const bar=document.createElement('div');bar.className='qraCostTopbar';bar.innerHTML='<b>💰 Margem da viagem</b><button type="button" class="qraCostClose" aria-label="Fechar">×</button>';
       bar.querySelector('button').onclick=()=>{costBox.classList.add('hide');document.body.classList.remove('qraCostOpen')};
       costBox.prepend(bar);
     }
@@ -3006,7 +3011,7 @@ if('serviceWorker' in navigator){
     else document.body.classList.remove('qraCostOpen');
     const cr=document.getElementById('custoResultado');if(!cr)return;
     const mets=[...cr.querySelectorAll(':scope > .metric')];
-    const cas=mets.find(m=>m.firstElementChild&&m.firstElementChild.textContent.trim()==='Cascalho no bolso');
+    const cas=mets.find(m=>m.firstElementChild&&m.firstElementChild.textContent.trim()==='Margem da viagem');
     if(cas&&!cas.classList.contains('qraCascalhoHero')){
       cas.classList.add('qraCascalhoHero');
       const h=cr.querySelector(':scope > h3');if(h)h.insertAdjacentElement('afterend',cas);else cr.prepend(cas);
@@ -3133,5 +3138,33 @@ if('serviceWorker' in navigator){
 })();
 </script>
 
-<link rel="stylesheet" href="/pro.css"><script src="/pro.js"></script><style>body:not(.qraProOn) .qraProBtn{display:none!important}body.qraProOn .qraCustoBtn{display:none!important}</style><script>fetch('/api/pro').then(function(r){return r.json()}).then(function(d){if(d&&d.ativo)document.body.classList.add('qraProOn')}).catch(function(){});</script>
+<link rel="stylesheet" href="/pro.css"><script src="/pro.js"></script><style>body:not(.qraProOn) .qraProBtn{display:none!important}body.qraProOn .qraCustoBtn{display:none!important}.qraCustoBtn,#custoBox,#qraOptionalResultContent,.creditBanner,.ofertaBanner,.qraOpportunityTitle{display:none!important}</style><script>fetch('/api/pro').then(function(r){return r.json()}).then(function(d){if(d&&d.ativo)document.body.classList.add('qraProOn')}).catch(function(){});</script>
+<style id="ragagi-pro-tema">
+/* RAGAGI PRO — acabamento claro no padrão do Simulador PRO (pele nova). Só visual. */
+:root{--rg-verde:#0B8A4A;--rg-verde-vivo:#2BD47D;--rg-ink:#0C1A12;--rg-muted:#5F6E66;--rg-line:#DCE3DE;--rg-canvas:#F1F4F1}
+body,.app{background:var(--rg-canvas)!important;color:var(--rg-ink)!important}
+.authOverlay{background:radial-gradient(circle at 50% 0%,#e3efe7 0%,var(--rg-canvas) 60%)!important}
+.authBox{background:#fff!important;border:1px solid var(--rg-line)!important;box-shadow:0 24px 60px rgba(12,26,18,.10)!important}
+.authLogo{background:transparent!important;box-shadow:none!important;border:0!important;object-fit:contain!important;padding:0!important}
+header .mark.logoMark,.logoMark{background:#fff!important;box-shadow:0 0 0 1px var(--rg-line) inset!important}
+header .mark img,.logoMark img{object-fit:contain!important;padding:3px;background:transparent!important}
+header .head h1,.authTitle{color:var(--rg-ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+.btn:not(.sec):not(.bad),.qraCalculateBtn,.tab.on .tabIco{color:#fff!important}
+.btn:not(.sec):not(.bad) *{color:#fff!important}
+.btn.sec{color:var(--rg-ink)!important;background:#fff!important;border:1px solid var(--rg-line)!important}
+.authTabs button{color:var(--rg-muted)!important}
+.authTabs button.on{color:#fff!important}
+.tab.on{color:var(--rg-verde)!important}
+input,select,textarea{color:var(--rg-ink)!important}
+::placeholder{color:#8a978f!important}
+html body .btn:not(.sec):not(.bad),html body .btn:not(.sec):not(.bad) *{color:#fff!important}
+html body .badtxt,html body .status.bad,html body .notice.badtxt{color:#B42318!important;background:#FDECEA!important;border-color:#F5C2BD!important}
+html body .oktxt,html body .status.ok{color:#087A41!important}
+#qraPro .btn:not(.sec),#qraPro .btn:not(.sec) *,#res .btn:not(.sec):not(.bad),#res .btn:not(.sec):not(.bad) *,.qraResultPortal .btn:not(.sec):not(.bad),.qraResultPortal .btn:not(.sec):not(.bad) *{color:#fff!important}
+#qraPro .proTopo h3{color:var(--rg-ink)!important}
+#qraPro .proBarra i{background:linear-gradient(90deg,#0B8A4A,#2BD47D)!important}
+html body .btn.bad,html body .btn.bad *{background:#B42318!important;color:#fff!important;border-color:#B42318!important}
+:is(#sCad,#sCalc,#sHist,#authOverlay,#qraPro,#res,#qraResultPortal) .btn:not(.sec):not(.bad),:is(#sCad,#sCalc,#sHist,#authOverlay,#qraPro,#res,#qraResultPortal) .btn:not(.sec):not(.bad) *{color:#fff!important}
+:is(#sCad,#sCalc,#sHist) h3{color:var(--rg-ink)!important}
+</style>
 </body></html>

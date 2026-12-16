@@ -152,7 +152,7 @@
         ${linha("Resultado líquido", brl(own.resultadoLiquido), temT ? brl(third.resultadoLiquido) : "—")}
         ${linha("Margem %", pct(own.margemPct), temT ? pct(third.margemPct) : "—")}
       </tbody></table>
-      <div class="proAntt"><span>Frete mínimo ANTT (QRA)</span><b>${antt !== null ? brl(antt) : "não calculado"}</b></div>
+      <div class="proAntt"><span>Frete mínimo ANTT</span><b>${antt !== null ? brl(antt) : "não calculado"}</b></div>
       <p class="proNota">Calculado com o motor do Simulador PRO e a base de <b>preço médio de mercado</b>. Os seus custos reais podem ser diferentes (Cláusula 15-A).</p>`;
   }
 
