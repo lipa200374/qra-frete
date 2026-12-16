@@ -2314,7 +2314,7 @@ async function calcular(){
     if(!podeCalcular){
       window.qraAbrirResultadoPortal();
       $('res').classList.remove('hide');
-      $('res').innerHTML='<h2>Seu período de teste terminou</h2><div class="notice"><b>Você já utilizou os 3 cálculos gratuitos.</b><br>Libere o QRA FRETE por 12 meses e calcule à vontade durante o período.</div><button type="button" class="btn" style="margin-top:12px" onclick="comprarAcessoAnual(\'anual\')">ASSINAR ANUAL'+qraPrecoLoja(true,"anual")+'</button><button type="button" class="btn sec" style="margin-top:8px" onclick="comprarAcessoAnual(\'mensal\')">ASSINAR MENSAL'+qraPrecoLoja(true,"mensal")+'</button>';
+      $('res').innerHTML='<h2>Seu período de teste terminou</h2><div class="notice"><b>Você já utilizou os 3 cálculos gratuitos.</b><br>Assine o QRA FRETE e calcule à vontade, sem limite de cálculos.</div><button type="button" class="btn" style="margin-top:12px" onclick="comprarAcessoAnual(\'anual\')">ASSINAR ANUAL'+qraPrecoLoja(true,"anual")+'</button><button type="button" class="btn sec" style="margin-top:8px" onclick="comprarAcessoAnual(\'mensal\')">ASSINAR MENSAL'+qraPrecoLoja(true,"mensal")+'</button>';
       atualizarContadorCreditos();
       return;
     }
@@ -2682,7 +2682,7 @@ async function comprarAcessoAnual(plano='anual'){
 
     // Sem Asaas no app: a compra é sempre pela loja (Google Play; App Store na versão iPhone).
     if(typeof window.qraComprarNaApple==='function'){await window.qraComprarNaApple();return;}
-    alert('A liberação de 12 meses é feita pelo app QRA FRETE da Google Play ou da App Store. Instale o app na loja do seu celular e entre com o mesmo telefone e PIN.');
+    alert('A assinatura é feita pelo app QRA FRETE da Google Play ou da App Store. Instale o app na loja do seu celular e entre com o mesmo telefone e PIN.');
   }catch(e){
     if(e&&e.name==='AbortError')return;
     console.error(e);alert(e.message||'Não foi possível concluir a compra.');
