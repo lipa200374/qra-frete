@@ -1596,7 +1596,7 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
         </div>
         <div id="voiceBox" class="qraVoiceRow">
           <button id="btnVoz" class="qraVoiceBtn" onclick="iniciarComandoVoz()">🎤 Falar origem e destino</button>
-          <p id="vozStatus" class="mut">Ex.: “origem Mogi das Cruzes, destino Rio de Janeiro”.</p>
+          <p id="vozStatus" class="mut">Ex.: “origem Mogi das Cruzes, destino São Paulo, depois Fortaleza”.</p>
         </div>
       </div>
 
@@ -1904,42 +1904,43 @@ async function enviarAudioParaTranscricao(blob){
 }
 function interpretarComandoVoz(texto){
   let resumo=[];
+  const t=String(texto||'').trim();
+  // Separa o trecho da origem e o trecho dos destinos (pode ter vários).
+  const iDest=t.search(/\bdestinos?\b/i);
+  const trechoAntes=iDest>=0?t.slice(0,iDest):t;
+  const trechoDest=iDest>=0?t.slice(iDest):'';
 
-  // Quebra a frase pelas pausas naturais da fala (vírgula, ponto) pra
-  // isolar cada pedaço — evita capturar palavras de outros campos
-  // junto do nome da cidade.
-  let partes=texto.split(/[,;.]/).map(s=>s.trim()).filter(Boolean);
+  let mo=trechoAntes.match(/\borigem\b\s*(?:em|de|:)?\s*(.+)/i);
+  if(mo){
+    const nomeO=mo[1].replace(/[,;.]+\s*$/,'').trim();
+    const cands=searchCity(nomeO);
+    if(cands.length){sel.orig=cands[0];$('origIn').value=fmt(cands[0]);resumo.push('origem '+fmt(cands[0]))}
+  }
 
-  let trechoOrigem=partes.find(p=>/\borigem\b/i.test(p));
-  if(trechoOrigem){
-    let m=trechoOrigem.match(/origem\s+(.+)/i);
-    if(m){
-      let cands=searchCity(m[1].trim());
-      if(cands.length){
-        sel.orig=cands[0];
-        $('origIn').value=fmt(cands[0]);
-        resumo.push('origem '+fmt(cands[0]));
-      }
+  if(trechoDest){
+    // "destino São Paulo, depois Fortaleza e Recife" / "destino X, destino Y"
+    const SEP=/\s*(?:[,;.]|\b(?:destinos?|depois|e depois|em seguida|ent[aã]o|parada|pr[oó]xim[oa]|segund[oa]|terceir[oa]|quart[oa]|quint[oa])\b)\s*/i;
+    let pedacos=trechoDest.split(SEP).map(x=>x.replace(/^(?:em|para|pra|até|ate|:)\s+/i,'').trim()).filter(Boolean);
+    let nomes=[];
+    pedacos.forEach(p=>{
+      // Só divide no " e " quando o pedaço inteiro não é uma cidade (ex.: "Recife e Natal").
+      const exato=searchCity(p).some(c=>norm(c.nome)===norm(p));
+      if(!exato&&/\se\s/i.test(p))p.split(/\s+e\s+/i).forEach(q=>q.trim()&&nomes.push(q.trim()));
+      else nomes.push(p);
+    });
+    let achados=[];
+    nomes.forEach(n=>{const c=searchCity(n);if(c.length&&achados.length<10)achados.push(c[0])});
+    if(achados.length){
+      sel.dests=achados;
+      resumo.push((achados.length>1?'destinos ':'destino ')+achados.map(fmt).join(' → '));
     }
   }
 
-  let trechoDestino=partes.find(p=>/\bdestino\b/i.test(p));
-  if(trechoDestino){
-    let m=trechoDestino.match(/destino\s+(.+)/i);
-    if(m){
-      let cands=searchCity(m[1].trim());
-      if(cands.length){
-        sel.dests[0]=cands[0];
-        if($('destIn0'))$('destIn0').value=fmt(cands[0]);
-        resumo.push('destino '+fmt(cands[0]));
-      }
-    }
-  }
-
+  renderDest();
+  qraAtualizaContinuar();
   let st=$('vozStatus');
-  const rotaCompleta=!!(sel.orig&&sel.dests&&sel.dests[0]);
-  if(st)st.textContent=resumo.length?(rotaCompleta?'Entendi: '+resumo.join(', ')+'. Avançando...':'Entendi: '+resumo.join(', ')+'. Falta completar a rota.'):'Não consegui identificar os dados. Tente falar assim: "origem Mogi das Cruzes, destino Rio de Janeiro".';
-  if(rotaCompleta&&typeof window.qraCalcGoStage==='function')setTimeout(()=>window.qraCalcGoStage(2),350);
+  const rotaCompleta=!!(sel.orig&&qraDestinosValidos().length);
+  if(st)st.textContent=resumo.length?(rotaCompleta?'Entendi: '+resumo.join(', ')+'. Confira e toque em CONTINUAR.':'Entendi: '+resumo.join(', ')+'. Falta completar a rota.'):'Não consegui identificar os dados. Tente falar assim: "origem Mogi das Cruzes, destino São Paulo, depois Fortaleza".';
 }
 function vehicleUI(){let v=VEIC.find(x=>x[0]===$('veic').value)||VEIC[0];$('impBox').classList.toggle('hide',!v[3]);let imp=IMP.find(x=>x[0]===$('imp').value)||IMP[2];$('impManual').classList.toggle('hide',imp[0]!=='manual');let t=totalEixos();$('eixosPrev').textContent=t?`${t} eixos`:'—';$('eixosCalc').value=t||'';updateEixosHint()}
 function totalEixos(){let v=VEIC.find(x=>x[0]===$('veic').value);if(!v)return null;if(!v[3])return v[2];let imp=IMP.find(x=>x[0]===$('imp').value)||IMP[2];let ie=imp[0]==='manual'?Number($('impEixos').value||0):Number(imp[2]||0);return v[2]+ie}
