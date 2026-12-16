@@ -65,6 +65,15 @@ async function contextoPrecoMedio(custos) {
   return ctx;
 }
 
+// Base de custos para a tela "Meus custos" do app: preço médio vigente (base) e o que vale hoje
+// para o usuário (atual = base + custos salvos dele).
+export async function baseCustos(custos) {
+  const pega = (c) => ({ vehicles: c.vehicles, params: c.params, adminConfig: c.adminConfig });
+  const base = await contextoPrecoMedio(null);
+  const atual = custos ? await contextoPrecoMedio(custos) : base;
+  return { base: pega(base), atual: pega(atual) };
+}
+
 export async function executar(body = {}) {
   try {
     if (body.acao === "rota") {

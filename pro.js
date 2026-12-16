@@ -14,9 +14,9 @@
     ["CARRETA SIMPLES", "Carreta Simples – 5 Eixos", 5], ["CARRETA TRUCADA", "Carreta Trucada – 6 Eixos", 6], ["BITREM", "Bitrem – 7 Eixos", 7], ["RODOTREM", "Rodotrem – 9 Eixos", 9],
   ];
   const COMBUSTIVEIS = [["DIESEL", "Diesel"], ["GASOLINA", "Gasolina"], ["ETANOL", "Etanol"], ["GAS_NATURAL", "Gás Natural"], ["ENERGIA_ELETRICA", "Energia Elétrica"]];
-  const PASSOS = ["Carga e Veículo", "Empresa, Motorista e Terceiro", "Rota e Valores", "Resultado"];
+  const PASSOS = ["Veículo, Empresa e Terceiro", "Rota e Valores", "Resultado"];
   // Cada tela junta blocos de perguntas do Cálculo 1×1 (mesmas perguntas, menos telas).
-  const BLOCOS = [["carga", "veiculo"], ["empresa", "terceiro"], ["rota", "custos"]];
+  const BLOCOS = [["resumo", "veiculo", "empresa", "terceiro"], ["rota", "custos"]];
   const RESULTADO = PASSOS.length - 1, ULTIMA = RESULTADO - 1;
   const LS_PRO = "qra_pro_ultimo";
 
@@ -35,7 +35,11 @@
     const alto = (document.getElementById("alto") || {}).value === "sim";
     const unidade = (document.getElementById("contrCalc") || {}).value === "unidade";
     const eixos = Number(q.eixos || (document.getElementById("eixosCalc") || {}).value || 0);
-    const veic = VEICULOS.filter((v) => v[2] === eixos).pop() || VEICULOS.find((v) => v[0] === salvo.vehicleCodigo) || VEICULOS[9];
+    const mesmos = VEICULOS.filter((v) => v[2] === eixos);
+    const veic = (mesmos.length ? (mesmos.find((v) => v[0] === salvo.vehicleCodigo) || mesmos[mesmos.length - 1]) : null) || VEICULOS.find((v) => v[0] === salvo.vehicleCodigo) || VEICULOS[9];
+    const retorno = (document.getElementById("retorno") || {}).value === "sim";
+    const reqs = Array.from(document.querySelectorAll("#altoBox .req"));
+    const reqOk = alto && reqs.length > 0 && reqs.every((c) => c.checked);
     // "sel" é declarado com let no script principal: existe como variável global, mas não como window.sel.
     let selG = null;
     try { selG = typeof sel !== "undefined" && sel ? sel : (window.sel || null); } catch (_) { selG = window.sel || null; }
@@ -44,12 +48,12 @@
     const valorTela = num((document.getElementById("valorResultado") || {}).value) || Number(q.valor || 0);
     return {
       anttTipoCarga: CARGAS.find((c) => c.toLowerCase() === cargaQRA.toLowerCase()) || "Carga Geral",
-      anttAltoDesempenho: alto, anttRequisitos: REQUISITOS.map(() => alto),
+      anttAltoDesempenho: alto, anttRequisitos: REQUISITOS.map(() => reqOk || alto), eixosFase1: eixos,
       anttContratacao: unidade ? "UNIDADE_TRACAO" : "CONJUNTO",
       regime: salvo.regime || "LUCRO REAL", faturamento12m: salvo.faturamento12m || 0,
       vehicleCodigo: veic[0], combustivelCodigo: salvo.combustivelCodigo || "DIESEL",
       tipoMotorista: salvo.tipoMotorista || "PROPRIO", numeroMotoristas: salvo.numeroMotoristas || 1, diariaMotoristaTerceiro: salvo.diariaMotoristaTerceiro || 0,
-      frotaIdaVolta: false,
+      frotaIdaVolta: retorno,
       origem: q.origem || orig, destinos: Array.isArray(q.destinos) && q.destinos.length ? q.destinos.slice(0, 10) : [dest].filter(Boolean),
       km: Number(q.km || 0) ? Math.round(Number(q.km) * 10) / 10 : 0,
       pedagioPorEixo: Number(q.pedagioPorEixo || 0) ? Math.round(Number(q.pedagioPorEixo) * 100) / 100 : 0,
@@ -80,13 +84,21 @@
         + campo("Contratação para ANTT", sel_("proContr", [["CONJUNTO", "Conjunto completo"], ["UNIDADE_TRACAO", "Somente unidade de tração"]], s.anttContratacao))
         + (s.anttAltoDesempenho ? `<div class="proReq"><b>Confirme os requisitos para utilizar a tabela de Alto Desempenho:</b>${REQUISITOS.map((r, i) => `<label><input type="checkbox" data-req="${i}"${s.anttRequisitos[i] ? " checked" : ""}> ${h(r)}.</label>`).join("")}<small>Sem a confirmação dos cinco requisitos o sistema não utiliza as Tabelas C/D.</small></div>` : "");
     }
+    if (nome === "resumo") {
+      const contr = s.anttContratacao === "UNIDADE_TRACAO" ? "Só unidade de tração" : "Conjunto completo";
+      return `<div class="proResumo"><small>DO SEU CÁLCULO</small><b>${h(s.anttTipoCarga)}${s.anttAltoDesempenho ? " · Alto desempenho" : ""}</b><span>${s.eixosFase1 ? s.eixosFase1 + " eixos · " : ""}${contr} · ${s.frotaIdaVolta ? "com retorno vazio" : "sem retorno vazio"}</span><em>Para mudar carga, eixos ou retorno, volte ao cálculo.</em></div>`;
+    }
     if (nome === "veiculo") {
-      return `<div class="proSecao">Veículo</div>` + campo("Tipo do Veículo", sel_("proVeic", VEICULOS.map((v) => [v[0], v[1]]), s.vehicleCodigo))
-        + campo("Combustível / Energia", sel_("proComb", COMBUSTIVEIS, s.combustivelCodigo))
-        + campo("Custo Frota Ida e Volta?", sel_("proIV", [["NAO", "Não — somente ida"], ["SIM", "Sim — ida e volta / retorno vazio"]], s.frotaIdaVolta ? "SIM" : "NAO"));
+      const lista = VEICULOS.filter((v) => !s.eixosFase1 || v[2] === s.eixosFase1);
+      const opcoes = lista.length ? lista : VEICULOS;
+      const campoVeic = opcoes.length === 1
+        ? campo("Tipo do Veículo", `<input id="proVeicFixo" value="${h(opcoes[0][1])}" disabled><input type="hidden" id="proVeic" value="${h(opcoes[0][0])}">`)
+        : campo("Tipo do Veículo", sel_("proVeic", opcoes.map((v) => [v[0], v[1]]), s.vehicleCodigo));
+      return `<div class="proSecao">Veículo</div>` + campoVeic
+        + campo("Combustível / Energia", sel_("proComb", COMBUSTIVEIS, s.combustivelCodigo));
     }
     if (nome === "empresa") {
-      return campo("Regime Tributário", sel_("proRegime", REGIMES.map((r) => [r, r]), s.regime))
+      return `<div class="proSecao">Empresa e motorista</div>` + campo("Regime Tributário", sel_("proRegime", REGIMES.map((r) => [r, r]), s.regime))
         + (s.regime === "SIMPLES NACIONAL" ? campo("Faturamento últimos 12 meses", dinheiro("proFat", s.faturamento12m)) : "")
         + campo("Tipo de Motorista", sel_("proMot", [["PROPRIO", "Próprio / CLT"], ["TERCEIRO", "Terceirizado / diária"]], s.tipoMotorista))
         + campo("Nº de Motoristas por Veículo", `<input id="proNMot" type="number" min="1" inputmode="numeric" value="${s.numeroMotoristas}">`)
@@ -153,7 +165,7 @@
         ${linha("Margem %", pct(own.margemPct), temT ? pct(third.margemPct) : "—")}
       </tbody></table>
       <div class="proAntt"><span>Frete mínimo ANTT</span><b>${antt !== null ? brl(antt) : "não calculado"}</b></div>
-      <p class="proNota">Calculado com o motor do Simulador PRO e a base de <b>preço médio de mercado</b>. Os seus custos reais podem ser diferentes (Cláusula 15-A).</p>`;
+      ${ultimo.base === "empresa" ? `<p class="proNota">Calculado com o motor do Simulador PRO e os <b>custos da sua empresa</b>. <a href="#" class="proCustosLink">Ver meus custos</a></p>` : `<p class="proNota">Calculado com o motor do Simulador PRO e a base de <b>preço médio de mercado</b>. Os seus custos reais podem ser diferentes (Cláusula 15-A). <a href="#" class="proCustosLink">Usar os custos da minha empresa</a></p>`}`;
   }
 
   function render() {
@@ -163,7 +175,7 @@
       <div class="proCorpo">${tela()}<p class="proErro" id="proErro" role="alert"></p></div>
       <div class="proRodape">${passo < RESULTADO
         ? `<button type="button" class="btn proAvancar">${passo === ULTIMA ? "CALCULAR" : "CONTINUAR"} <b>→</b></button>`
-        : `<button type="button" class="btn sec proRefazer">✎ AJUSTAR DADOS</button><button type="button" class="btn proFechar">CONCLUIR</button>`}</div>`;
+        : `<button type="button" class="btn sec proRefazer">✎ AJUSTAR DADOS</button><button type="button" class="btn proNovo">↻ NOVO FRETE</button>`}</div>`;
     el.classList.add("on");
     document.body.classList.add("qraProAberto");
     ligar(el);
@@ -178,7 +190,8 @@
       s.anttTipoCarga = carga; s.anttAltoDesempenho = modo === "ALTO"; s.anttContratacao = v("proContr") || "CONJUNTO";
       document.querySelectorAll("#qraPro [data-req]").forEach((c) => { s.anttRequisitos[Number(c.dataset.req)] = c.checked; });
     }
-    if (tem("proVeic")) { s.vehicleCodigo = v("proVeic"); s.combustivelCodigo = v("proComb"); s.frotaIdaVolta = v("proIV") === "SIM"; }
+    if (tem("proVeic")) { s.vehicleCodigo = v("proVeic"); s.combustivelCodigo = v("proComb"); }
+    if (tem("proIV")) s.frotaIdaVolta = v("proIV") === "SIM";
     if (tem("proRegime")) {
       s.regime = v("proRegime"); if (tem("proFat")) s.faturamento12m = num(v("proFat"));
       s.tipoMotorista = v("proMot"); s.numeroMotoristas = Math.max(1, Math.round(num(v("proNMot")) || 1));
@@ -233,8 +246,7 @@
       terceiroTipo: s.terceiroTipo, terceiroFormaPagamento: s.terceiroFormaPagamento, terceiroValorNegociado: s.terceiroValorNegociado,
     };
     try {
-      const custos = typeof jget === "function" ? jget("qra_pro_custos", null) : null;
-      ultimo = await chamar({ acao: "calcular", sim, custos });
+      ultimo = await chamar({ acao: "calcular", sim });
       guardarPreferencias();
     } catch (e) { ultimo = { erro: e.message }; }
     if (passo === RESULTADO) render();
@@ -247,6 +259,8 @@
     if (av) av.onclick = () => { ler(); const m = validar(); if (m) { erro(m); return; } if (passo === ULTIMA) calcular(); else { passo += 1; render(); } };
     const ref = el.querySelector(".proRefazer"); if (ref) ref.onclick = () => { passo = 0; render(); };
     const fe = el.querySelector(".proFechar"); if (fe) fe.onclick = fechar;
+    const nv = el.querySelector(".proNovo"); if (nv) nv.onclick = () => { fechar(); if (typeof novoCalculo === "function") novoCalculo(); };
+    const cl = el.querySelector(".proCustosLink"); if (cl) cl.onclick = (e) => { e.preventDefault(); if (window.qraCustos) window.qraCustos.abrir(); };
     ["proCarga", "proRegime", "proMot", "proTerPag"].forEach((id) => { const x = el.querySelector("#" + id); if (x) x.onchange = () => { ler(); render(); }; });
     const br = el.querySelector("#proBuscarRota"); if (br) br.onclick = () => { ler(); buscarRota(); };
     el.querySelectorAll("[data-rem]").forEach((b) => { b.onclick = () => { ler(); s.destinos.splice(Number(b.dataset.rem), 1); s.rotaFonte = ""; render(); }; });
