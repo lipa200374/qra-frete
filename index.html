@@ -3206,5 +3206,14 @@ html body .btn.sec,#qraPro .btn.sec,#qraCustos .btn.sec{background:rgba(255,255,
 #qraPro .proTopo,#qraCustos .proTopo,#qraPro .proRodape,#qraCustos .proRodape{background:rgba(250,252,250,.6)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 html body .tab.on{background:linear-gradient(180deg,rgba(6,107,57,.14),rgba(6,107,57,.06))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 4px 12px rgba(4,40,22,.08)!important}
 html body .qraRouteField input,html body .qraRouteLine input{background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* Lista de cidades (IBGE): sempre por cima e opaca, legível no iPhone e no Android */
+html body .qraRouteLine,html body .qraRouteField,html body .suggestWrap{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .qraRouteLine:focus-within,html body .qraDestRow:focus-within,html body .suggestWrap:focus-within,html body .qraRouteField:focus-within{position:relative;z-index:500!important}
+html body .sugs{z-index:600!important;background:#FFFFFF!important;opacity:1!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid #C9D6CD!important;box-shadow:0 18px 40px rgba(4,40,22,.28)!important;max-height:min(46vh,320px)!important;-webkit-overflow-scrolling:touch}
+html body .sugs *{color:#0C1A12!important;opacity:1!important}
+html body .sugs>div{background:#FFFFFF!important;border-bottom:1px solid #EEF2EF!important;padding:12px 14px!important}
+html body .sugs>div:active,html body .sugs>div:hover{background:#E8F3EC!important}
+html body .sugs small,html body .sugs .mut{color:#5F6E66!important;font-size:12px!important}
 </style>
 </body></html>
