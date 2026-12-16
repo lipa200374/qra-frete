@@ -47,8 +47,10 @@
       vehicleCodigo: veic[0], combustivelCodigo: salvo.combustivelCodigo || "DIESEL",
       tipoMotorista: salvo.tipoMotorista || "PROPRIO", numeroMotoristas: salvo.numeroMotoristas || 1, diariaMotoristaTerceiro: salvo.diariaMotoristaTerceiro || 0,
       frotaIdaVolta: false,
-      origem: orig, destinos: [dest].filter(Boolean),
-      km: Number(q.km || 0) ? Math.round(Number(q.km) * 10) / 10 : 0, pedagioPorEixo: 0, rotaFonte: q.km ? "qra" : "",
+      origem: q.origem || orig, destinos: Array.isArray(q.destinos) && q.destinos.length ? q.destinos.slice(0, 10) : [dest].filter(Boolean),
+      km: Number(q.km || 0) ? Math.round(Number(q.km) * 10) / 10 : 0,
+      pedagioPorEixo: Number(q.pedagioPorEixo || 0) ? Math.round(Number(q.pedagioPorEixo) * 100) / 100 : 0,
+      rotaFonte: q.kmFonte && q.kmFonte !== "geoapify" ? "fase1" : (q.km ? "qra" : ""),
       carga: 0, descarga: 0, extra: 0, agenciamento: 0, valorCobrado: valorTela,
       terceiroTipo: salvo.terceiroTipo || "TAC_PF", terceiroFormaPagamento: "ANTT", terceiroValorNegociado: 0,
     };
@@ -89,12 +91,12 @@
       const veic = VEICULOS.find((v) => v[0] === s.vehicleCodigo) || VEICULOS[9];
       return `<div class="proRota">
         ${s.origem ? `<div class="proPonto"><span class="dot o"></span><div><small>ORIGEM</small><b>${h(fmt(s.origem))}</b></div></div>` : `<div class="proAdd"><input id="proNovoOrig" placeholder="Cidade de origem" autocomplete="off"><div id="proSugOrig" class="proSug"></div></div>`}
-        ${s.destinos.map((d, i) => `<div class="proPonto"><span class="dot d"></span><div><small>${i ? "DESTINO " + (i + 1) : "DESTINO"}</small><b>${h(fmt(d))}</b></div>${i ? `<button type="button" class="proX" data-rem="${i}" aria-label="Remover destino">×</button>` : ""}</div>`).join("")}
-        ${s.destinos.length < 10 ? `<div class="proAdd"><input id="proNovoDest" placeholder="+ Adicionar destino (até 10)" autocomplete="off"><div id="proSug" class="proSug"></div></div>` : ""}
+        ${s.destinos.map((d, i) => `<div class="proPonto"><span class="dot d"></span><div><small>${i ? "DESTINO " + (i + 1) : "DESTINO"}</small><b>${h(fmt(d))}</b></div>${i && s.rotaFonte !== "fase1" ? `<button type="button" class="proX" data-rem="${i}" aria-label="Remover destino">×</button>` : ""}</div>`).join("")}
+        ${s.destinos.length < 10 && s.rotaFonte !== "fase1" ? `<div class="proAdd"><input id="proNovoDest" placeholder="+ Adicionar destino (até 10)" autocomplete="off"><div id="proSug" class="proSug"></div></div>` : ""}
       </div>
       ${s.destinos.length > 1 ? `<div class="proAviso">Com mais de um destino, o piso mínimo da ANTT não se aplica como obrigatório à operação inteira (Resolução 5.867/2020); o KM total é usado só como referência.</div>` : ""}
-      <button type="button" class="proBtnSec" id="proBuscarRota">${s.rotaFonte === "equalp" ? "↻ Consultar de novo" : "Buscar KM e pedágio"} (${veic[2]} eixos)</button>
-      <p class="proStatus" id="proRotaStatus">${s.rotaFonte === "equalp" ? "KM e pedágio da consulta de rotas. Você pode corrigir." : s.rotaFonte === "qra" ? "KM do cálculo ANTT. Busque o pedágio ou digite à mão." : "Busque ou digite o KM e o pedágio."}</p>`
+      ${s.rotaFonte === "fase1" ? "" : `<button type="button" class="proBtnSec" id="proBuscarRota">${s.rotaFonte === "equalp" ? "↻ Consultar de novo" : "Buscar KM e pedágio"} (${veic[2]} eixos)</button>`}
+      <p class="proStatus" id="proRotaStatus">${s.rotaFonte === "fase1" ? "KM e pedágio da mesma rota do cálculo. Você pode corrigir se precisar." : s.rotaFonte === "equalp" ? "KM e pedágio da consulta de rotas. Você pode corrigir." : s.rotaFonte === "qra" ? "KM do cálculo ANTT. Busque o pedágio ou digite à mão." : "Busque ou digite o KM e o pedágio."}</p>`
         + campo("KM Rodado", `<input id="proKm" inputmode="decimal" value="${s.km ? String(s.km).replace(".", ",") : ""}" placeholder="0">`)
         + campo("Pedágio por Eixo", dinheiro("proPed", s.pedagioPorEixo));
     }

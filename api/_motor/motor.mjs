@@ -114,6 +114,7 @@ export async function executar(body = {}) {
 
     return { status: 400, body: { ok: false, error: "Ação inválida." } };
   } catch (err) {
+    console.error("motor", body && body.acao, err && err.message);
     return { status: 500, body: { ok: false, error: err.message || "Falha no motor de cálculo." } };
   }
 }

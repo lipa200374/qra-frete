@@ -1435,7 +1435,13 @@ label{color:#8d9bae!important}
 body:has(#qraCalcStage2.on) header .logoMark{display:none!important}
 body:has(#qraCalcStage2.on) header .head{gap:0!important}
 </style>
-<style>.qraPlanos{display:grid;grid-template-columns:1fr 1fr;gap:8px}</style>
+<style>.qraPlanos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* Fase 1: vários destinos (até 10) */
+.qraDestRow{position:relative;margin-bottom:8px}
+.qraDestRow .qraDestRem{position:absolute;right:4px;top:18px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:#111a24;color:#cfd8e2;font-size:17px;line-height:1}
+.qraDestAdd{width:100%;margin-top:4px;min-height:42px;border-radius:13px;border:1px dashed rgba(255,138,61,.45);background:rgba(255,106,0,.06);color:#ff9a53;font-weight:800;font-size:13px}
+.qraDestAdd small{font-weight:600;color:#a8743f}
+</style>
 
 <style id="qra-stage2-final-fit-safe">
 /* Ajuste cirúrgico da Etapa 2 — somente ritmo vertical */
@@ -1595,7 +1601,8 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
       </div>
 
       <input id="valor" type="hidden" value="">
-      <p class="mut qraRouteOnlyHint">Informe somente origem e destino. O QRA calcula o frete mínimo ANTT.</p>
+      <button type="button" id="qraRotaContinuar" class="btn qraCalculateBtn hide" style="margin-top:12px" onclick="qraCalcGoStage(2)"><span>CONTINUAR</span><b>→</b></button>
+      <p class="mut qraRouteOnlyHint">Informe a origem e o destino. Tem mais entregas? Toque em "+ Adicionar destino" (até 10). O QRA calcula o KM e o pedágio da rota.</p>
     </div>
 
     <div id="qraCalcStage2" class="qraCalcStage">
@@ -2275,9 +2282,31 @@ function loadPerfil(){
   try{cpfInput()}catch(e){};try{cepInput()}catch(e){};try{updateEixosHint()}catch(e){}
 }
 function regra(){let c=Number(localStorage.getItem(LS.cons)||0),t=`Consultas realizadas: ${c}.`;let el=$('regraTxt');if(el)el.textContent=t}
-function renderDest(){sel.dests=[sel.dests[0]||null];$('destBox').innerHTML=`<label>Destino</label><div class="suggestWrap"><input id="destIn0" value="${esc(fmt(sel.dests[0]))}" placeholder="Selecione a cidade de destino"><div id="destSug0" class="sugs"></div></div>`;auto('destIn0','destSug0',c=>{sel.dests[0]=c;$('destIn0').value=fmt(c)})}
+function renderDest(){
+  if(!Array.isArray(sel.dests)||!sel.dests.length)sel.dests=[null];
+  sel.dests=sel.dests.slice(0,10);
+  const n=sel.dests.length;
+  let html='';
+  sel.dests.forEach((d,i)=>{
+    html+=`<div class="qraDestRow"><label>${i?'Destino '+(i+1):'Destino'}</label><div class="suggestWrap"><input id="destIn${i}" value="${esc(fmt(d))}" placeholder="${i?'Próxima cidade de entrega':'Selecione a cidade de destino'}"><div id="destSug${i}" class="sugs"></div></div>${i?`<button type="button" class="qraDestRem" data-rem="${i}" aria-label="Remover destino">×</button>`:''}</div>`;
+  });
+  if(n<10&&sel.dests[n-1])html+=`<button type="button" class="qraDestAdd" id="qraDestAdd">+ Adicionar destino <small>(até 10)</small></button>`;
+  $('destBox').innerHTML=html;
+  sel.dests.forEach((d,i)=>auto('destIn'+i,'destSug'+i,c=>{sel.dests[i]=c;renderDest();qraAtualizaContinuar()}));
+  $('destBox').querySelectorAll('[data-rem]').forEach(b=>b.onclick=()=>{sel.dests.splice(Number(b.dataset.rem),1);renderDest();qraAtualizaContinuar()});
+  const add=$('qraDestAdd');if(add)add.onclick=()=>{sel.dests.push(null);renderDest();const el=$('destIn'+(sel.dests.length-1));if(el)el.focus()};
+  qraAtualizaContinuar();
+}
+function qraDestinosValidos(){return (sel.dests||[]).filter(Boolean)}
+function qraAtualizaContinuar(){const b=$('qraRotaContinuar');if(b)b.classList.toggle('hide',!(sel.orig&&qraDestinosValidos().length))}
 async function geocode(c){let cache=jget(LS.coords,{}),k=fmt(c);if(cache[k])return cache[k];let url=`/api/geocode?nome=${encodeURIComponent(c.nome)}&uf=${encodeURIComponent(c.uf)}`;let r=await fetch(url,{headers:await authHeaders()}),d=await r.json();if(!r.ok||!d.results||!d.results.length)throw Error('Não encontrei coordenadas para '+k);let o={lat:d.results[0].lat,lon:d.results[0].lon};cache[k]=o;jset(LS.coords,cache);return o}
 function geoMode(e,carga){if(norm(carga).includes('perigosa'))return'truck_dangerous_goods';if(e>=8)return'long_truck';if(e>=7)return'heavy_truck';if(e>=4)return'truck';return'medium_truck'}
+async function rotaEqualp(cidades,eixos){
+  const r=await fetch('/api/pro',{method:'POST',headers:{'Content-Type':'application/json',...(await authHeaders())},body:JSON.stringify({acao:'rota',locations:cidades.map(c=>`${c.nome}-${c.uf}`),eixos})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.ok||!(Number(d.km)>0))throw Error(d.error||'Consulta de rota indisponível');
+  return{km:Number(d.km),totalPedagio:Number(d.totalPedagio||0),pedagioPorEixo:Number(d.pedagioPorEixo||0),fonte:d.fonte||'rota'};
+}
 async function route(cidades,mode){let coords=[];for(const c of cidades)coords.push(await geocode(c));let wp=coords.map(c=>`${c.lat},${c.lon}`).join('|');let url=`/api/route?waypoints=${encodeURIComponent(wp)}&mode=${mode}`;let r=await fetch(url,{headers:await authHeaders()}),d=await r.json();if(!r.ok)throw Error(d.message||'Erro na rota Geoapify.');let dist=0,t=0;if(d.results&&d.results[0]){dist=Number(d.results[0].distance||0);t=Number(d.results[0].time||0);if(dist<1000&&d.results[0].legs)dist=d.results[0].legs.reduce((s,l)=>s+Number(l.distance||0),0)}else if(d.features&&d.features[0]){dist=Number(d.features[0].properties.distance||0);t=Number(d.features[0].properties.time||0)}return{km:dist/1000,time:t}}
 function toggleAlto(){$('altoBox').classList.toggle('hide',$('alto').value!=='sim');updateEixosHint()}function altoOK(){return $('alto').value!=='sim'||[...document.querySelectorAll('.req')].every(x=>x.checked)}function tabela(){let a=$('alto').value==='sim',u=$('contrCalc').value==='unidade';return a&&u?'D':a&&!u?'C':!a&&u?'B':'A'}function coef(tab,carga,e){return jget(LS.antt,[]).find(r=>String(r.ativo).toLowerCase()!=='false'&&String(r.tabela).toUpperCase()===tab&&norm(r.tipo_carga)===norm(carga)&&Number(r.eixos)===Number(e))}function eixosDisponiveis(tab,carga){let arr=jget(LS.antt,[]).filter(r=>String(r.ativo).toLowerCase()!=='false'&&String(r.tabela).toUpperCase()===String(tab).toUpperCase()&&norm(r.tipo_carga)===norm(carga)).map(r=>Number(r.eixos)).filter(Boolean);return [...new Set(arr)].sort((a,b)=>a-b)}function updateEixosHint(){let h=$('eixosHint');if(!h||!$('carga'))return;let tab=tabela(),c=$('carga').value,e=Number($('eixosCalc').value||0),av=eixosDisponiveis(tab,c);if(!av.length){h.classList.remove('hide');h.innerHTML=`<b>Atenção:</b> não há coeficientes carregados para Tabela ${tab} e ${esc(c)}.`;return}if(e&&av.includes(e)){h.classList.add('hide');h.innerHTML='';return}h.classList.remove('hide');h.innerHTML=`<b>Combinação não disponível na ANTT carregada:</b> para Tabela ${tab} e ${esc(c)}, os eixos disponíveis são: <b>${av.join(', ')}</b>. Você informou <b>${e||'—'}</b> eixo(s). Ajuste o número de eixos ou escolha uma carga compatível.`}
 function calcANTT(kmR){let tab=tabela(),c=$('carga').value,e=Number($('eixosCalc').value||0),cf=coef(tab,c,e),av=eixosDisponiveis(tab,c);if(!cf)return{ok:false,tab,availableEixos:av,msg:av.length?`A tabela ANTT carregada não possui coeficiente para ${c} com ${e} eixos na Tabela ${tab}. Eixos disponíveis para esta carga/tabela: ${av.join(', ')}.`:`Sem coeficiente carregado para Tabela ${tab} e ${c}.`};let base=kmR*Number(cf.ccd)+Number(cf.cc),ret=$('retorno').value==='sim'?kmR*Number(cf.ccd)*0.92:0;return{ok:true,tab,total:base+ret,base,ret,ccd:Number(cf.ccd),cc:Number(cf.cc),versao:cf.versao}}
@@ -2299,7 +2328,7 @@ async function calcular(){
     const sessaoQRA=await qraSessaoAtiva();
     if(!sessaoQRA)throw Error('Sua sessão do QRA precisa ser renovada. Entre novamente uma única vez.');
     if(!sel.orig)throw Error('Selecione a origem.');
-    if(!sel.dests[0])throw Error('Selecione o destino.');
+    if(!qraDestinosValidos().length)throw Error('Selecione o destino.');
     if(!altoOK())throw Error('Confirme os requisitos de alto desempenho ou marque operação normal.');
 
     let podeCalcular=false;
@@ -2339,19 +2368,28 @@ async function calcular(){
       }
     }
 
-    let rr=await route([sel.orig,sel.dests[0]],mode);
+    const destinos=qraDestinosValidos();
+    const cidadesRota=[sel.orig,...destinos];
+    let rr,kmFonte='rota',totalPedagio=0,pedagioPorEixo=0;
+    try{
+      rr=await rotaEqualp(cidadesRota,e);
+      kmFonte=rr.fonte;totalPedagio=rr.totalPedagio;pedagioPorEixo=rr.pedagioPorEixo;
+    }catch(errEq){
+      console.warn('Rota principal indisponível, usando estimativa:',errEq);
+      rr=await route(cidadesRota,mode);kmFonte='geoapify';
+    }
     kmR=rr.km;
-    desc=`${fmt(sel.orig)} → ${fmt(sel.dests[0])}`;
+    desc=[sel.orig,...destinos].map(fmt).join(' → ');
     let antt=calcANTT(kmR),valor=br($('valor').value),diff=antt.ok&&valor>0?valor-antt.total:null;
     let versaoTxt=antt.versao==='PORTARIA_SUROC_22_2026'?'Portaria SUROC nº 22/2026':(antt.versao||'sem versão');
-    let anttHTML=antt.ok?`<div class="metric"><span>Tabela aplicada</span><span>${antt.tab} • ${esc(versaoTxt)}</span></div><div class="metric"><span>Frete mínimo ANTT estimado</span><span>${money(antt.total)}</span></div>${valor>0?`<div class="metric"><span>Valor oferecido</span><span>${money(valor)}</span></div><div class="metric"><span>Diferença vs. mínimo</span><span class="${diff>=0?'oktxt':'badtxt'}">${money(diff)}</span></div>`:''}<div class="metric"><span>CCD / CC</span><span>${antt.ccd} / ${money(antt.cc)}</span></div>`:`<div class="notice badtxt"><b>ANTT não calculada:</b> ${esc(antt.msg)}<br>Não é erro da API de KM. É uma combinação de carga/eixos/tabela que não existe na base ANTT carregada.</div>`;
+    let anttHTML=antt.ok?`<div class="metric"><span>Tabela aplicada</span><span>${antt.tab} • ${esc(versaoTxt)}</span></div><div class="metric"><span>Frete mínimo ANTT estimado</span><span>${money(antt.total)}</span></div>${totalPedagio>0?`<div class="metric"><span>Pedágio da rota (${e} eixos)</span><span>${money(totalPedagio)}</span></div>`:''}${destinos.length>1?`<div class="notice">Com mais de um destino, o piso mínimo da ANTT não se aplica como obrigatório à operação inteira (Resolução 5.867/2020); o KM total é usado como referência.</div>`:''}${valor>0?`<div class="metric"><span>Valor oferecido</span><span>${money(valor)}</span></div><div class="metric"><span>Diferença vs. mínimo</span><span class="${diff>=0?'oktxt':'badtxt'}">${money(diff)}</span></div>`:''}<div class="metric"><span>CCD / CC</span><span>${antt.ccd} / ${money(antt.cc)}</span></div>`:`<div class="notice badtxt"><b>ANTT não calculada:</b> ${esc(antt.msg)}<br>Não é erro da API de KM. É uma combinação de carga/eixos/tabela que não existe na base ANTT carregada.</div>`;
     let status='';
     if(antt.ok&&valor>0){status=diff>=0?'<div class="status ok">Valor oferecido está acima do piso estimado.</div>':'<div class="status bad">Cuidado: valor oferecido está abaixo do piso ANTT estimado.</div>'}
-    window.qraLast={desc,km:kmR,eixos:e,carga,mode,antt,valor};
+    window.qraLast={desc,km:kmR,eixos:e,carga,mode,antt,valor,origem:sel.orig,destinos,kmFonte,totalPedagio,pedagioPorEixo};
 
     // Renderiza o resultado principal IMEDIATAMENTE após rota + ANTT.
     // Banco/ofertas são acessórios e carregam depois, sem segurar a tela.
-    res.innerHTML=`<h2>Frete mínimo</h2><p class="mut">${esc(desc)}</p><div class="big">${km(kmR)}</div><span class="pill"><b>Eixos:</b>&nbsp;${e}</span><span class="pill"><b>Carga:</b>&nbsp;${esc(carga)}</span><h3>ANTT</h3>${anttHTML}${status}<div class="qraOfferAfterAntt"><label for="valorResultado">VALOR OFERTADO / NEGOCIADO</label><div class="qraOfferAfterAnttInput"><span>R$</span><input id="valorResultado" inputmode="decimal" placeholder="Ex.: 750,00" oninput="atualizarOfertaResultado(false)" onchange="atualizarOfertaResultado(true)"></div><p id="ofertaResultadoStatus" class="qraOfferAfterAnttStatus">Informe o valor que você negociou para calcular o Cascalho no Bolso.</p></div><div class="qraResultPrimaryActions"><button type="button" class="btn sec qraCustoBtn" onclick="abrirCustoRealComOferta()">💰 VER MEU CUSTO REAL</button><button type="button" class="btn sec qraProBtn" onclick="qraPro.abrir()">📊 CÁLCULO PRO · FROTA × TERCEIRO</button><button type="button" class="btn sec" onclick="novoCalculo()">↻ NOVO FRETE</button></div><div id="custoBox" class="card flat hide" style="margin-top:12px"><h3>Meu custo real</h3><label>Valor aproximado atual do seu caminhão (R$)</label><input id="valorVeiculo" inputmode="decimal" placeholder="Ex.: 450000,00" onchange="salvarPreferenciasCustoReal()"><p class="mut" id="fipeStatus" style="font-size:11px;margin-top:5px">Informe uma vez. O QRA salva esse valor para os próximos cálculos.</p><div class="row"><div><label>Quantidade de pneus</label><input id="qtdPneus" inputmode="numeric" placeholder="Automático pelos eixos"><p class="mut" id="pneusStatus" style="font-size:10px;margin-top:4px"></p></div><div><label>Valor médio do pneu (R$)</label><input id="valorPneu" inputmode="decimal" placeholder="Ex.: 2200,00" onchange="salvarPreferenciasCustoReal()"></div></div><div class="row"><div><label>Diesel R$/L</label><input id="diesel" inputmode="decimal" placeholder="Ex.: 6,10" onchange="salvarPreferenciasCustoReal()"></div><div><label>Consumo médio km/L</label><input id="consumo" inputmode="decimal" placeholder="Ex.: 2,30" onchange="salvarPreferenciasCustoReal()"></div></div><button type="button" class="btn" style="margin-top:12px" onclick="calcularCustoReal()">CALCULAR MEU CUSTO →</button><div id="custoResultado"></div></div><div id="qraOptionalResultContent"></div>`;
+    res.innerHTML=`<h2>Frete mínimo</h2><p class="mut">${esc(desc)}</p><div class="big">${km(kmR)}</div><span class="pill"><b>KM:</b>&nbsp;${kmFonte==='geoapify'?'estimado':'rota de caminhão'}</span><span class="pill"><b>Eixos:</b>&nbsp;${e}</span><span class="pill"><b>Carga:</b>&nbsp;${esc(carga)}</span><h3>ANTT</h3>${anttHTML}${status}<div class="qraOfferAfterAntt"><label for="valorResultado">VALOR OFERTADO / NEGOCIADO</label><div class="qraOfferAfterAnttInput"><span>R$</span><input id="valorResultado" inputmode="decimal" placeholder="Ex.: 750,00" oninput="atualizarOfertaResultado(false)" onchange="atualizarOfertaResultado(true)"></div><p id="ofertaResultadoStatus" class="qraOfferAfterAnttStatus">Informe o valor que você negociou para calcular o Cascalho no Bolso.</p></div><div class="qraResultPrimaryActions"><button type="button" class="btn sec qraCustoBtn" onclick="abrirCustoRealComOferta()">💰 VER MEU CUSTO REAL</button><button type="button" class="btn sec qraProBtn" onclick="qraPro.abrir()">📊 CÁLCULO PRO · FROTA × TERCEIRO</button><button type="button" class="btn sec" onclick="novoCalculo()">↻ NOVO FRETE</button></div><div id="custoBox" class="card flat hide" style="margin-top:12px"><h3>Meu custo real</h3><label>Valor aproximado atual do seu caminhão (R$)</label><input id="valorVeiculo" inputmode="decimal" placeholder="Ex.: 450000,00" onchange="salvarPreferenciasCustoReal()"><p class="mut" id="fipeStatus" style="font-size:11px;margin-top:5px">Informe uma vez. O QRA salva esse valor para os próximos cálculos.</p><div class="row"><div><label>Quantidade de pneus</label><input id="qtdPneus" inputmode="numeric" placeholder="Automático pelos eixos"><p class="mut" id="pneusStatus" style="font-size:10px;margin-top:4px"></p></div><div><label>Valor médio do pneu (R$)</label><input id="valorPneu" inputmode="decimal" placeholder="Ex.: 2200,00" onchange="salvarPreferenciasCustoReal()"></div></div><div class="row"><div><label>Diesel R$/L</label><input id="diesel" inputmode="decimal" placeholder="Ex.: 6,10" onchange="salvarPreferenciasCustoReal()"></div><div><label>Consumo médio km/L</label><input id="consumo" inputmode="decimal" placeholder="Ex.: 2,30" onchange="salvarPreferenciasCustoReal()"></div></div><button type="button" class="btn" style="margin-top:12px" onclick="calcularCustoReal()">CALCULAR MEU CUSTO →</button><div id="custoResultado"></div></div><div id="qraOptionalResultContent"></div>`;
     res.classList.remove('hide');
     res.style.display='block';res.style.visibility='visible';res.style.opacity='1';
 
@@ -2372,7 +2410,7 @@ async function calcular(){
       if(host)host.innerHTML=ofertasHTML;
     })();
 
-    sincronizarCalculoNoSupabase({desc,origem:fmt(sel.orig),destino:fmt(sel.dests[0]),km:kmR,carga,eixos:e,valor,antt})
+    sincronizarCalculoNoSupabase({desc,origem:fmt(sel.orig),destino:destinos.map(fmt).join(' → '),km:kmR,carga,eixos:e,valor,antt})
       .catch(err=>console.warn('Não foi possível sincronizar o cálculo no Supabase:',err));
     Promise.resolve(atualizarContadorCreditos()).catch(()=>{});
   }catch(e){
@@ -3046,8 +3084,7 @@ if('serviceWorker' in navigator){
     qraStageTimer=setTimeout(()=>{if(qraCalcStage===1&&qraRouteReady())qraCalcGoStage(2)},Number(delay)||120);
   }
   function qraBindCalcWizard(){
-    document.getElementById('origSug')?.addEventListener('click',()=>setTimeout(qraTryAdvance,80));
-    document.getElementById('destBox')?.addEventListener('click',e=>{if(e.target.closest('.sugs'))setTimeout(qraTryAdvance,80)});
+    document.getElementById('origSug')?.addEventListener('click',()=>setTimeout(()=>{try{qraAtualizaContinuar()}catch(_){}},80));
   }
 
   function qraInitUx(){

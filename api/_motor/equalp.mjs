@@ -120,7 +120,8 @@ export async function consultarEqualp({ token, authType = "access-token", locati
   try { data = JSON.parse(text); } catch { data = null; }
   if (!upstream.ok || !data) {
     const detalhe = data?.message || data?.error || text.slice(0, 200) || "Resposta inválida";
-    throw new Error(`Falha na consulta e-QualP: ${detalhe}`);
+    console.error('rota upstream', detalhe);
+    throw new Error("Não foi possível consultar a rota agora.");
   }
   return extrairResultado(data, eixos);
 }
