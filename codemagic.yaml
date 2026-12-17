@@ -44,7 +44,7 @@ workflows:
   android-play:
     name: RAGAGI PRO Android → Google Play (AAB)
     max_build_duration: 40
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
     working_directory: android-twa
     environment:
       android_signing:
@@ -57,4 +57,4 @@ workflows:
           ./gradlew bundleRelease --no-daemon
     artifacts:
       - app/build/outputs/bundle/release/*.aab
-      - /home/builder/clone/android-twa/app/build/outputs/bundle/release/*.aab
+      - /Users/builder/clone/android-twa/app/build/outputs/bundle/release/*.aab
