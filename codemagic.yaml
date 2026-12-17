@@ -75,19 +75,39 @@ workflows:
           ./gradlew assembleRelease bundleRelease --no-daemon
       - name: Abrir no emulador e gravar o log
         script: |
-          emulator -list-avds || true
-          AVD=$(emulator -list-avds | head -1)
-          emulator -avd "$AVD" -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect > /tmp/emu.log 2>&1 &
-          adb wait-for-device
-          for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 2; done
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "SDK=$SDK"
+          export PATH="$SDK/emulator:$SDK/platform-tools:$SDK/cmdline-tools/latest/bin:$PATH"
+          ls "$SDK" || true
+          ls "$SDK/system-images" 2>/dev/null || true
+          AVD=$(emulator -list-avds 2>/dev/null | head -1)
+          echo "AVD existente: [$AVD]"
+          if [ -z "$AVD" ]; then
+            IMG="system-images;android-34;google_apis;arm64-v8a"
+            yes | sdkmanager "$IMG" "emulator" > /tmp/sdk.log 2>&1 || tail -20 /tmp/sdk.log
+            echo no | avdmanager create avd -n teste -k "$IMG" --force
+            AVD=teste
+          fi
+          echo "Usando AVD: $AVD"
+          emulator -avd "$AVD" -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/emu.log 2>&1 &
+          OK=0
+          for i in $(seq 1 180); do
+            if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then OK=1; break; fi
+            sleep 2
+          done
+          echo "Boot completo: $OK"
+          if [ "$OK" != "1" ]; then tail -40 /tmp/emu.log; exit 1; fi
           adb logcat -c
           APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
           adb install -r "$APK"
           adb shell monkey -p com.qrafrete.app -c android.intent.category.LAUNCHER 1
-          sleep 25
+          sleep 30
           adb shell screencap -p /sdcard/tela.png && adb pull /sdcard/tela.png ../tela.png || true
           adb logcat -d > ../logcat.txt
-          grep -n -A40 "FATAL EXCEPTION" ../logcat.txt | head -120 || echo "Sem FATAL EXCEPTION"
+          echo "===== PROCURANDO ERRO ====="
+          grep -n -A40 "FATAL EXCEPTION" ../logcat.txt | head -150 || true
+          grep -c "FATAL EXCEPTION" ../logcat.txt || echo "Sem FATAL EXCEPTION"
+          adb shell pidof com.qrafrete.app && echo "APP CONTINUA ABERTO" || echo "APP NAO ESTA RODANDO"
     artifacts:
       - /Users/builder/clone/logcat.txt
       - /Users/builder/clone/tela.png
