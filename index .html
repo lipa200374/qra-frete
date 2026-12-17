@@ -1608,6 +1608,7 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
         </div>
       </div>
 
+      <div id="qraDestAddSlot"></div>
       <input id="valor" type="hidden" value="">
       <button type="button" id="qraRotaContinuar" class="btn qraCalculateBtn hide" style="margin-top:12px" onclick="qraCalcGoStage(2)"><span>CONTINUAR</span><b>→</b></button>
       <p class="mut qraRouteOnlyHint">Informe a origem e o destino. Tem mais entregas? Toque em "+ Adicionar destino" (até 10). O app calcula o KM e o pedágio da rota.</p>
@@ -1685,7 +1686,7 @@ body:has(#qraCalcStage2.on) header .head{gap:0!important}
   </div>
 </div>
 
-<nav class="tabs"><button class="tab on" onclick="go('Calc',this)"><span class="tabIco">🧮</span><span>Calcular</span></button><button class="tab" onclick="go('Hist',this)"><span class="tabIco">🕘</span><span>Viagens</span></button><button class="tab" onclick="go('Cad',this)"><span class="tabIco">👤</span><span>Perfil</span></button><div class="homeIndicator"><span></span></div></nav></div>
+<nav class="tabs"><button class="tab on" onclick="go('Calc',this)"><span class="tabIco"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></span><span>Calcular</span></button><button class="tab" onclick="go('Hist',this)"><span class="tabIco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.3 5.6M4 21v-4h4"/><path d="M12 8v4.5l3 2"/></svg></span><span>Viagens</span></button><button class="tab" onclick="go('Cad',this)"><span class="tabIco"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg></span><span>Perfil</span></button><div class="homeIndicator"><span></span></div></nav></div>
 <script src="/vendor/supabase.js"></script>
 <script>
 const SUPABASE_URL='https://eexfcwcxjppbmzigyris.supabase.co';
@@ -2305,8 +2306,11 @@ function renderDest(){
   sel.dests.forEach((d,i)=>{
     html+=`<div class="qraDestRow"><label>${i?'Destino '+(i+1):'Destino'}</label><div class="suggestWrap"><input id="destIn${i}" value="${esc(fmt(d))}" placeholder="${i?'Próxima cidade de entrega':'Cidade de destino'}"><div id="destSug${i}" class="sugs"></div></div>${i?`<button type="button" class="qraDestRem" data-rem="${i}" aria-label="Remover destino">×</button>`:''}</div>`;
   });
-  if(n<10&&sel.dests[n-1])html+=`<button type="button" class="qraDestAdd" id="qraDestAdd">+ Adicionar destino <small>(até 10)</small></button>`;
+  if(n<10&&sel.dests[n-1])html+=`<button type="button" class="qraDestAdd" id="qraDestAdd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Adicionar destino (até 10)</button>`;
+  let addHtml='';
+  if(n<10&&sel.dests[n-1]){addHtml=html.slice(html.lastIndexOf('<button type="button" class="qraDestAdd"'));html=html.slice(0,html.lastIndexOf('<button type="button" class="qraDestAdd"'))}
   $('destBox').innerHTML=html;
+  const slot=$('qraDestAddSlot');if(slot)slot.innerHTML=addHtml;else if(addHtml)$('destBox').insertAdjacentHTML('beforeend',addHtml);
   sel.dests.forEach((d,i)=>auto('destIn'+i,'destSug'+i,c=>{sel.dests[i]=c;renderDest();qraAtualizaContinuar()}));
   $('destBox').querySelectorAll('[data-rem]').forEach(b=>b.onclick=()=>{sel.dests.splice(Number(b.dataset.rem),1);renderDest();qraAtualizaContinuar()});
   const add=$('qraDestAdd');if(add)add.onclick=()=>{sel.dests.push(null);renderDest();const el=$('destIn'+(sel.dests.length-1));if(el)el.focus()};
@@ -2404,7 +2408,7 @@ async function calcular(){
 
     // Renderiza o resultado principal IMEDIATAMENTE após rota + ANTT.
     // Banco/ofertas são acessórios e carregam depois, sem segurar a tela.
-    res.innerHTML=`<h2>Frete mínimo</h2><p class="mut">${esc(desc)}</p><div class="big">${km(kmR)}</div><span class="pill"><b>KM:</b>&nbsp;${kmFonte==='geoapify'?'estimado':'rota de caminhão'}</span><span class="pill"><b>Eixos:</b>&nbsp;${e}</span><span class="pill"><b>Carga:</b>&nbsp;${esc(carga)}</span><h3>ANTT</h3>${anttHTML}${status}<div class="qraOfferAfterAntt"><label for="valorResultado">VALOR DO FRETE (COBRADO DO CLIENTE)</label><div class="qraOfferAfterAnttInput"><span>R$</span><input id="valorResultado" inputmode="decimal" placeholder="Ex.: 750,00" oninput="atualizarOfertaResultado(false)" onchange="atualizarOfertaResultado(true)"></div><p id="ofertaResultadoStatus" class="qraOfferAfterAnttStatus">Informe o valor do frete para comparar frota própria × terceiro.</p></div><div class="qraResultPrimaryActions"><button type="button" class="btn sec qraCustoBtn" onclick="abrirCustoRealComOferta()">💰 VER MEU CUSTO REAL</button><button type="button" class="btn qraProBtn" onclick="qraPro.abrir()">📊 FROTA PRÓPRIA × TERCEIRO →</button></div><div id="custoBox" class="card flat hide" style="margin-top:12px"><h3>Meu custo real</h3><label>Valor aproximado atual do seu caminhão (R$)</label><input id="valorVeiculo" inputmode="decimal" placeholder="Ex.: 450000,00" onchange="salvarPreferenciasCustoReal()"><p class="mut" id="fipeStatus" style="font-size:11px;margin-top:5px">Informe uma vez. O app salva esse valor para os próximos cálculos.</p><div class="row"><div><label>Quantidade de pneus</label><input id="qtdPneus" inputmode="numeric" placeholder="Automático pelos eixos"><p class="mut" id="pneusStatus" style="font-size:10px;margin-top:4px"></p></div><div><label>Valor médio do pneu (R$)</label><input id="valorPneu" inputmode="decimal" placeholder="Ex.: 2200,00" onchange="salvarPreferenciasCustoReal()"></div></div><div class="row"><div><label>Diesel R$/L</label><input id="diesel" inputmode="decimal" placeholder="Ex.: 6,10" onchange="salvarPreferenciasCustoReal()"></div><div><label>Consumo médio km/L</label><input id="consumo" inputmode="decimal" placeholder="Ex.: 2,30" onchange="salvarPreferenciasCustoReal()"></div></div><button type="button" class="btn" style="margin-top:12px" onclick="calcularCustoReal()">CALCULAR MEU CUSTO →</button><div id="custoResultado"></div></div><div id="qraOptionalResultContent"></div>`;
+    res.innerHTML=`<h2>Frete mínimo</h2><p class="mut">${esc(desc)}</p><div class="big">${km(kmR)}</div><span class="pill"><b>KM:</b>&nbsp;${kmFonte==='geoapify'?'estimado':'rota de caminhão'}</span><span class="pill"><b>Eixos:</b>&nbsp;${e}</span><span class="pill"><b>Carga:</b>&nbsp;${esc(carga)}</span><h3>ANTT</h3>${anttHTML}${status}<div class="qraOfferAfterAntt"><label for="valorResultado">VALOR DO FRETE (COBRADO DO CLIENTE)</label><div class="qraOfferAfterAnttInput"><span>R$</span><input id="valorResultado" inputmode="decimal" placeholder="Ex.: 750,00" oninput="atualizarOfertaResultado(false)" onchange="atualizarOfertaResultado(true)"></div><p id="ofertaResultadoStatus" class="qraOfferAfterAnttStatus">Informe o valor do frete para comparar frota própria × terceiro.</p></div><div class="qraResultPrimaryActions"><button type="button" class="btn sec qraCustoBtn" onclick="abrirCustoRealComOferta()">💰 VER MEU CUSTO REAL</button><button type="button" class="btn qraProBtn" onclick="qraPro.abrir()"><svg class="qraBtnIc" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m5.5 10V4M15 20v-8m5 8V7"/></svg>FROTA PRÓPRIA × TERCEIRO →</button></div><div id="custoBox" class="card flat hide" style="margin-top:12px"><h3>Meu custo real</h3><label>Valor aproximado atual do seu caminhão (R$)</label><input id="valorVeiculo" inputmode="decimal" placeholder="Ex.: 450000,00" onchange="salvarPreferenciasCustoReal()"><p class="mut" id="fipeStatus" style="font-size:11px;margin-top:5px">Informe uma vez. O app salva esse valor para os próximos cálculos.</p><div class="row"><div><label>Quantidade de pneus</label><input id="qtdPneus" inputmode="numeric" placeholder="Automático pelos eixos"><p class="mut" id="pneusStatus" style="font-size:10px;margin-top:4px"></p></div><div><label>Valor médio do pneu (R$)</label><input id="valorPneu" inputmode="decimal" placeholder="Ex.: 2200,00" onchange="salvarPreferenciasCustoReal()"></div></div><div class="row"><div><label>Diesel R$/L</label><input id="diesel" inputmode="decimal" placeholder="Ex.: 6,10" onchange="salvarPreferenciasCustoReal()"></div><div><label>Consumo médio km/L</label><input id="consumo" inputmode="decimal" placeholder="Ex.: 2,30" onchange="salvarPreferenciasCustoReal()"></div></div><button type="button" class="btn" style="margin-top:12px" onclick="calcularCustoReal()">CALCULAR MEU CUSTO →</button><div id="custoResultado"></div></div><div id="qraOptionalResultContent"></div>`;
     res.classList.remove('hide');
     res.style.display='block';res.style.visibility='visible';res.style.opacity='1';
 
@@ -2554,7 +2558,7 @@ function calcularCustoReal(){
 }
 function fecharCustoReal(){const b=$('custoBox');if(b){b.classList.add('hide');document.body.classList.remove('qraCostOpen')}}
 function fecharCustoRealENovo(){fecharCustoReal();if(typeof novoCalculo==='function')novoCalculo()}
-function renderHist(){let h=jget(LS.hist,[]);$('histList').innerHTML=h.length?h.map(x=>`<div class="hist"><b>${esc(x.desc)}</b><p class="mut">${new Date(x.dt).toLocaleString('pt-BR')}</p><div class="metric"><span>KM</span><span>${km(x.km)}</span></div>${Number(x.valor||0)>0?`<div class="metric"><span>Frete informado</span><span>${money(x.valor)}</span></div>`:''}<div class="metric"><span>Frete mínimo ANTT</span><span>${x.antt?money(x.antt):'não calculada'}</span></div></div>`).join(''):'<p class="mut">Nenhuma simulação ainda.</p>'}function clearHist(){if(confirm('Limpar histórico?')){jset(LS.hist,[]);renderHist()}}
+function renderHist(){let h=jget(LS.hist,[]);$('histList').innerHTML=h.length?h.map(x=>`<div class="hist"><b>${esc(x.desc)}</b><p class="mut qraHistWhen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${new Date(x.dt).toLocaleString('pt-BR')}</p><div class="metric"><span>KM</span><span>${km(x.km)}</span></div>${Number(x.valor||0)>0?`<div class="metric"><span>Frete informado</span><span>${money(x.valor)}</span></div>`:''}<div class="metric"><span>Frete mínimo ANTT</span><span>${x.antt?money(x.antt):'não calculada'}</span></div></div>`).join(''):'<p class="mut">Nenhuma simulação ainda.</p>'}function clearHist(){if(confirm('Limpar histórico?')){jset(LS.hist,[]);renderHist()}}
 
 
 
@@ -2932,6 +2936,23 @@ if('serviceWorker' in navigator){
       const p=res.querySelector(':scope > p.mut');
       if(p)p.insertAdjacentElement('afterend',antt); else res.prepend(antt);
     }
+    if(!res.querySelector(':scope > .qraChips')){
+      const pills=[...res.querySelectorAll(':scope > .pill')];
+      if(km||pills.length){
+        const L=window.qraLast||{};
+        const box=document.createElement('div');box.className='qraChips';
+        const chip=(svg,t)=>`<span class="qraChip"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg>${t}</span>`;
+        const kmTxt=km?km.textContent.trim():'';
+        box.innerHTML=(kmTxt?chip('<path d="M6 21 9.5 3M18 21 14.5 3M12 18v-2.5M12 12V9.5M12 6V4"/>',esc(kmTxt)):'')
+          +(L.eixos?chip('<circle cx="6.5" cy="16.5" r="3.2"/><circle cx="17.5" cy="16.5" r="3.2"/><path d="M9.7 16.5h4.6M6.5 13.3V8h11v5.3"/>',esc(L.eixos+' eixos')):'')
+          +(L.carga?chip('<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',esc(L.carga)):'');
+        const cap=document.createElement('p');cap.className='qraChipsCap';
+        cap.textContent=L.kmFonte==='geoapify'?'Distância estimada':'Distância por rota de caminhão';
+        const ref=km||pills[0];ref.insertAdjacentElement('beforebegin',box);box.insertAdjacentElement('afterend',cap);
+        if(km)km.classList.add('qraMkHide');pills.forEach(x=>x.classList.add('qraMkHide'));
+      }
+    }
+    metrics.forEach(m=>{if(m.firstElementChild&&/^Pedágio/.test(m.firstElementChild.textContent.trim()))m.classList.add('qraPedMetric')});
     if(offer&&!offer.classList.contains('qraOfferMetric'))offer.classList.add('qraOfferMetric');
     if(diff&&!diff.classList.contains('qraDiffMetric'))diff.classList.add('qraDiffMetric');
     if((table||ccd)&&!document.getElementById('qraTechDetails')){
@@ -3215,6 +3236,78 @@ html body .sugs *{color:#0C1A12!important;opacity:1!important}
 html body .sugs>div{background:#FFFFFF!important;border-bottom:1px solid #EEF2EF!important;padding:12px 14px!important}
 html body .sugs>div:active,html body .sugs>div:hover{background:#E8F3EC!important}
 html body .sugs small,html body .sugs .mut{color:#5F6E66!important;font-size:12px!important}
+
+/* ===== Acabamento do mockup (dez/2026): grade simétrica, ícones de traço, verde da casa. Só visual. ===== */
+:root{--mk-pad:20px;--mk-green:#077a3a;--mk-deep:#0a4d28;--mk-chip:#cdeeda;--mk-line:#d5e5da;--mk-field:#f2f7f3;--mk-card:#fcfefd;--mk-ink:#132019;--mk-muted:#5d7165}
+/* barra inferior: 3 colunas iguais, ícone de traço centrado */
+html body .tabs .tab{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;color:var(--mk-muted)!important;font-weight:700!important;font-size:12.5px!important}
+html body .tabs .tabIco{display:grid!important;place-items:center!important;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;transform:none!important;filter:none!important;opacity:1!important;color:currentColor!important;font-size:0!important}
+html body .tabs .tabIco svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .tabs .tab.on{background:var(--mk-chip)!important;color:var(--mk-deep)!important;box-shadow:none!important}
+html body .tabs .tab.on .tabIco{color:var(--mk-deep)!important}
+/* Calcular: margem única e campos de rota iguais */
+html body #sCalc .qraRouteCard{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:14px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #sCalc .qraRouteStem{display:none!important}
+html body #sCalc .qraRouteLine{display:flex!important;align-items:flex-start!important;gap:12px!important;margin:0!important;padding:16px 18px!important;border-radius:20px!important;background:var(--mk-card)!important;border:1.5px solid var(--mk-line)!important;box-shadow:0 4px 16px rgba(10,60,35,.05)!important}
+html body #sCalc .qraRouteDot{flex:none!important;width:24px!important;height:24px!important;margin-top:24px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--mk-green)!important;-webkit-mask:var(--mk-ic) center/contain no-repeat;mask:var(--mk-ic) center/contain no-repeat;position:static!important;transform:none!important}
+html body #sCalc .qraRouteDot:before,html body #sCalc .qraRouteDot:after{display:none!important}
+html body #sCalc .qraRouteDot.origin{--mk-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z'/%3E%3Ccircle cx='12' cy='10' r='2.8'/%3E%3C/svg%3E")}
+html body #sCalc .qraRouteDot.dest{--mk-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4m0 1h12l-2.5 3.5L17 12H5'/%3E%3C/svg%3E")}
+html body #sCalc .qraRouteField{flex:1!important;min-width:0!important;padding:0!important;margin:0!important}
+html body #sCalc .qraRouteField label,html body #sCalc .qraDestRow label{display:block!important;font-size:12.5px!important;font-weight:800!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--mk-muted)!important;margin:0 0 6px!important;padding:0!important}
+html body #sCalc .qraRouteField input,html body #sCalc .qraDestRow input{width:100%!important;height:34px!important;min-height:34px!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;font-size:19px!important;font-weight:800!important;letter-spacing:-.01em!important;color:var(--mk-ink)!important}
+html body #sCalc .qraDestRow{padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;position:relative}
+html body #sCalc .qraDestRow+.qraDestRow{margin-top:12px!important;padding-top:12px!important;border-top:1px solid var(--mk-line)!important}
+html body #sCalc #qraDestAddSlot{margin-top:14px}
+html body #sCalc #qraDestAddSlot:empty{display:none}
+html body #sCalc .qraDestAdd{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;height:54px!important;margin:0!important;border-radius:15px!important;border:1.8px dashed #9cc7ab!important;background:rgba(255,255,255,.5)!important;font-size:15.5px!important;font-weight:800!important;color:var(--mk-deep)!important;box-shadow:none!important}
+html body #sCalc .qraDestAdd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+html body #sCalc .qraCalculateBtn{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:60px!important;border-radius:17px!important;font-size:16px!important;font-weight:800!important;letter-spacing:.04em!important}
+html body #sCalc .qraCalculateBtn.hide{display:none!important}
+html body #sCalc .qraRouteOnlyHint{text-align:center!important;font-size:13.5px!important;line-height:1.5!important;color:var(--mk-muted)!important;margin-top:14px!important;padding:0 6px!important}
+/* Resultado do frete (ANTT) */
+html body .qraResultCard{padding:20px 18px!important}
+html body .qraResultCard>p.mut:first-of-type{text-align:center!important;font-size:20px!important;font-weight:800!important;line-height:1.3!important;color:var(--mk-ink)!important}
+html body .qraAnttHero span:first-child{font-size:12.5px!important;letter-spacing:.13em!important;color:var(--mk-green)!important}
+html body .qraAnttHero span:last-child{font-size:46px!important;letter-spacing:-.025em!important}
+html body .qraChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+html body #res.qraResultCard>.qraMkHide{display:none!important}
+html body .qraChip{min-width:0;height:38px;border-radius:11px;background:var(--mk-field);border:1.5px solid var(--mk-line);display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:700;color:#33463a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+html body .qraChip svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--mk-green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .qraChipsCap{text-align:center!important;margin:10px 0 4px!important;font-size:13px!important;color:var(--mk-muted)!important}
+html body .qraResultCard>.metric:not(.qraAnttHero){padding:14px 16px!important;margin:10px 0 0!important;border-radius:14px!important;background:var(--mk-field)!important;border:1.5px solid var(--mk-line)!important;align-items:center!important}
+html body .qraResultCard>.metric:not(.qraAnttHero) span:first-child{color:#33463a!important;font-weight:600!important;font-size:14.5px!important}
+html body .qraResultCard>.metric:not(.qraAnttHero) span:last-child{color:var(--mk-ink)!important;font-size:17px!important;font-weight:800!important}
+html body #res.qraResultCard>.metric.qraPedMetric span:last-child,html body .qraResultCard>.metric.qraDiffMetric span:last-child{color:var(--mk-green)!important}
+html body .qraResultCard>.status{border-radius:14px!important;margin-top:12px!important}
+html body .qraResultCard .qraOfferAfterAntt{border-radius:20px!important;padding:18px!important;margin-top:14px!important}
+html body .qraResultCard .qraOfferAfterAntt label{color:var(--mk-green)!important;font-size:12.5px!important;letter-spacing:.12em!important;font-weight:800!important}
+html body .qraResultCard .qraOfferAfterAnttInput{height:62px!important;border-radius:15px!important;background:var(--mk-field)!important;border:1.5px solid var(--mk-line)!important;display:flex!important;align-items:center!important;gap:10px!important;padding:0 18px!important;margin-top:12px!important}
+html body .qraResultCard .qraOfferAfterAnttInput span{color:var(--mk-green)!important;font-size:19px!important;font-weight:800!important}
+html body #res.qraResultCard .qraOfferAfterAnttInput input#valorResultado{flex:1!important;min-width:0!important;height:100%!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;font-size:27px!important;font-weight:800!important}
+html body .qraProBtn{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:60px!important;border-radius:17px!important}
+html body .qraBtnIc{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+/* Resultado (margem): tabela de colunas fixas e botões gêmeos */
+#qraPro table.proComp{table-layout:fixed!important;width:100%!important;border-radius:20px!important;overflow:hidden}
+#qraPro table.proComp th:nth-child(2),#qraPro table.proComp th:nth-child(3),#qraPro table.proComp td:nth-child(2),#qraPro table.proComp td:nth-child(3){width:30%!important;text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+#qraPro table.proComp td,#qraPro table.proComp th{padding:13px 14px!important}
+#qraPro table.proComp tr:nth-child(3) td,#qraPro table.proComp tr:nth-child(4) td{font-weight:800!important}
+#qraPro table.proComp tr:nth-child(3) td:not(:first-child),#qraPro table.proComp tr:nth-child(4) td:not(:first-child){color:var(--mk-green)!important}
+#qraPro .proRodape{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+#qraPro .proRodape .btn:only-child{grid-column:1/-1}
+#qraPro .proRodape .btn{width:100%!important;min-width:0!important;height:56px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;font-size:14.5px!important;font-weight:800!important;padding:0 6px!important;white-space:nowrap}
+#qraPro .proRodape .btn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Viagens */
+html body #sHist .qraHistoryList .hist{box-shadow:0 4px 16px rgba(10,60,35,.05)!important;border:1.5px solid var(--mk-line)!important;border-left:1.5px solid var(--mk-line)!important;border-radius:20px!important;padding:18px!important;margin:0 0 14px!important}
+html body #sHist .hist>b{display:block;font-size:19px!important;font-weight:800!important;line-height:1.32!important;color:var(--mk-ink)!important}
+html body #sHist .qraHistWhen{display:flex!important;align-items:center!important;gap:7px!important;margin:7px 0 12px!important;font-size:13.5px!important;font-weight:600!important;color:var(--mk-muted)!important}
+html body #sHist .qraHistWhen svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+html body #sHist .hist::before,html body #sHist .hist::after{display:none!important}
+html body #sHist .hist .metric span:first-child{font-size:12.5px!important;font-weight:700!important;letter-spacing:.06em!important;color:var(--mk-muted)!important;white-space:nowrap}
+html body #sHist .hist .metric{flex-wrap:nowrap!important;gap:10px!important;min-height:50px!important;padding:0 16px!important;margin:9px 0 0!important;border-radius:14px!important;background:var(--mk-field)!important;border:1.5px solid var(--mk-line)!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+html body #sHist .hist .metric span:last-child{font-size:18px!important;font-weight:800!important;color:var(--mk-ink)!important}
+html body #sHist .hist .metric:last-child span:last-child{color:var(--mk-green)!important}
+html body #sHist .qraHistoryClearTop{height:40px!important;padding:0 18px!important;border-radius:12px!important;background:var(--mk-card)!important;border:1.5px solid var(--mk-line)!important;font-size:14.5px!important;font-weight:700!important}
 .qraSoIOS{display:none!important}html.qraIOS .qraSoIOS{display:block!important}.qraAppleInfo p{font-size:11px!important;line-height:1.45;margin-top:8px!important}.qraAppleInfo .btn{width:100%;margin-top:10px}
 </style>
 </body></html>

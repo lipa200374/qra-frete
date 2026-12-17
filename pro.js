@@ -175,7 +175,7 @@
       <div class="proCorpo">${tela()}<p class="proErro" id="proErro" role="alert"></p></div>
       <div class="proRodape">${passo < RESULTADO
         ? `<button type="button" class="btn proAvancar">${passo === ULTIMA ? "CALCULAR" : "CONTINUAR"} <b>→</b></button>`
-        : `<button type="button" class="btn sec proRefazer">✎ AJUSTAR DADOS</button><button type="button" class="btn proNovo">↻ NOVO FRETE</button>`}</div>`;
+        : `<button type="button" class="btn sec proRefazer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4Z"/></svg>AJUSTAR DADOS</button><button type="button" class="btn proNovo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg>NOVO FRETE</button>`}</div>`;
     el.classList.add("on");
     document.body.classList.add("qraProAberto");
     ligar(el);
