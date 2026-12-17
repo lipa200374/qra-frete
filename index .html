@@ -2918,6 +2918,20 @@ if('serviceWorker' in navigator){
   }
 
   function directMetrics(res){return [...res.children].filter(x=>x.classList&&x.classList.contains('metric'))}
+  function qraFitText(el,max,min){
+    if(!el)return;const box=el.parentElement;if(!box)return;const w=box.clientWidth;if(!w)return;
+    let sz=max;el.style.setProperty('font-size',sz+'px','important');
+    while(el.scrollWidth>w&&sz>min){sz-=1;el.style.setProperty('font-size',sz+'px','important');}
+  }
+  function qraFitBigNumbers(){
+    document.querySelectorAll('.qraAnttHero span:last-child').forEach(el=>qraFitText(el,46,22));
+    document.querySelectorAll('#qraPro .proVerNum b').forEach(el=>qraFitText(el,40,20));
+  }
+  (function(){
+    let t=null;const run=()=>{clearTimeout(t);t=setTimeout(qraFitBigNumbers,60)};
+    window.addEventListener('resize',run);
+    try{new MutationObserver(run).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']})}catch(e){}
+  })();
   function qraDecorateResult(){
     const res=document.getElementById('res');
     if(!res||res.classList.contains('hide'))return;
@@ -3324,6 +3338,10 @@ html body #res.qraResultCard>.metric:not(.qraAnttHero) span:last-child{white-spa
 html body .qraProBtn{font-size:14.5px!important;line-height:1.2!important;padding:0 14px!important}
 html body #sHist .hist .metric span:last-child{white-space:nowrap!important;font-size:16.5px!important}
 html body #sHist .hist .metric span:first-child{font-size:11.5px!important;letter-spacing:.04em!important;white-space:normal!important}
+html body .qraAnttHero span:last-child{display:block!important;white-space:nowrap!important;max-width:100%}
+#qraPro .proVerNum b{display:block!important;white-space:nowrap!important;max-width:100%}
+html body #res.qraResultCard>.metric:not(.qraAnttHero) span:first-child{flex:1 1 auto!important}
+html body #res.qraResultCard>.metric:not(.qraAnttHero) span:last-child{flex:0 0 auto!important}
 .qraSoIOS{display:none!important}html.qraIOS .qraSoIOS{display:block!important}.qraAppleInfo p{font-size:11px!important;line-height:1.45;margin-top:8px!important}.qraAppleInfo .btn{width:100%;margin-top:10px}
 </style>
 </body></html>
