@@ -11,6 +11,15 @@ for (const d of ["vendor", "icons"]) if (existsSync(RAIZ + d)) cpSync(RAIZ + d, 
 let html = readFileSync(RAIZ + "index.html", "utf8");
 const ponte = `<script>window.RAGAGI_API=${JSON.stringify(API)};(function(){var f=window.fetch;window.fetch=function(u,o){if(typeof u==="string"&&u.indexOf("/api/")===0)u=window.RAGAGI_API+u;return f.call(this,u,o)};})();</script><script src="nativo.js"></script>`;
 html = html.replace("<head>", "<head>\n" + ponte);
+// iPhone: sem zoom ao tocar nos campos, sem tela "balançando" para os lados e faixa fixa atrás do relógio.
+html = html.replace(/<meta name="viewport"[^>]*>/, '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />');
+html = html.replace("</head>", `<style id="qraAcabamentoIOS">
+html,body{overflow-x:hidden!important;overscroll-behavior:none!important;-webkit-text-size-adjust:100%!important;max-width:100vw}
+*{-webkit-tap-highlight-color:transparent}
+html.qraIOS body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#f3f6f4;z-index:2147483000;pointer-events:none}
+html.qraIOS .qraResultPortal,html.qraIOS #custoBox{overflow-x:hidden!important}
+</style>
+</head>`);
 // No app nativo não há service worker nem página de computador.
 html = html.replace(/navigator\.serviceWorker\.register\([^)]*\)/g, "Promise.resolve()");
 writeFileSync(WWW + "index.html", html);

@@ -1438,7 +1438,7 @@ label{color:#52695a!important}
 body:has(#qraCalcStage2.on) header .logoMark{display:none!important}
 body:has(#qraCalcStage2.on) header .head{gap:0!important}
 </style>
-<style>.qraPlanos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+<style>.qraPlanos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.qraPlanos .btn{min-width:0;white-space:normal;line-height:1.15;padding-left:8px;padding-right:8px}
 /* Fase 1: vários destinos (até 10) */
 .qraDestRow{position:relative;margin-bottom:8px}
 .qraDestRow .qraDestRem{position:absolute;right:4px;top:18px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(12,26,18,0.12);background:#f7f9f8;color:#2b372f;font-size:17px;line-height:1}
@@ -2303,7 +2303,7 @@ function renderDest(){
   const n=sel.dests.length;
   let html='';
   sel.dests.forEach((d,i)=>{
-    html+=`<div class="qraDestRow"><label>${i?'Destino '+(i+1):'Destino'}</label><div class="suggestWrap"><input id="destIn${i}" value="${esc(fmt(d))}" placeholder="${i?'Próxima cidade de entrega':'Selecione a cidade de destino'}"><div id="destSug${i}" class="sugs"></div></div>${i?`<button type="button" class="qraDestRem" data-rem="${i}" aria-label="Remover destino">×</button>`:''}</div>`;
+    html+=`<div class="qraDestRow"><label>${i?'Destino '+(i+1):'Destino'}</label><div class="suggestWrap"><input id="destIn${i}" value="${esc(fmt(d))}" placeholder="${i?'Próxima cidade de entrega':'Cidade de destino'}"><div id="destSug${i}" class="sugs"></div></div>${i?`<button type="button" class="qraDestRem" data-rem="${i}" aria-label="Remover destino">×</button>`:''}</div>`;
   });
   if(n<10&&sel.dests[n-1])html+=`<button type="button" class="qraDestAdd" id="qraDestAdd">+ Adicionar destino <small>(até 10)</small></button>`;
   $('destBox').innerHTML=html;
@@ -2664,13 +2664,13 @@ async function atualizarContadorCreditos(){
     if(acessoAtivo){
       txt=`Acesso liberado até ${ate.toLocaleDateString('pt-BR')}`;
     }else{
-      txt=`Teste grátis • ${Number(linha.saldo||0)} cálculo${Number(linha.saldo||0)===1?'':'s'} restante${Number(linha.saldo||0)===1?'':'s'}`;
+      txt=`${Number(linha.saldo||0)>3?'':'Teste grátis • '}${Number(linha.saldo||0)} cálculo${Number(linha.saldo||0)===1?'':'s'} restante${Number(linha.saldo||0)===1?'':'s'}`;
     }
     if(el){el.textContent=txt;el.className=(!acessoAtivo&&Number(linha.saldo||0)<=0)?'badtxt':'mut'}
     const st=document.getElementById('qraAccessStatus');
     const btn=document.getElementById('qraBuyAnnualBtn');
     if(st){
-      st.textContent=acessoAtivo?`Acesso ativo até ${ate.toLocaleDateString('pt-BR')}. A assinatura renova sozinha pela loja; para cancelar, use a área de assinaturas da Google Play.`:`${Number(linha.saldo||0)} dos 3 cálculos gratuitos restantes. Depois, assine o plano mensal${qraPrecoLoja(false,'mensal')} ou anual${qraPrecoLoja(false,'anual')}.`;
+      st.textContent=acessoAtivo?`Acesso ativo até ${ate.toLocaleDateString('pt-BR')}. A assinatura renova sozinha pela loja; para cancelar, use ${document.documentElement.classList.contains('qraIOS')?'Ajustes › Assinaturas no iPhone':'a área de assinaturas da Google Play'}.`:`${Number(linha.saldo||0)>3?Number(linha.saldo||0)+' cálculos disponíveis.':Number(linha.saldo||0)+' dos 3 cálculos gratuitos restantes.'} Depois, assine o plano mensal${qraPrecoLoja(false,'mensal')} ou anual${qraPrecoLoja(false,'anual')}.`;
     }
     if(btn){btn.textContent='ANUAL'+qraPrecoLoja(true,'anual')}
     const btnM=document.getElementById('qraBuyMonthlyBtn');if(btnM)btnM.textContent='MENSAL'+qraPrecoLoja(true,'mensal');
