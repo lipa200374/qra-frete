@@ -58,3 +58,38 @@ workflows:
     artifacts:
       - app/build/outputs/bundle/release/*.aab
       - /Users/builder/clone/android-twa/app/build/outputs/bundle/release/*.aab
+
+  android-teste:
+    name: RAGAGI PRO Android → teste no emulador (log de erros)
+    max_build_duration: 45
+    instance_type: mac_mini_m2
+    working_directory: android-twa
+    environment:
+      android_signing:
+        - qrafrete_upload
+      java: 17
+    scripts:
+      - name: Gerar o APK de teste
+        script: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease bundleRelease --no-daemon
+      - name: Abrir no emulador e gravar o log
+        script: |
+          emulator -list-avds || true
+          AVD=$(emulator -list-avds | head -1)
+          emulator -avd "$AVD" -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect > /tmp/emu.log 2>&1 &
+          adb wait-for-device
+          for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 2; done
+          adb logcat -c
+          APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          adb install -r "$APK"
+          adb shell monkey -p com.qrafrete.app -c android.intent.category.LAUNCHER 1
+          sleep 25
+          adb shell screencap -p /sdcard/tela.png && adb pull /sdcard/tela.png ../tela.png || true
+          adb logcat -d > ../logcat.txt
+          grep -n -A40 "FATAL EXCEPTION" ../logcat.txt | head -120 || echo "Sem FATAL EXCEPTION"
+    artifacts:
+      - /Users/builder/clone/logcat.txt
+      - /Users/builder/clone/tela.png
+      - /Users/builder/clone/android-twa/app/build/outputs/bundle/release/*.aab
+      - /Users/builder/clone/android-twa/app/build/outputs/apk/release/*.apk
