@@ -2,3 +2,5 @@ ios-app
 GOOGLE_PLAY
 *.txt
 *.sql
+android-twa
+codemagic.yaml

@@ -1,0 +1,48 @@
+{
+  "packageId": "com.qrafrete.app",
+  "host": "app.ragagiglobal.com",
+  "name": "RAGAGI PRO",
+  "launcherName": "RAGAGI PRO",
+  "display": "standalone",
+  "themeColor": "#F1F4F1",
+  "themeColorDark": "#F1F4F1",
+  "navigationColor": "#F1F4F1",
+  "navigationColorDark": "#F1F4F1",
+  "navigationDividerColor": "#F1F4F1",
+  "navigationDividerColorDark": "#F1F4F1",
+  "backgroundColor": "#F1F4F1",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://app.ragagiglobal.com/icons/icon-512.png",
+  "maskableIconUrl": "https://app.ragagiglobal.com/icons/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
+  "appVersionName": "1.1.0",
+  "appVersionCode": 2,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://app.ragagiglobal.com/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {
+    "playBilling": {
+      "enabled": true
+    }
+  },
+  "alphaDependencies": {
+    "enabled": true
+  },
+  "enableSiteSettingsShortcut": false,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://app.ragagiglobal.com/",
+  "minSdkVersion": 24,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "displayOverride": [],
+  "appVersion": "1.1.0"
+}

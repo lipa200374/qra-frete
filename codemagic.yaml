@@ -40,3 +40,21 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: true
+
+  android-play:
+    name: RAGAGI PRO Android → Google Play (AAB)
+    max_build_duration: 40
+    instance_type: linux_x2
+    working_directory: android-twa
+    environment:
+      android_signing:
+        - qrafrete_upload        # chave de upload do app com.qrafrete.app (cadastrada no Codemagic pelo Luiz)
+      java: 17
+    scripts:
+      - name: Gerar o AAB assinado
+        script: |
+          chmod +x ./gradlew
+          ./gradlew bundleRelease --no-daemon
+    artifacts:
+      - app/build/outputs/bundle/release/*.aab
+      - /home/builder/clone/android-twa/app/build/outputs/bundle/release/*.aab
